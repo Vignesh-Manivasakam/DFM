@@ -1,0 +1,261 @@
+{
+  "status": 200,
+  "json": {
+    "id": "8c6e1b36-7042-4bab-81fa-d2435695933c",
+    "name": "bracket-weldment",
+    "kind": "drawing",
+    "slug": null,
+    "created_by": {
+      "id": 6173,
+      "username": "starvicky619@gmail.com",
+      "email": "starvicky619@gmail.com",
+      "first_name": "Vignesh",
+      "last_name": "M",
+      "language": "en",
+      "organization": "a",
+      "phone": "",
+      "is_superuser": false,
+      "has_usable_password": false,
+      "google_linked": true,
+      "team": {
+        "id": "e9d5adf8-17a8-46a7-b33d-7c5fa471eaf2",
+        "name": "a",
+        "country": "IN",
+        "country_name": "India",
+        "country_is_eu": false,
+        "vat_id": "",
+        "plan": "free",
+        "first_paid_at": null
+      },
+      "role": "admin",
+      "email_on_new_review": true,
+      "avatar": "",
+      "onboarding_completed": true
+    },
+    "created_at": "2026-11-06T10:49:57.888260Z",
+    "updated_at": "2026-11-06T10:49:57.888269Z",
+    "share_token": "db73c6fc-6890-4da4-961b-9f1cc710f4fe",
+    "link_sharing_enabled": false,
+    "versions": [
+      {
+        "id": "6af21c56-7f33-4c0c-8d85-7bd53874831b",
+        "version_number": 1,
+        "file": "https://s3.us-east-2.amazonaws.com/clearhandoff-media/drawings/bracket-weldment_K6HRmoT.pdf?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIA5T3AAUR52TL6LTLY%2F20261106%2Fus-east-2%2Fs3%2Faws4_request&X-Amz-Date=20261106T195921Z&X-Amz-Expires=3600&X-Amz-SignedHeaders=host&X-Amz-Signature=f6d6b3ec8ed24f04e2fd8fbb79401154e95d3c2bb9762637202312c66af2a642",
+        "dxf_file": null,
+        "step_file": null,
+        "glb_file": null,
+        "glb_status": null,
+        "glb_error": "",
+        "pdf_status": null,
+        "pdf_error": "",
+        "uploaded_by": {
+          "id": 6173,
+          "username": "starvicky619@gmail.com",
+          "email": "starvicky619@gmail.com",
+          "first_name": "Vignesh",
+          "last_name": "M",
+          "language": "en",
+          "organization": "a",
+          "phone": "",
+          "is_superuser": false,
+          "has_usable_password": false,
+          "google_linked": true,
+          "team": {
+            "id": "e9d5adf8-17a8-46a7-b33d-7c5fa471eaf2",
+            "name": "a",
+            "country": "IN",
+            "country_name": "India",
+            "country_is_eu": false,
+            "vat_id": "",
+            "plan": "free",
+            "first_paid_at": null
+          },
+          "role": "admin",
+          "email_on_new_review": true,
+          "avatar": "",
+          "onboarding_completed": true
+        },
+        "uploaded_at": "2026-11-06T10:49:58.160126Z",
+        "page_count": 1,
+        "comment_count": 2,
+        "open_comment_count": 1,
+        "review_status": null,
+        "reviewed_by": null,
+        "reviewed_at": null,
+        "has_successful_ai_review": true,
+        "ai_review_runs": [
+          {
+            "id": "ad0eb86b-05ec-40ea-8cad-de6f3a76b4bc",
+            "review_profile_id": "8e82e849-7995-4b18-8ed0-881ba48709ff",
+            "review_profile_name": "a",
+            "custom_instructions": "Focus:\nWelds.",
+            "reference_document_names": [],
+            "prior_ai_findings_in_context": true,
+            "depth": "deep",
+            "created_at": "2026-11-06T10:52:03.280959+00:00",
+            "completed_at": "2026-11-06T10:52:37.690955+00:00",
+            "findings_count": 2
+          }
+        ],
+        "active_ai_review": null,
+        "readout_data": null,
+        "is_staged": false,
+        "published_at": null,
+        "published_by": null,
+        "referenced_by": null
+      }
+    ],
+    "latest_version": {
+      "id": "6af21c56-7f33-4c0c-8d85-7bd53874831b",
+      "version_number": 1,
+      "file": "https://s3.us-east-2.amazonaws.com/clearhandoff-media/drawings/bracket-weldment_K6HRmoT.pdf?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIA5T3AAUR52TL6LTLY%2F20261106%2Fus-east-2%2Fs3%2Faws4_request&X-Amz-Date=20261106T195921Z&X-Amz-Expires=3600&X-Amz-SignedHeaders=host&X-Amz-Signature=f6d6b3ec8ed24f04e2fd8fbb79401154e95d3c2bb9762637202312c66af2a642",
+      "dxf_file": null,
+      "step_file": null,
+      "glb_file": null,
+      "glb_status": null,
+      "glb_error": "",
+      "pdf_status": null,
+      "pdf_error": "",
+      "uploaded_by": {
+        "id": 6173,
+        "username": "starvicky619@gmail.com",
+        "email": "starvicky619@gmail.com",
+        "first_name": "Vignesh",
+        "last_name": "M",
+        "language": "en",
+        "organization": "a",
+        "phone": "",
+        "is_superuser": false,
+        "has_usable_password": false,
+        "google_linked": true,
+        "team": {
+          "id": "e9d5adf8-17a8-46a7-b33d-7c5fa471eaf2",
+          "name": "a",
+          "country": "IN",
+          "country_name": "India",
+          "country_is_eu": false,
+          "vat_id": "",
+          "plan": "free",
+          "first_paid_at": null
+        },
+        "role": "admin",
+        "email_on_new_review": true,
+        "avatar": "",
+        "onboarding_completed": true
+      },
+      "uploaded_at": "2026-11-06T10:49:58.160126Z",
+      "page_count": 1,
+      "comment_count": 2,
+      "open_comment_count": 1,
+      "review_status": null,
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "has_successful_ai_review": true,
+      "ai_review_runs": [
+        {
+          "id": "ad0eb86b-05ec-40ea-8cad-de6f3a76b4bc",
+          "review_profile_id": "8e82e849-7995-4b18-8ed0-881ba48709ff",
+          "review_profile_name": "a",
+          "custom_instructions": "Focus:\nWelds.",
+          "reference_document_names": [],
+          "prior_ai_findings_in_context": true,
+          "depth": "deep",
+          "created_at": "2026-11-06T10:52:03.280959+00:00",
+          "completed_at": "2026-11-06T10:52:37.690955+00:00",
+          "findings_count": 2
+        }
+      ],
+      "active_ai_review": null,
+      "readout_data": null,
+      "is_staged": false,
+      "published_at": null,
+      "published_by": null,
+      "referenced_by": null
+    },
+    "access_list": [
+      {
+        "id": "212b96a7-d325-4fcc-8339-a142c5a4908f",
+        "email": "starvicky619@gmail.com",
+        "role": "owner",
+        "invited_by": {
+          "id": 6173,
+          "username": "starvicky619@gmail.com",
+          "email": "starvicky619@gmail.com",
+          "first_name": "Vignesh",
+          "last_name": "M",
+          "language": "en",
+          "organization": "a",
+          "phone": "",
+          "is_superuser": false,
+          "has_usable_password": false,
+          "google_linked": true,
+          "team": {
+            "id": "e9d5adf8-17a8-46a7-b33d-7c5fa471eaf2",
+            "name": "a",
+            "country": "IN",
+            "country_name": "India",
+            "country_is_eu": false,
+            "vat_id": "",
+            "plan": "free",
+            "first_paid_at": null
+          },
+          "role": "admin",
+          "email_on_new_review": true,
+          "avatar": "",
+          "onboarding_completed": true
+        },
+        "created_at": "2026-11-06T10:49:57.889978Z",
+        "first_name": "Vignesh",
+        "last_name": "M",
+        "avatar": ""
+      }
+    ],
+    "from_upload_request_id": null,
+    "from_upload_request_name": null,
+    "from_upload_request_token": null,
+    "submitted_by": null,
+    "v1_uploaded_at": "2026-11-06T10:49:58.160126Z",
+    "has_staged": false,
+    "is_example": false,
+    "source_document_id": null,
+    "folder_id": null,
+    "folder_name": null,
+    "binder_id": null,
+    "binder_name": null,
+    "binder_revision_id": null,
+    "sheet_number": null,
+    "package_id": null,
+    "package_name": null,
+    "package_role": null,
+    "model_review_quotes": null,
+    "location": {
+      "drive": {
+        "id": "cb773799-713e-41f4-97e0-cadea3aca1d6",
+        "kind": "team",
+        "name": "a"
+      },
+      "folder": null,
+      "package": null,
+      "people": [
+        {
+          "key": "team:e9d5adf8-17a8-46a7-b33d-7c5fa471eaf2",
+          "kind": "team",
+          "team_id": "e9d5adf8-17a8-46a7-b33d-7c5fa471eaf2",
+          "name": "a",
+          "member_count": 1,
+          "role": "editor",
+          "source": "drive"
+        }
+      ],
+      "team": [
+        {
+          "email": "starvicky619@gmail.com",
+          "first_name": "Vignesh",
+          "last_name": "M",
+          "avatar": ""
+        }
+      ]
+    },
+    "past_reviewers": []
+  }
+}

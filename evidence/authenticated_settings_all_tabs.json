@@ -1,0 +1,194 @@
+{
+  "Team": {
+    "tab": "Team",
+    "url": "https://www.clearhandoff.com/team",
+    "body_snippet": "ClearHandoff\nV\nBack to Files\n\nACCOUNT\n\nProfile\n\nORGANIZATION\n\nTeam\nSubscription\n\nAI REVIEW\n\nReview profiles\nReference library\n\nAUTODRAFT\n\nAutodraft profiles\n\nTEAM REVIEW\n\nChecklists\nTeam\nInvite Member\nOrganization\nOrganization Name\na\nIndia\n\nTotal Members\n\n1\n1 admin\n\nSeats\n\n1 / 1\n0 available\nYour Role\nADMIN\nCan manage team, billing, and work on files\n\nFree Plan\n\nUpgrade to Pro to invite team members and get more AI reviews\n\nView Plans\nTeam Members\nMembers (1)\nMEMBER\tROLE\tJOINED\t\n\nVM\n\nVignesh M\n\nYOU\n\nstarvicky619@gmail.com\n\n\tADMIN\t\n\n11/6/2026\n\n\t\nAPI Keys\n\nUpgrade to Pro to create API keys and integrate ClearHandoff into your workflow.\n\nView Plans\nRole Permissions\nLearn more\nADMIN\n\n\u2713 Manage team members\n\n\u2713 Manage billing & subscription\n\n\u2713 Work on files\n\nMEMBER\n\n\u2717 Cannot manage team\n\n\u2717 Cannot manage billing\n\n\u2713 Work on files\n\nBILLING ADMIN\n\n\u2717 Cannot manage team\n\n\u2713 Manage billing & subscription\n\n\u2717 Cannot work on files",
+    "network_requests": [
+      {
+        "type": "request",
+        "method": "POST",
+        "url": "https://www.clearhandoff.com/api/analytics/pageview/"
+      },
+      {
+        "type": "request",
+        "method": "GET",
+        "url": "https://www.clearhandoff.com/api/subscription/"
+      },
+      {
+        "type": "request",
+        "method": "GET",
+        "url": "https://www.clearhandoff.com/api/team/"
+      },
+      {
+        "type": "response",
+        "status": 201,
+        "url": "https://www.clearhandoff.com/api/analytics/pageview/"
+      },
+      {
+        "type": "response",
+        "status": 200,
+        "url": "https://www.clearhandoff.com/api/subscription/"
+      },
+      {
+        "type": "response",
+        "status": 200,
+        "url": "https://www.clearhandoff.com/api/team/"
+      }
+    ]
+  },
+  "Subscription": {
+    "tab": "Subscription",
+    "url": "https://www.clearhandoff.com/subscription",
+    "body_snippet": "ClearHandoff\nV\nBack to Files\n\nACCOUNT\n\nProfile\n\nORGANIZATION\n\nTeam\nSubscription\n\nAI REVIEW\n\nReview profiles\nReference library\n\nAUTODRAFT\n\nAutodraft profiles\n\nTEAM REVIEW\n\nChecklists\nSubscription & Billing\nCurrent Plan\nACTIVE\nPlan\nFree\nBilled monthly\nTeam\na\nRenews on\nDecember 6, 2026\nAI Credits\n\n0 / 0 credits used\n\n0 remaining\n\nShared pool for all team members\n\nResets on December 6, 2026\n\nNeed more AI credits?\n\nUpgrade your plan for more credits and overage options.\n\nView Plans\nAI Usage History\n\nDate\n\nUser\n\nDrawing\n\nCredits\n\nUsage\n\n11/6/2026\n\nVignesh M\n\nmounting-bracket v1\n\n10\n\n20/0\n\n11/6/2026\n\nVignesh M\n\nbracket-weldment v1\n\n0\n\n10/0\n\n11/6/2026\n\nVignesh M\n\nbracket-weldment v1\n\n10\n\n10/0\n\n11/6/2026 \u00b7 Credits reset \u2014 0 available",
+    "network_requests": [
+      {
+        "type": "request",
+        "method": "POST",
+        "url": "https://www.clearhandoff.com/api/analytics/pageview/"
+      },
+      {
+        "type": "request",
+        "method": "GET",
+        "url": "https://www.clearhandoff.com/api/subscription/billing-settings/"
+      },
+      {
+        "type": "request",
+        "method": "GET",
+        "url": "https://www.clearhandoff.com/api/team/ai-usage/"
+      },
+      {
+        "type": "response",
+        "status": 201,
+        "url": "https://www.clearhandoff.com/api/analytics/pageview/"
+      },
+      {
+        "type": "response",
+        "status": 200,
+        "url": "https://www.clearhandoff.com/api/subscription/billing-settings/"
+      },
+      {
+        "type": "response",
+        "status": 200,
+        "url": "https://www.clearhandoff.com/api/team/ai-usage/"
+      }
+    ]
+  },
+  "Review profiles": {
+    "tab": "Review profiles",
+    "url": "https://www.clearhandoff.com/ai-review",
+    "body_snippet": "ClearHandoff\nV\nBack to Files\n\nACCOUNT\n\nProfile\n\nORGANIZATION\n\nTeam\nSubscription\n\nAI REVIEW\n\nReview profiles\nReference library\n\nAUTODRAFT\n\nAutodraft profiles\n\nTEAM REVIEW\n\nChecklists\nAI Review\n\nManage review profiles to customize how AI reviews your team's drawings and 3D models\n\nDrawings (1)\n3D CAD (0)\n\nGeneral analysis\n\nThe general analysis checks your drawing with the default criteria, without custom instructions.\n\nDEFAULT\n\na\n\nFocus:\nWelds.\n\nLast updated by Vignesh M on Nov 6, 2026, 04:22 PM\n\nCreate Review Profile\n\nLooking for inspiration? Browse AI Review Profiles \u2192",
+    "network_requests": [
+      {
+        "type": "request",
+        "method": "POST",
+        "url": "https://www.clearhandoff.com/api/analytics/pageview/"
+      },
+      {
+        "type": "request",
+        "method": "GET",
+        "url": "https://www.clearhandoff.com/api/ai-review-profiles/"
+      },
+      {
+        "type": "request",
+        "method": "GET",
+        "url": "https://www.clearhandoff.com/api/ai-review-settings/"
+      },
+      {
+        "type": "request",
+        "method": "GET",
+        "url": "https://www.clearhandoff.com/api/reference-documents/"
+      },
+      {
+        "type": "response",
+        "status": 201,
+        "url": "https://www.clearhandoff.com/api/analytics/pageview/"
+      },
+      {
+        "type": "response",
+        "status": 200,
+        "url": "https://www.clearhandoff.com/api/reference-documents/"
+      },
+      {
+        "type": "response",
+        "status": 200,
+        "url": "https://www.clearhandoff.com/api/ai-review-settings/"
+      },
+      {
+        "type": "response",
+        "status": 200,
+        "url": "https://www.clearhandoff.com/api/ai-review-profiles/"
+      }
+    ]
+  },
+  "Reference library": {
+    "tab": "Reference library",
+    "url": "https://www.clearhandoff.com/ai-review/reference-library",
+    "body_snippet": "ClearHandoff\nV\nBack to Files\n\nACCOUNT\n\nProfile\n\nORGANIZATION\n\nTeam\nSubscription\n\nAI REVIEW\n\nReview profiles\nReference library\n\nAUTODRAFT\n\nAutodraft profiles\n\nTEAM REVIEW\n\nChecklists\nReference library\n\nPDFs Pen can check your drawings against. Shared with everyone on your team.\n\nDrop a PDF here to add a reference document\n\nUp to 50 MB each\n\nBrowse files\n\nNo reference documents yet.",
+    "network_requests": [
+      {
+        "type": "request",
+        "method": "POST",
+        "url": "https://www.clearhandoff.com/api/analytics/pageview/"
+      },
+      {
+        "type": "response",
+        "status": 201,
+        "url": "https://www.clearhandoff.com/api/analytics/pageview/"
+      }
+    ]
+  },
+  "Autodraft profiles": {
+    "tab": "Autodraft profiles",
+    "url": "https://www.clearhandoff.com/autodraft-profiles",
+    "body_snippet": "ClearHandoff\nV\nBack to Files\n\nACCOUNT\n\nProfile\n\nORGANIZATION\n\nTeam\nSubscription\n\nAI REVIEW\n\nReview profiles\nReference library\n\nAUTODRAFT\n\nAutodraft profiles\n\nTEAM REVIEW\n\nChecklists\nAutodraft profiles\n\nHow Pen dimensions your team's drawings from 3D models. What a profile leaves open, Pen asks about in the editor.\n\nNew profile\nNo profiles yet. Generate a drawing from a 3D model and save its choices as a profile in the editor's Autodraft tab, or start one here.",
+    "network_requests": [
+      {
+        "type": "request",
+        "method": "POST",
+        "url": "https://www.clearhandoff.com/api/analytics/pageview/"
+      },
+      {
+        "type": "request",
+        "method": "GET",
+        "url": "https://www.clearhandoff.com/api/autodraft-profiles/?counts=1"
+      },
+      {
+        "type": "response",
+        "status": 200,
+        "url": "https://www.clearhandoff.com/api/autodraft-profiles/?counts=1"
+      },
+      {
+        "type": "response",
+        "status": 201,
+        "url": "https://www.clearhandoff.com/api/analytics/pageview/"
+      }
+    ]
+  },
+  "Checklists": {
+    "tab": "Checklists",
+    "url": "https://www.clearhandoff.com/checklists",
+    "body_snippet": "ClearHandoff\nV\nBack to Files\n\nACCOUNT\n\nProfile\n\nORGANIZATION\n\nTeam\nSubscription\n\nAI REVIEW\n\nReview profiles\nReference library\n\nAUTODRAFT\n\nAutodraft profiles\n\nTEAM REVIEW\n\nChecklists\nChecklists\n\nLists your reviewers tick off on a version. Pick one when you ask for a review.\n\nDrawings (0)\n3D CAD (0)\n\nNo checklists yet. A checklist lists what reviewers tick off, e.g. \"Overall dimensions given\".\n\nNew checklist",
+    "network_requests": [
+      {
+        "type": "request",
+        "method": "POST",
+        "url": "https://www.clearhandoff.com/api/analytics/pageview/"
+      },
+      {
+        "type": "request",
+        "method": "GET",
+        "url": "https://www.clearhandoff.com/api/checklists/"
+      },
+      {
+        "type": "response",
+        "status": 201,
+        "url": "https://www.clearhandoff.com/api/analytics/pageview/"
+      },
+      {
+        "type": "response",
+        "status": 200,
+        "url": "https://www.clearhandoff.com/api/checklists/"
+      }
+    ]
+  }
+}

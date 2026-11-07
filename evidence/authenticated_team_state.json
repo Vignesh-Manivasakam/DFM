@@ -1,0 +1,90 @@
+{
+  "status": 200,
+  "json": {
+    "team": {
+      "id": "e9d5adf8-17a8-46a7-b33d-7c5fa471eaf2",
+      "name": "a",
+      "created_at": "2026-11-06T04:41:44.048489Z",
+      "updated_at": "2026-11-06T10:52:02.922783Z",
+      "member_count": 1,
+      "country": "IN",
+      "country_name": "India",
+      "country_is_eu": false,
+      "billing_address_line1": "",
+      "billing_address_line2": "",
+      "billing_address_city": "",
+      "billing_address_state": "",
+      "billing_address_postal_code": "",
+      "billing_address_country": "",
+      "vat_id": "",
+      "vat_id_verified": false
+    },
+    "members": [
+      {
+        "id": "d216ea51-6eed-49aa-ba5a-6a52624576a0",
+        "team": {
+          "id": "e9d5adf8-17a8-46a7-b33d-7c5fa471eaf2",
+          "name": "a",
+          "created_at": "2026-11-06T04:41:44.048489Z",
+          "updated_at": "2026-11-06T10:52:02.922783Z",
+          "member_count": 1,
+          "country": "IN",
+          "country_name": "India",
+          "country_is_eu": false,
+          "billing_address_line1": "",
+          "billing_address_line2": "",
+          "billing_address_city": "",
+          "billing_address_state": "",
+          "billing_address_postal_code": "",
+          "billing_address_country": "",
+          "vat_id": "",
+          "vat_id_verified": false
+        },
+        "user": {
+          "id": 6173,
+          "username": "starvicky619@gmail.com",
+          "email": "starvicky619@gmail.com",
+          "first_name": "Vignesh",
+          "last_name": "M",
+          "language": "en",
+          "organization": "a",
+          "phone": "",
+          "is_superuser": false,
+          "has_usable_password": false,
+          "google_linked": true,
+          "team": {
+            "id": "e9d5adf8-17a8-46a7-b33d-7c5fa471eaf2",
+            "name": "a",
+            "country": "IN",
+            "country_name": "India",
+            "country_is_eu": false,
+            "vat_id": "",
+            "plan": "free",
+            "first_paid_at": null
+          },
+          "role": "admin",
+          "email_on_new_review": true,
+          "avatar": "",
+          "onboarding_completed": true
+        },
+        "role": "admin",
+        "created_at": "2026-11-06T04:41:44.051528Z",
+        "can_manage_billing": true,
+        "can_work_on_drawings": true
+      }
+    ],
+    "invites": [],
+    "current_user_role": "admin",
+    "can_manage_team": true,
+    "can_leave_team": false,
+    "cannot_leave_reason": "SOLO_USER",
+    "seats": {
+      "total": 1,
+      "used": 1,
+      "pending": 0,
+      "available": 0
+    },
+    "plan": "free",
+    "api_eligible": false
+  }
+}

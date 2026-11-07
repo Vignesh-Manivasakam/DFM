@@ -1,0 +1,44 @@
+{
+  "status": 200,
+  "json": [
+    {
+      "id": "bb996a12-89d3-40f4-969f-0968754a8eb9",
+      "name": "mounting-bracket",
+      "folder_id": null,
+      "file_count": 1,
+      "approved_files": 0,
+      "can_approve": false,
+      "revision_number": 1,
+      "draft_count": 1,
+      "decision": null,
+      "created_by": {
+        "id": 6173,
+        "username": "starvicky619@gmail.com",
+        "email": "starvicky619@gmail.com",
+        "first_name": "Vignesh",
+        "last_name": "M",
+        "language": "en",
+        "organization": "a",
+        "phone": "",
+        "is_superuser": false,
+        "has_usable_password": false,
+        "google_linked": true,
+        "team": {
+          "id": "e9d5adf8-17a8-46a7-b33d-7c5fa471eaf2",
+          "name": "a",
+          "country": "IN",
+          "country_name": "India",
+          "country_is_eu": false,
+          "vat_id": "",
+          "plan": "free",
+          "first_paid_at": null
+        },
+        "role": "admin",
+        "email_on_new_review": true,
+        "avatar": "",
+        "onboarding_completed": true
+      },
+      "updated_at": "2026-11-06T10:58:41.733360Z"
+    }
+  ]
+}

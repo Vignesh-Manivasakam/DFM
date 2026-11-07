@@ -1,0 +1,107 @@
+# API catalogue
+
+Every endpoint the stories may use. **Stories must not add endpoints that aren't listed here.** If one is needed, log an open question first.
+Basis: **O** = path observed (source); **I** = inferred (reason); **A** = our design.
+Conventions (DR-17): JSON, trailing slash, session cookie + `X-CSRFToken` header on unsafe methods, errors `{"detail": "..."}` (+ optional `"code"`), pagination `{count, next, previous, results}` (O: EV drawings list). Another team's object → 404. Wrong role → 403.
+
+## Platform
+| Method | Path | Purpose | Basis | Story |
+|---|---|---|---|---|
+| GET | `/api/health/` | `{"status":"ok","db":true}` | A | US-001 |
+| GET | `/api/auth/csrf/` | sets the `csrftoken` cookie, returns 204 | A (needed for an SPA) | US-010 |
+| POST | `/api/auth/login/` | `{email, password}` → user | O path (P2 §2.1) | US-010 |
+| POST | `/api/auth/logout/` | 204 | O path (P2 §2.1) | US-010 |
+| GET | `/api/auth/me/` | current user | O (EV query `me`, perf entries) | US-010 |
+| PATCH | `/api/auth/profile/` | `{first_name, last_name, language, email_on_new_review}` | O path (P2 §2.1); fields O from user payload | US-013 |
+| GET | `/api/auth/sso/login/`, `/api/auth/sso/callback/` | OIDC redirect flow | A | US-014 |
+
+## Teams, drives, folders
+| Method | Path | Purpose | Basis | Story |
+|---|---|---|---|---|
+| GET | `/api/team/` | team, members, invites, seats, `current_user_role`, `can_manage_team`, `can_leave_team`, `cannot_leave_reason` | O (EV `authenticated_team_state.json`) | US-021 |
+| PATCH | `/api/team/` | `{name}` | A | US-022 |
+| POST | `/api/team/members/` | `{email, role}` add an existing or new internal user | I (P2 §2.13 alias `/api/teams/members/`); behaviour A | US-023 |
+| PATCH | `/api/team/members/{id}/role/` | `{role}` | O path (P2 §2.13) | US-022 |
+| DELETE | `/api/team/members/{id}/` | remove member | O path (P2 §2.13) | US-022 |
+| POST | `/api/team/leave/` | leave team | O path (P2 §2.13) | US-024 |
+| GET | `/api/drives/` | team + personal drives | O (EV) | US-020 |
+| GET | `/api/folders/?drive={id}&parent={id\|root}` | child folders | O path (EV perf); params A | US-033 |
+| POST | `/api/folders/` | `{name, drive_id, parent_id}` | A | US-033 |
+| GET/PATCH/DELETE | `/api/folders/{id}/` | detail with `path` (breadcrumbs) / rename / delete empty folder | A | US-033 |
+
+## Files and versions
+| Method | Path | Purpose | Basis | Story |
+|---|---|---|---|---|
+| GET | `/api/drawings/?drive=&folder=&search=&kind=&status=&sort=last_updated&page=1` | file list (paginated) | O path + `sort`, `page` (EV); `search`, `status`, `folder`, `drive` (P2 §2.2); `kind` A | US-032 |
+| POST | `/api/drawings/` | multipart `name, file, drive_id?, folder_id?` → 201 drawing | O (P3 §2.1) | US-030 |
+| GET | `/api/drawings/{id}/` | drawing with `versions[]`, `latest_version`, `location` | O (EV drawing detail) | US-030 |
+| PATCH | `/api/drawings/{id}/` | `{name?, folder_id?}` | O rename (P1 §2.9 #4); move A | US-035 |
+| DELETE | `/api/drawings/{id}/` | move to trash (204) | I (P2 §2.2 trash exists) | US-035 |
+| GET | `/api/drawings/trash/` | trashed files | O path (P2 §2.2) | US-035 |
+| POST | `/api/drawings/restore/` | `{ids:[...]}` | O (P2 §2.2) | US-035 |
+| POST | `/api/drawings/permanent-delete/` | `{ids:[...]}` | O (P2 §2.2) | US-035 |
+| POST | `/api/drawings/{id}/upload_version/` | multipart `file` → new version | O path (P2 §2.2) | US-036 |
+| POST | `/api/drawings/upload-zip/` | multipart zip | O path (P2 §2.2) | US-039 (BD) |
+| GET | `/api/versions/{id}/file/` | viewable PDF (original or converted from DXF) | A (replaces signed S3 URLs, DR-07) | US-038 |
+| GET | `/api/versions/{id}/original/` | original upload (PDF/DXF/STEP) | I (P1 §2.9 #8–9) | US-038 |
+| GET | `/api/versions/{id}/annotated-pdf/` | PDF with numbered pins + comment table | I (P1 §2.9 #10, per drawing there) | US-059 |
+| GET | `/api/versions/{id}/glb/` | web mesh | A | US-101 |
+| GET | `/api/versions/{id}/faces/` | face map JSON | A (DR-10) | US-101 |
+| GET | `/api/versions/{id}/model-info/` | model info JSON; `?include=summary` adds the AI geometry summary | O (P3 §2.6); param A | US-101, US-102, US-104 |
+
+## Comments
+| Method | Path | Purpose | Basis | Story |
+|---|---|---|---|---|
+| GET | `/api/comments/?version={id}` | comments with nested `replies[]` and reactions | O (EV comment list) | US-050 |
+| POST | `/api/comments/` | `{version, page, x_percent, y_percent, shape, width_percent?, height_percent?, text}` or `{version, anchor, text}` for 3D | O fields (P2 §2.8, P1 §2.9); `anchor` I | US-051, US-052, US-112 |
+| PATCH | `/api/comments/{id}/` | `{text}` | O (P2 §2.8) | US-056 |
+| DELETE | `/api/comments/{id}/` | 204 | O (P2 §2.8) | US-056 |
+| POST | `/api/comments/{id}/resolve/` | → `status: resolved` | O (P3 §2.5) | US-055 |
+| POST | `/api/comments/{id}/reopen/` | → `status: open` | O (P2 §2.8) | US-055 |
+| POST | `/api/comments/{id}/dismiss_ai/` | AI only → `status: dismissed`, `ai_dismissed: true` | O (P2 §2.8) | US-074 |
+| POST | `/api/comments/{id}/feedback/` | `{feedback: "up"\|"down"\|null}` | O path; body I (stored field `user_feedback`, EV; P2 and P3 disagree on body) | US-074 |
+| POST | `/api/comments/{id}/reply/` | `{text}` → reply (+ Pen trigger) | O (P3 §2.4) | US-054, US-076 |
+| PATCH/DELETE | `/api/replies/{id}/` | edit / delete own reply | A | US-056 |
+| POST | `/api/comments/{id}/react/` | `{emoji}` toggles the user's reaction | O path (P2 §2.8) | US-057 |
+| POST | `/api/replies/{id}/react/` | `{emoji}` | I (E §1.3, no raw evidence) | US-057 |
+
+## AI runs, usage
+| Method | Path | Purpose | Basis | Story |
+|---|---|---|---|---|
+| POST | `/api/versions/{id}/ai-review/` | `{review_profile_id?, custom_instructions?, depth?}` → 201 run | O (P3 §2.3; P2 §2.3) | US-060, US-073 |
+| GET | `/api/ai-review/{id}/status/` | run with `status`, `results`, credits | O (P3 §2.3) | US-060 |
+| GET | `/api/team/ai-usage/` | `{events[], credits_summary}` | O (P3 §3, EV) | US-061 |
+| GET/PUT | `/api/team/quota/` | `{credits_included}` per period | A | US-062 (DN) |
+
+## Reviews, checklists
+| Method | Path | Purpose | Basis | Story |
+|---|---|---|---|---|
+| GET | `/api/reviews/?version={id}` | review decisions | O (EV query `reviews`) | US-072, US-090 |
+| POST | `/api/reviews/` | `{version, decision, comment}` | I (decision object shape, EV) | US-090 |
+| GET | `/api/reviews/requests/?version={id}` | review requests | O (returns `[]`, EV) | US-091 (BD) |
+| GET/POST | `/api/checklists/?file_kind=` | templates | O (P2 §2.11, EV) | US-092 |
+| PUT/DELETE | `/api/checklists/{id}/` | update / delete | O (P2 §2.11) | US-092 |
+| GET/PUT/DELETE | `/api/versions/{id}/checklist/` | attached checklist `{checklist_id}` | O (P2 §2.11) | US-093 |
+| POST | `/api/versions/{id}/checklist/ticks/` | `{item_id, state: bool}` | O (P2 §2.11) | US-093 |
+
+## Profiles, references
+| Method | Path | Purpose | Basis | Story |
+|---|---|---|---|---|
+| GET | `/api/ai-review-profiles/` | `{review_profiles[], max_length:5000, max_profiles:100, feature_available}` | O (EV) | US-080 |
+| POST | `/api/ai-review-profiles/` | create | I (E §4.2; standard REST) | US-080 |
+| PATCH/DELETE | `/api/ai-review-profiles/{id}/` | update / delete | I | US-080 |
+| POST | `/api/ai-review-profiles/reorder/` | `{ids:[...]}` | A (field `position` O) | US-081 |
+| GET | `/api/review-onboarding/` | wizard options (focus keys); we return only `options` | O (EV `authenticated_review_onboarding.json`) | US-083 |
+| POST | `/api/review-onboarding/draft/` | `{focus[], focus_text, rules, dont_flag, file_kind}` → 202 `{run_id}`; draft arrives in the run's `results` (vendor answers synchronously; we use a job per architecture rule 2) | O path (P3 §2.2); async A | US-083 |
+| POST | `/api/review-onboarding/profile/` | `{name, instructions, file_kind}` → profile | O (P3 §2.2) | US-083 |
+| GET/POST | `/api/reference-documents/` | list / upload PDF (≤50 MB) | O path (EV settings network), limit O (screen text) | US-084 |
+| DELETE | `/api/reference-documents/{id}/` | delete | A | US-084 |
+
+## Pending decision (add rows above when the decision is made)
+| Method | Path | Story |
+|---|---|---|
+| GET | `/api/ai-review-profiles/library/?file_kind=` | US-082 (OQ-10) |
+| POST | `/api/ai-review-profiles/library/{library_key}/copy/` | US-082 (OQ-10) |
+
+## Not in v1 (paths observed, no story builds them)
+Public `/api/v1/*` with API keys; `/api/api-keys/`; `/api/subscription/*` (Stripe); `/api/binders/*`, `/api/packages/*` (BD stories only); `/api/mating-checks/*`; `/api/step-generation/*`, `/api/drawing-documents/*`, `/api/autodraft-profiles/` (EPIC-16, DN); `/api/upload-requests/`; `/api/analytics/pageview/`; internal eval endpoints.

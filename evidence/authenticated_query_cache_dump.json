@@ -1,0 +1,1156 @@
+[
+  {
+    "queryKey": [
+      "me"
+    ],
+    "state": {
+      "id": 6173,
+      "username": "starvicky619@gmail.com",
+      "email": "starvicky619@gmail.com",
+      "first_name": "Vignesh",
+      "last_name": "M",
+      "language": "en",
+      "organization": "a",
+      "phone": "",
+      "is_superuser": false,
+      "has_usable_password": false,
+      "google_linked": true,
+      "team": {
+        "id": "e9d5adf8-17a8-46a7-b33d-7c5fa471eaf2",
+        "name": "a",
+        "country": "IN",
+        "country_name": "India",
+        "country_is_eu": false,
+        "vat_id": "",
+        "plan": "free",
+        "first_paid_at": null
+      },
+      "role": "admin",
+      "email_on_new_review": true,
+      "avatar": "",
+      "onboarding_completed": true,
+      "marketing_opt_in": true,
+      "is_impersonating": false,
+      "impersonator_email": null
+    },
+    "status": "success",
+    "dataUpdatedAt": 1793995236407
+  },
+  {
+    "queryKey": [
+      "drawings",
+      {
+        "sort": "last_updated",
+        "page": 1
+      }
+    ],
+    "state": {
+      "count": 2,
+      "next": null,
+      "previous": null,
+      "results": [
+        {
+          "type": "draft",
+          "id": "8be48de9-bc96-4489-87a9-8b25cb089c33",
+          "name": "Bracket Plate",
+          "title_block_name": "Bracket Plate",
+          "drawing": null,
+          "parent_drawing": null,
+          "parent_drawing_name": null,
+          "next_version_number": null,
+          "created_by": {
+            "id": 6173,
+            "username": "starvicky619@gmail.com",
+            "email": "starvicky619@gmail.com",
+            "first_name": "Vignesh",
+            "last_name": "M",
+            "language": "en",
+            "organization": "a",
+            "phone": "",
+            "is_superuser": false,
+            "has_usable_password": false,
+            "google_linked": true,
+            "team": {
+              "id": "e9d5adf8-17a8-46a7-b33d-7c5fa471eaf2",
+              "name": "a",
+              "country": "IN",
+              "country_name": "India",
+              "country_is_eu": false,
+              "vat_id": "",
+              "plan": "free",
+              "first_paid_at": null
+            },
+            "role": "admin",
+            "email_on_new_review": true,
+            "avatar": "",
+            "onboarding_completed": true
+          },
+          "created_at": "2026-11-06T10:56:28.614896Z",
+          "updated_at": "2026-11-06T10:56:58.429221Z",
+          "folder_id": null,
+          "folder_name": null,
+          "my_role": "owner",
+          "source_model": null
+        },
+        {
+          "type": "drawing",
+          "id": "8c6e1b36-7042-4bab-81fa-d2435695933c",
+          "name": "bracket-weldment",
+          "kind": "drawing",
+          "slug": null,
+          "created_by": {
+            "id": 6173,
+            "username": "starvicky619@gmail.com",
+            "email": "starvicky619@gmail.com",
+            "first_name": "Vignesh",
+            "last_name": "M",
+            "language": "en",
+            "organization": "a",
+            "phone": "",
+            "is_superuser": false,
+            "has_usable_password": false,
+            "google_linked": true,
+            "team": {
+              "id": "e9d5adf8-17a8-46a7-b33d-7c5fa471eaf2",
+              "name": "a",
+              "country": "IN",
+              "country_name": "India",
+              "country_is_eu": false,
+              "vat_id": "",
+              "plan": "free",
+              "first_paid_at": null
+            },
+            "role": "admin",
+            "email_on_new_review": true,
+            "avatar": "",
+            "onboarding_completed": true
+          },
+          "created_at": "2026-11-06T10:49:57.888260Z",
+          "updated_at": "2026-11-06T10:49:57.888269Z",
+          "share_token": "db73c6fc-6890-4da4-961b-9f1cc710f4fe",
+          "link_sharing_enabled": false,
+          "versions": [
+            {
+              "id": "6af21c56-7f33-4c0c-8d85-7bd53874831b",
+              "version_number": 1,
+              "file": "https://s3.us-east-2.amazonaws.com/clearhandoff-media/drawings/bracket-weldment_K6HRmoT.pdf?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIA5T3AAUR52TL6LTLY%2F20261106%2Fus-east-2%2Fs3%2Faws4_request&X-Amz-Date=20261106T200036Z&X-Amz-Expires=3600&X-Amz-SignedHeaders=host&X-Amz-Signature=1438850f65ae39c106710816466fe3643580e67bca57e8811fc52b1563fc3e4e",
+              "dxf_file": null,
+              "step_file": null,
+              "glb_file": null,
+              "glb_status": null,
+              "glb_error": "",
+              "pdf_status": null,
+              "pdf_error": "",
+              "uploaded_by": {
+                "id": 6173,
+                "username": "starvicky619@gmail.com",
+                "email": "starvicky619@gmail.com",
+                "first_name": "Vignesh",
+                "last_name": "M",
+                "language": "en",
+                "organization": "a",
+                "phone": "",
+                "is_superuser": false,
+                "has_usable_password": false,
+                "google_linked": true,
+                "team": {
+                  "id": "e9d5adf8-17a8-46a7-b33d-7c5fa471eaf2",
+                  "name": "a",
+                  "country": "IN",
+                  "country_name": "India",
+                  "country_is_eu": false,
+                  "vat_id": "",
+                  "plan": "free",
+                  "first_paid_at": null
+                },
+                "role": "admin",
+                "email_on_new_review": true,
+                "avatar": "",
+                "onboarding_completed": true
+              },
+              "uploaded_at": "2026-11-06T10:49:58.160126Z",
+              "page_count": 1,
+              "comment_count": 2,
+              "open_comment_count": 1,
+              "review_status": null,
+              "reviewed_by": null,
+              "reviewed_at": null,
+              "has_successful_ai_review": true,
+              "ai_review_runs": [
+                {
+                  "id": "ad0eb86b-05ec-40ea-8cad-de6f3a76b4bc",
+                  "review_profile_id": "8e82e849-7995-4b18-8ed0-881ba48709ff",
+                  "review_profile_name": "a",
+                  "prior_ai_findings_in_context": true,
+                  "depth": "deep",
+                  "created_at": "2026-11-06T10:52:03.280959+00:00",
+                  "completed_at": "2026-11-06T10:52:37.690955+00:00",
+                  "findings_count": 2
+                }
+              ],
+              "active_ai_review": null,
+              "readout_data": null,
+              "is_staged": false,
+              "published_at": null,
+              "published_by": null,
+              "referenced_by": null
+            }
+          ],
+          "latest_version": {
+            "id": "6af21c56-7f33-4c0c-8d85-7bd53874831b",
+            "version_number": 1,
+            "file": "https://s3.us-east-2.amazonaws.com/clearhandoff-media/drawings/bracket-weldment_K6HRmoT.pdf?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIA5T3AAUR52TL6LTLY%2F20261106%2Fus-east-2%2Fs3%2Faws4_request&X-Amz-Date=20261106T200036Z&X-Amz-Expires=3600&X-Amz-SignedHeaders=host&X-Amz-Signature=1438850f65ae39c106710816466fe3643580e67bca57e8811fc52b1563fc3e4e",
+            "dxf_file": null,
+            "step_file": null,
+            "glb_file": null,
+            "glb_status": null,
+            "glb_error": "",
+            "pdf_status": null,
+            "pdf_error": "",
+            "uploaded_by": {
+              "id": 6173,
+              "username": "starvicky619@gmail.com",
+              "email": "starvicky619@gmail.com",
+              "first_name": "Vignesh",
+              "last_name": "M",
+              "language": "en",
+              "organization": "a",
+              "phone": "",
+              "is_superuser": false,
+              "has_usable_password": false,
+              "google_linked": true,
+              "team": {
+                "id": "e9d5adf8-17a8-46a7-b33d-7c5fa471eaf2",
+                "name": "a",
+                "country": "IN",
+                "country_name": "India",
+                "country_is_eu": false,
+                "vat_id": "",
+                "plan": "free",
+                "first_paid_at": null
+              },
+              "role": "admin",
+              "email_on_new_review": true,
+              "avatar": "",
+              "onboarding_completed": true
+            },
+            "uploaded_at": "2026-11-06T10:49:58.160126Z",
+            "page_count": 1,
+            "comment_count": 2,
+            "open_comment_count": 1,
+            "review_status": null,
+            "reviewed_by": null,
+            "reviewed_at": null,
+            "has_successful_ai_review": true,
+            "ai_review_runs": [
+              {
+                "id": "ad0eb86b-05ec-40ea-8cad-de6f3a76b4bc",
+                "review_profile_id": "8e82e849-7995-4b18-8ed0-881ba48709ff",
+                "review_profile_name": "a",
+                "prior_ai_findings_in_context": true,
+                "depth": "deep",
+                "created_at": "2026-11-06T10:52:03.280959+00:00",
+                "completed_at": "2026-11-06T10:52:37.690955+00:00",
+                "findings_count": 2
+              }
+            ],
+            "active_ai_review": null,
+            "readout_data": null,
+            "is_staged": false,
+            "published_at": null,
+            "published_by": null,
+            "referenced_by": null
+          },
+          "access_list": [
+            {
+              "id": "212b96a7-d325-4fcc-8339-a142c5a4908f",
+              "email": "starvicky619@gmail.com",
+              "role": "owner",
+              "invited_by": {
+                "id": 6173,
+                "username": "starvicky619@gmail.com",
+                "email": "starvicky619@gmail.com",
+                "first_name": "Vignesh",
+                "last_name": "M",
+                "language": "en",
+                "organization": "a",
+                "phone": "",
+                "is_superuser": false,
+                "has_usable_password": false,
+                "google_linked": true,
+                "team": {
+                  "id": "e9d5adf8-17a8-46a7-b33d-7c5fa471eaf2",
+                  "name": "a",
+                  "country": "IN",
+                  "country_name": "India",
+                  "country_is_eu": false,
+                  "vat_id": "",
+                  "plan": "free",
+                  "first_paid_at": null
+                },
+                "role": "admin",
+                "email_on_new_review": true,
+                "avatar": "",
+                "onboarding_completed": true
+              },
+              "created_at": "2026-11-06T10:49:57.889978Z",
+              "first_name": "Vignesh",
+              "last_name": "M",
+              "avatar": ""
+            }
+          ],
+          "from_upload_request_id": null,
+          "from_upload_request_name": null,
+          "from_upload_request_token": null,
+          "submitted_by": null,
+          "v1_uploaded_at": "2026-11-06T10:49:58.160126Z",
+          "has_staged": false,
+          "is_example": false,
+          "source_document_id": null,
+          "folder_id": null,
+          "folder_name": null,
+          "binder_id": null,
+          "binder_name": null,
+          "binder_revision_id": null,
+          "sheet_number": null,
+          "package_id": null,
+          "package_name": null,
+          "package_role": null,
+          "model_review_quotes": null,
+          "location": null,
+          "past_reviewers": null
+        }
+      ]
+    },
+    "status": "success",
+    "dataUpdatedAt": 1793995237466
+  },
+  {
+    "queryKey": [
+      "folders",
+      "children",
+      "root:"
+    ],
+    "state": [],
+    "status": "success",
+    "dataUpdatedAt": 1793995237468
+  },
+  {
+    "queryKey": [
+      "binders",
+      "root:"
+    ],
+    "state": [],
+    "status": "success",
+    "dataUpdatedAt": 1793995237118
+  },
+  {
+    "queryKey": [
+      "packages",
+      "root:",
+      ""
+    ],
+    "state": [
+      {
+        "id": "bb996a12-89d3-40f4-969f-0968754a8eb9",
+        "name": "mounting-bracket",
+        "folder_id": null,
+        "file_count": 1,
+        "approved_files": 0,
+        "can_approve": false,
+        "revision_number": 1,
+        "draft_count": 1,
+        "decision": null,
+        "created_by": {
+          "id": 6173,
+          "username": "starvicky619@gmail.com",
+          "email": "starvicky619@gmail.com",
+          "first_name": "Vignesh",
+          "last_name": "M",
+          "language": "en",
+          "organization": "a",
+          "phone": "",
+          "is_superuser": false,
+          "has_usable_password": false,
+          "google_linked": true,
+          "team": {
+            "id": "e9d5adf8-17a8-46a7-b33d-7c5fa471eaf2",
+            "name": "a",
+            "country": "IN",
+            "country_name": "India",
+            "country_is_eu": false,
+            "vat_id": "",
+            "plan": "free",
+            "first_paid_at": null
+          },
+          "role": "admin",
+          "email_on_new_review": true,
+          "avatar": "",
+          "onboarding_completed": true
+        },
+        "updated_at": "2026-11-06T10:58:41.733360Z"
+      }
+    ],
+    "status": "success",
+    "dataUpdatedAt": 1793995237389
+  },
+  {
+    "queryKey": [
+      "packages",
+      "shared"
+    ],
+    "state": [],
+    "status": "success",
+    "dataUpdatedAt": 1793995237139
+  },
+  {
+    "queryKey": [
+      "binders",
+      "shared"
+    ],
+    "state": [],
+    "status": "success",
+    "dataUpdatedAt": 1793995237203
+  },
+  {
+    "queryKey": [
+      "drawing-documents",
+      "shared"
+    ],
+    "state": [],
+    "status": "success",
+    "dataUpdatedAt": 1793995237387
+  },
+  {
+    "queryKey": [
+      "folders",
+      "detail",
+      ""
+    ],
+    "status": "pending",
+    "dataUpdatedAt": 0
+  },
+  {
+    "queryKey": [
+      "drives"
+    ],
+    "state": [
+      {
+        "id": "cb773799-713e-41f4-97e0-cadea3aca1d6",
+        "kind": "team",
+        "name": "a",
+        "role": "owner",
+        "external": false,
+        "member_count": 1,
+        "externals": []
+      },
+      {
+        "id": "05cd4607-1dce-490f-a5f8-0d08911d6181",
+        "kind": "personal",
+        "name": "My drive",
+        "role": "owner",
+        "external": false,
+        "member_count": 0,
+        "externals": []
+      }
+    ],
+    "status": "success",
+    "dataUpdatedAt": 1793995237388
+  },
+  {
+    "queryKey": [
+      "folders",
+      "access",
+      ""
+    ],
+    "status": "pending",
+    "dataUpdatedAt": 0
+  },
+  {
+    "queryKey": [
+      "folders",
+      "shared"
+    ],
+    "status": "pending",
+    "dataUpdatedAt": 0
+  },
+  {
+    "queryKey": [
+      "drawings",
+      "team_members"
+    ],
+    "state": [
+      {
+        "id": 6173,
+        "email": "starvicky619@gmail.com",
+        "first_name": "Vignesh",
+        "last_name": "M"
+      }
+    ],
+    "status": "success",
+    "dataUpdatedAt": 1793995237469
+  },
+  {
+    "queryKey": [
+      "drawings",
+      "shared",
+      1
+    ],
+    "state": {
+      "count": 0,
+      "next": null,
+      "previous": null,
+      "results": []
+    },
+    "status": "success",
+    "dataUpdatedAt": 1793995237387
+  },
+  {
+    "queryKey": [
+      "subscription"
+    ],
+    "state": {
+      "plan": "free",
+      "status": "active",
+      "trial_tier": "",
+      "trial_started_at": null,
+      "trial_ends_at": null,
+      "trial_expired": false,
+      "legacy_pricing": false,
+      "billing_period": "monthly",
+      "current_period_end": "2026-12-06T04:41:44.054633Z",
+      "credits_reset_date": "2026-12-06T04:41:44.054633Z",
+      "cancel_at_period_end": false,
+      "credits_included": 0,
+      "pack": null,
+      "bonus_credits": 0,
+      "one_off_credits": 0,
+      "credits_used": 0,
+      "credits_remaining": 0,
+      "team_name": "a",
+      "can_manage_billing": true,
+      "currency": "EUR",
+      "overage_behavior": "autocharge",
+      "overage_cap": null,
+      "overage_used": 0,
+      "overage_cost": 0,
+      "overage_price": null,
+      "can_use_overage": false,
+      "next_overage_invoice_date": null,
+      "seats": 1,
+      "seats_used": 1,
+      "seats_pending": 0,
+      "is_over_seat_limit": false,
+      "previous_plan": null,
+      "active_drawings_count": 4,
+      "active_drawings_limit": 500,
+      "bonus_drawings": 0
+    },
+    "status": "success",
+    "dataUpdatedAt": 1793995237156
+  },
+  {
+    "queryKey": [
+      "uploadRequests"
+    ],
+    "state": [],
+    "status": "success",
+    "dataUpdatedAt": 1793995237231
+  },
+  {
+    "queryKey": [
+      "folder-delete-preview",
+      null
+    ],
+    "status": "pending",
+    "dataUpdatedAt": 0
+  },
+  {
+    "queryKey": [
+      "folders",
+      "children",
+      "root:undefined"
+    ],
+    "status": "pending",
+    "dataUpdatedAt": 0
+  },
+  {
+    "queryKey": [
+      "folders",
+      "detail",
+      null
+    ],
+    "status": "pending",
+    "dataUpdatedAt": 0
+  },
+  {
+    "queryKey": [
+      "folders",
+      "children",
+      "root:cb773799-713e-41f4-97e0-cadea3aca1d6"
+    ],
+    "status": "pending",
+    "dataUpdatedAt": 0
+  },
+  {
+    "queryKey": [
+      "drawing",
+      "8c6e1b36-7042-4bab-81fa-d2435695933c",
+      null
+    ],
+    "state": {
+      "id": "8c6e1b36-7042-4bab-81fa-d2435695933c",
+      "name": "bracket-weldment",
+      "kind": "drawing",
+      "slug": null,
+      "created_by": {
+        "id": 6173,
+        "username": "starvicky619@gmail.com",
+        "email": "starvicky619@gmail.com",
+        "first_name": "Vignesh",
+        "last_name": "M",
+        "language": "en",
+        "organization": "a",
+        "phone": "",
+        "is_superuser": false,
+        "has_usable_password": false,
+        "google_linked": true,
+        "team": {
+          "id": "e9d5adf8-17a8-46a7-b33d-7c5fa471eaf2",
+          "name": "a",
+          "country": "IN",
+          "country_name": "India",
+          "country_is_eu": false,
+          "vat_id": "",
+          "plan": "free",
+          "first_paid_at": null
+        },
+        "role": "admin",
+        "email_on_new_review": true,
+        "avatar": "",
+        "onboarding_completed": true
+      },
+      "created_at": "2026-11-06T10:49:57.888260Z",
+      "updated_at": "2026-11-06T10:49:57.888269Z",
+      "share_token": "db73c6fc-6890-4da4-961b-9f1cc710f4fe",
+      "link_sharing_enabled": false,
+      "versions": [
+        {
+          "id": "6af21c56-7f33-4c0c-8d85-7bd53874831b",
+          "version_number": 1,
+          "file": "https://s3.us-east-2.amazonaws.com/clearhandoff-media/drawings/bracket-weldment_K6HRmoT.pdf?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIA5T3AAUR52TL6LTLY%2F20261106%2Fus-east-2%2Fs3%2Faws4_request&X-Amz-Date=20261106T200103Z&X-Amz-Expires=3600&X-Amz-SignedHeaders=host&X-Amz-Signature=3688c3b12d3bb03afe15009dc6d8e6c2ec650165341d88b6a8e47c66fcb02dff",
+          "dxf_file": null,
+          "step_file": null,
+          "glb_file": null,
+          "glb_status": null,
+          "glb_error": "",
+          "pdf_status": null,
+          "pdf_error": "",
+          "uploaded_by": {
+            "id": 6173,
+            "username": "starvicky619@gmail.com",
+            "email": "starvicky619@gmail.com",
+            "first_name": "Vignesh",
+            "last_name": "M",
+            "language": "en",
+            "organization": "a",
+            "phone": "",
+            "is_superuser": false,
+            "has_usable_password": false,
+            "google_linked": true,
+            "team": {
+              "id": "e9d5adf8-17a8-46a7-b33d-7c5fa471eaf2",
+              "name": "a",
+              "country": "IN",
+              "country_name": "India",
+              "country_is_eu": false,
+              "vat_id": "",
+              "plan": "free",
+              "first_paid_at": null
+            },
+            "role": "admin",
+            "email_on_new_review": true,
+            "avatar": "",
+            "onboarding_completed": true
+          },
+          "uploaded_at": "2026-11-06T10:49:58.160126Z",
+          "page_count": 1,
+          "comment_count": 2,
+          "open_comment_count": 1,
+          "review_status": null,
+          "reviewed_by": null,
+          "reviewed_at": null,
+          "has_successful_ai_review": true,
+          "ai_review_runs": [
+            {
+              "id": "ad0eb86b-05ec-40ea-8cad-de6f3a76b4bc",
+              "review_profile_id": "8e82e849-7995-4b18-8ed0-881ba48709ff",
+              "review_profile_name": "a",
+              "custom_instructions": "Focus:\nWelds.",
+              "reference_document_names": [],
+              "prior_ai_findings_in_context": true,
+              "depth": "deep",
+              "created_at": "2026-11-06T10:52:03.280959+00:00",
+              "completed_at": "2026-11-06T10:52:37.690955+00:00",
+              "findings_count": 2
+            }
+          ],
+          "active_ai_review": null,
+          "readout_data": null,
+          "is_staged": false,
+          "published_at": null,
+          "published_by": null,
+          "referenced_by": null
+        }
+      ],
+      "latest_version": {
+        "id": "6af21c56-7f33-4c0c-8d85-7bd53874831b",
+        "version_number": 1,
+        "file": "https://s3.us-east-2.amazonaws.com/clearhandoff-media/drawings/bracket-weldment_K6HRmoT.pdf?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIA5T3AAUR52TL6LTLY%2F20261106%2Fus-east-2%2Fs3%2Faws4_request&X-Amz-Date=20261106T200103Z&X-Amz-Expires=3600&X-Amz-SignedHeaders=host&X-Amz-Signature=3688c3b12d3bb03afe15009dc6d8e6c2ec650165341d88b6a8e47c66fcb02dff",
+        "dxf_file": null,
+        "step_file": null,
+        "glb_file": null,
+        "glb_status": null,
+        "glb_error": "",
+        "pdf_status": null,
+        "pdf_error": "",
+        "uploaded_by": {
+          "id": 6173,
+          "username": "starvicky619@gmail.com",
+          "email": "starvicky619@gmail.com",
+          "first_name": "Vignesh",
+          "last_name": "M",
+          "language": "en",
+          "organization": "a",
+          "phone": "",
+          "is_superuser": false,
+          "has_usable_password": false,
+          "google_linked": true,
+          "team": {
+            "id": "e9d5adf8-17a8-46a7-b33d-7c5fa471eaf2",
+            "name": "a",
+            "country": "IN",
+            "country_name": "India",
+            "country_is_eu": false,
+            "vat_id": "",
+            "plan": "free",
+            "first_paid_at": null
+          },
+          "role": "admin",
+          "email_on_new_review": true,
+          "avatar": "",
+          "onboarding_completed": true
+        },
+        "uploaded_at": "2026-11-06T10:49:58.160126Z",
+        "page_count": 1,
+        "comment_count": 2,
+        "open_comment_count": 1,
+        "review_status": null,
+        "reviewed_by": null,
+        "reviewed_at": null,
+        "has_successful_ai_review": true,
+        "ai_review_runs": [
+          {
+            "id": "ad0eb86b-05ec-40ea-8cad-de6f3a76b4bc",
+            "review_profile_id": "8e82e849-7995-4b18-8ed0-881ba48709ff",
+            "review_profile_name": "a",
+            "custom_instructions": "Focus:\nWelds.",
+            "reference_document_names": [],
+            "prior_ai_findings_in_context": true,
+            "depth": "deep",
+            "created_at": "2026-11-06T10:52:03.280959+00:00",
+            "completed_at": "2026-11-06T10:52:37.690955+00:00",
+            "findings_count": 2
+          }
+        ],
+        "active_ai_review": null,
+        "readout_data": null,
+        "is_staged": false,
+        "published_at": null,
+        "published_by": null,
+        "referenced_by": null
+      },
+      "access_list": [
+        {
+          "id": "212b96a7-d325-4fcc-8339-a142c5a4908f",
+          "email": "starvicky619@gmail.com",
+          "role": "owner",
+          "invited_by": {
+            "id": 6173,
+            "username": "starvicky619@gmail.com",
+            "email": "starvicky619@gmail.com",
+            "first_name": "Vignesh",
+            "last_name": "M",
+            "language": "en",
+            "organization": "a",
+            "phone": "",
+            "is_superuser": false,
+            "has_usable_password": false,
+            "google_linked": true,
+            "team": {
+              "id": "e9d5adf8-17a8-46a7-b33d-7c5fa471eaf2",
+              "name": "a",
+              "country": "IN",
+              "country_name": "India",
+              "country_is_eu": false,
+              "vat_id": "",
+              "plan": "free",
+              "first_paid_at": null
+            },
+            "role": "admin",
+            "email_on_new_review": true,
+            "avatar": "",
+            "onboarding_completed": true
+          },
+          "created_at": "2026-11-06T10:49:57.889978Z",
+          "first_name": "Vignesh",
+          "last_name": "M",
+          "avatar": ""
+        }
+      ],
+      "from_upload_request_id": null,
+      "from_upload_request_name": null,
+      "from_upload_request_token": null,
+      "submitted_by": null,
+      "v1_uploaded_at": "2026-11-06T10:49:58.160126Z",
+      "has_staged": false,
+      "is_example": false,
+      "source_document_id": null,
+      "folder_id": null,
+      "folder_name": null,
+      "binder_id": null,
+      "binder_name": null,
+      "binder_revision_id": null,
+      "sheet_number": null,
+      "package_id": null,
+      "package_name": null,
+      "package_role": null,
+      "model_review_quotes": null,
+      "location": {
+        "drive": {
+          "id": "cb773799-713e-41f4-97e0-cadea3aca1d6",
+          "kind": "team",
+          "name": "a"
+        },
+        "folder": null,
+        "package": null,
+        "people": [
+          {
+            "key": "team:e9d5adf8-17a8-46a7-b33d-7c5fa471eaf2",
+            "kind": "team",
+            "team_id": "e9d5adf8-17a8-46a7-b33d-7c5fa471eaf2",
+            "name": "a",
+            "member_count": 1,
+            "role": "editor",
+            "source": "drive"
+          }
+        ],
+        "team": [
+          {
+            "email": "starvicky619@gmail.com",
+            "first_name": "Vignesh",
+            "last_name": "M",
+            "avatar": ""
+          }
+        ]
+      },
+      "past_reviewers": []
+    },
+    "status": "success",
+    "dataUpdatedAt": 1793995264077
+  },
+  {
+    "queryKey": [
+      "binder",
+      null,
+      null
+    ],
+    "status": "pending",
+    "dataUpdatedAt": 0
+  },
+  {
+    "queryKey": [
+      "comments",
+      "6af21c56-7f33-4c0c-8d85-7bd53874831b"
+    ],
+    "state": [
+      {
+        "id": "054ebc0b-5083-453f-a721-ef67a5e6ffb3",
+        "drawing_version": "6af21c56-7f33-4c0c-8d85-7bd53874831b",
+        "page": 1,
+        "x_percent": 50.2,
+        "y_percent": 26.4,
+        "shape": "pin",
+        "width_percent": null,
+        "height_percent": null,
+        "text": "Weld metal is shown on both sides of the upright-to-base joint, but no weld symbol or note specifies weld size, longitudinal extent, or required sides. The fabricator therefore has no acceptance criterion for the joint and could supply undersized or incomplete welds.",
+        "checklist_item": "",
+        "status": "resolved",
+        "source": "ai",
+        "ai_confidence": "High",
+        "ai_suggested_fix": "Add a weld specification defining the weld type, size or throat, required sides, and extent along the upright-to-base joint.",
+        "ai_dismissed": false,
+        "reference_citation": null,
+        "pen_version": "2.2",
+        "ai_review_profile_name": "a",
+        "ai_review_run": "ad0eb86b-05ec-40ea-8cad-de6f3a76b4bc",
+        "anchor": null,
+        "carried_from": null,
+        "is_unpinned": false,
+        "carried_from_version": null,
+        "resolved_in_version_number": null,
+        "created_by": null,
+        "created_at": "2026-11-06T10:52:37.682887Z",
+        "updated_at": "2026-11-06T10:54:21.924928Z",
+        "replies": [
+          {
+            "id": "b3b82732-a055-4441-96e2-519797d331a3",
+            "text": "@pen should this be a fillet weld?",
+            "source": "human",
+            "created_by": {
+              "id": 6173,
+              "username": "starvicky619@gmail.com",
+              "email": "starvicky619@gmail.com",
+              "first_name": "Vignesh",
+              "last_name": "M",
+              "language": "en",
+              "organization": "a",
+              "phone": "",
+              "is_superuser": false,
+              "has_usable_password": false,
+              "google_linked": true,
+              "team": {
+                "id": "e9d5adf8-17a8-46a7-b33d-7c5fa471eaf2",
+                "name": "a",
+                "country": "IN",
+                "country_name": "India",
+                "country_is_eu": false,
+                "vat_id": "",
+                "plan": "free",
+                "first_paid_at": null
+              },
+              "role": "admin",
+              "email_on_new_review": true,
+              "avatar": "",
+              "onboarding_completed": true
+            },
+            "created_at": "2026-11-06T10:53:43.257926Z",
+            "reference_citation": null,
+            "reactions": {
+              "\ud83d\udc40": 1
+            },
+            "user_reactions": [],
+            "reaction_users": {
+              "\ud83d\udc40": [
+                "AI"
+              ]
+            }
+          },
+          {
+            "id": "d4901a2a-756d-46b8-a592-41df8964bdbb",
+            "text": "Yes, a fillet weld appears appropriate for the upright-to-base T-joint. The drawing depicts triangular weld metal on both sides, but that shape does not define the weld requirement. Add a fillet-weld symbol specifying the required size, length, and whether both sides are to be welded continuously. The size should be set from the joint\u2019s loading requirements, not inferred from the drawing.",
+            "source": "ai",
+            "created_by": null,
+            "created_at": "2026-11-06T10:53:49.441556Z",
+            "reference_citation": null,
+            "reactions": {},
+            "user_reactions": [],
+            "reaction_users": {}
+          }
+        ],
+        "reply_count": 2,
+        "user_feedback": "up",
+        "reactions": {},
+        "user_reactions": [],
+        "reaction_users": {}
+      },
+      {
+        "id": "1bd6d8c3-bab1-4d89-bddd-7cafbe55689d",
+        "drawing_version": "6af21c56-7f33-4c0c-8d85-7bd53874831b",
+        "page": 1,
+        "x_percent": 73.3,
+        "y_percent": 55.4,
+        "shape": "pin",
+        "width_percent": null,
+        "height_percent": null,
+        "text": "The front-to-back depth of the base and corresponding upright length are not dimensioned. The boxed 20 locates the hole axes from datum B but does not define the opposite edge, so plates of different depths cannot be distinguished as acceptable or unacceptable.",
+        "checklist_item": "",
+        "status": "open",
+        "source": "ai",
+        "ai_confidence": "High",
+        "ai_suggested_fix": "Dimension the base's overall front-to-back depth and define the upright's length and end alignment, using a shared requirement if their ends are intended to be flush.",
+        "ai_dismissed": false,
+        "reference_citation": null,
+        "pen_version": "2.2",
+        "ai_review_profile_name": "a",
+        "ai_review_run": "ad0eb86b-05ec-40ea-8cad-de6f3a76b4bc",
+        "anchor": null,
+        "carried_from": null,
+        "is_unpinned": false,
+        "carried_from_version": null,
+        "resolved_in_version_number": null,
+        "created_by": null,
+        "created_at": "2026-11-06T10:52:37.685834Z",
+        "updated_at": "2026-11-06T10:52:37.685846Z",
+        "replies": [],
+        "reply_count": 0,
+        "user_feedback": null,
+        "reactions": {},
+        "user_reactions": [],
+        "reaction_users": {}
+      }
+    ],
+    "status": "success",
+    "dataUpdatedAt": 1793995264799
+  },
+  {
+    "queryKey": [
+      "reviews",
+      "6af21c56-7f33-4c0c-8d85-7bd53874831b"
+    ],
+    "state": [
+      {
+        "id": "bb7755e7-f715-4916-857b-dfcea3e32cb1",
+        "drawing_version": "6af21c56-7f33-4c0c-8d85-7bd53874831b",
+        "decision": "comment",
+        "comment": "The drawing is not ready for release: the T-joint welds lack fabrication requirements, and the weldment's front-to-back depth is not defined. These omissions prevent consistent fabrication and dimensional acceptance.\n\nThe AI suggests requesting changes.",
+        "is_ai": true,
+        "ai_recommendation": "request_changes",
+        "pen_version": "2.2",
+        "ai_review_profile_name": "a",
+        "ai_review_run": "ad0eb86b-05ec-40ea-8cad-de6f3a76b4bc",
+        "created_by": null,
+        "created_at": "2026-11-06T10:52:37.689399Z",
+        "replies": [],
+        "reply_count": 0,
+        "addressed_in_version_number": null,
+        "reactions": {},
+        "user_reactions": [],
+        "reaction_users": {}
+      }
+    ],
+    "status": "success",
+    "dataUpdatedAt": 1793995264772
+  },
+  {
+    "queryKey": [
+      "review-requests",
+      "6af21c56-7f33-4c0c-8d85-7bd53874831b"
+    ],
+    "state": [],
+    "status": "success",
+    "dataUpdatedAt": 1793995264760
+  },
+  {
+    "queryKey": [
+      "aiReviewProfiles"
+    ],
+    "state": {
+      "review_profiles": [
+        {
+          "id": "8e82e849-7995-4b18-8ed0-881ba48709ff",
+          "name": "a",
+          "instructions": "Focus:\nWelds.",
+          "library_key": null,
+          "file_kind": "drawing",
+          "is_starter": false,
+          "position": 0,
+          "reference_document_ids": [],
+          "created_at": "2026-11-06T10:52:02.911853+00:00",
+          "updated_at": "2026-11-06T10:52:02.911863+00:00",
+          "created_by": {
+            "id": 6173,
+            "email": "starvicky619@gmail.com",
+            "first_name": "Vignesh",
+            "last_name": "M"
+          },
+          "updated_by": {
+            "id": 6173,
+            "email": "starvicky619@gmail.com",
+            "first_name": "Vignesh",
+            "last_name": "M"
+          }
+        }
+      ],
+      "max_length": 5000,
+      "max_profiles": 100,
+      "feature_available": true
+    },
+    "status": "success",
+    "dataUpdatedAt": 1793995264744
+  },
+  {
+    "queryKey": [
+      "ai-review-replay",
+      null
+    ],
+    "status": "pending",
+    "dataUpdatedAt": 0
+  },
+  {
+    "queryKey": [
+      "reviews",
+      null
+    ],
+    "status": "pending",
+    "dataUpdatedAt": 0
+  },
+  {
+    "queryKey": [
+      "ai-review",
+      null
+    ],
+    "status": "pending",
+    "dataUpdatedAt": 0
+  },
+  {
+    "queryKey": [
+      "reviewOnboarding"
+    ],
+    "status": "pending",
+    "dataUpdatedAt": 0
+  },
+  {
+    "queryKey": [
+      "penFeedback",
+      "6af21c56-7f33-4c0c-8d85-7bd53874831b"
+    ],
+    "state": {
+      "due": true,
+      "run_id": "ad0eb86b-05ec-40ea-8cad-de6f3a76b4bc",
+      "asked_about": "Welds, explore ir"
+    },
+    "status": "success",
+    "dataUpdatedAt": 1793995264729
+  },
+  {
+    "queryKey": [
+      "version-checklist",
+      "6af21c56-7f33-4c0c-8d85-7bd53874831b"
+    ],
+    "state": {
+      "checklist": null,
+      "previous": null,
+      "can_add": true,
+      "can_remove": false
+    },
+    "status": "success",
+    "dataUpdatedAt": 1793995264759
+  },
+  {
+    "queryKey": [
+      "checklists"
+    ],
+    "state": [],
+    "status": "success",
+    "dataUpdatedAt": 1793995265181
+  },
+  {
+    "queryKey": [
+      "stagedChecklist",
+      "8c6e1b36-7042-4bab-81fa-d2435695933c"
+    ],
+    "status": "pending",
+    "dataUpdatedAt": 0
+  }
+]

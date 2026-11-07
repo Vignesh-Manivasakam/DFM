@@ -1,0 +1,400 @@
+{
+  "settings": {
+    "requested": "https://www.clearhandoff.com/settings",
+    "actual_url": "https://www.clearhandoff.com/en",
+    "title": "Engineering Drawing Review With AI | ClearHandoff",
+    "body_snippet": "ClearHandoff\nProduct\nSolutions\nFree tools\nPricing\nEnglish\nV\nAI drawing review before manufacturing\n\nFaster reviews, fewer errors. One place for your team to collaborate on drawings and hand them off.\n\nTry with example drawing\nUpload your drawing\n\nAI feedback in minutes. Free to start, no credit card needed.\n\nUSED AT\nHOW IT WORKS\nFrom CAD to manufacturing. No more email threads, no more PowerPoint markups.\n\n1\n\nDrawing done? Upload it.\n\nDrop a PDF or DXF from any CAD system. Your file stays private and secure.\n\n2\n\nAI does the first pass\n\nAI flags missing specs, inconsistencies, and manufacturing problems \u2014 in minutes.\n\n3\n\nReview, approve, hand off\n\nPin comments, track what's resolved. Everyone \u2014 team and suppliers \u2014 reviews in one place.\n\nWHAT YOU GET\nAI handles the first-pass review\n\nA second pair of eyes that flags missing tolerances, conflicting dimensions, and common errors \u2014 so your engineers can focus on the decisions that need human judgment. Every finding is a suggestion, not a verdict.\n\nPen\n\nAI REVIEW\n\nDiameter dimension missing between the \u00d845 k6 journal and the pinion.\n\nComment exactly where it matters\n\nPin comments directly on the drawing. No more ambiguous references or hunting for what someone meant.\n\nSarah Collins\n\n\u00d845 k6 bearing seat: do you need this ground or is turned acceptable?\n\nMartin Keller\n\nGround, please. The bearing sits there.\n\nKnow what's resolved\n(no 'did you fix that?' loops)\n\nTrack open issues, resolved items, and items needing clarification. Ever",
+    "network_requests": [
+      {
+        "type": "request",
+        "method": "POST",
+        "url": "https://www.clearhandoff.com/api/analytics/pageview/"
+      },
+      {
+        "type": "request",
+        "method": "GET",
+        "url": "https://www.clearhandoff.com/api/auth/me/"
+      },
+      {
+        "type": "request",
+        "method": "POST",
+        "url": "https://www.clearhandoff.com/api/analytics/pageview/"
+      },
+      {
+        "type": "response",
+        "status": 201,
+        "url": "https://www.clearhandoff.com/api/analytics/pageview/"
+      },
+      {
+        "type": "response",
+        "status": 200,
+        "url": "https://www.clearhandoff.com/api/auth/me/"
+      },
+      {
+        "type": "request",
+        "method": "GET",
+        "url": "https://www.clearhandoff.com/api/subscription/"
+      },
+      {
+        "type": "request",
+        "method": "GET",
+        "url": "https://www.clearhandoff.com/api/stripe/mode/"
+      },
+      {
+        "type": "response",
+        "status": 201,
+        "url": "https://www.clearhandoff.com/api/analytics/pageview/"
+      },
+      {
+        "type": "response",
+        "status": 200,
+        "url": "https://www.clearhandoff.com/api/stripe/mode/"
+      },
+      {
+        "type": "response",
+        "status": 200,
+        "url": "https://www.clearhandoff.com/api/subscription/"
+      }
+    ]
+  },
+  "settings_review_profiles": {
+    "requested": "https://www.clearhandoff.com/settings/review-profiles",
+    "actual_url": "https://www.clearhandoff.com/en",
+    "title": "Engineering Drawing Review With AI | ClearHandoff",
+    "body_snippet": "ClearHandoff\nProduct\nSolutions\nFree tools\nPricing\nEnglish\nV\nAI drawing review before manufacturing\n\nFaster reviews, fewer errors. One place for your team to collaborate on drawings and hand them off.\n\nTry with example drawing\nUpload your drawing\n\nAI feedback in minutes. Free to start, no credit card needed.\n\nUSED AT\nHOW IT WORKS\nFrom CAD to manufacturing. No more email threads, no more PowerPoint markups.\n\n1\n\nDrawing done? Upload it.\n\nDrop a PDF or DXF from any CAD system. Your file stays private and secure.\n\n2\n\nAI does the first pass\n\nAI flags missing specs, inconsistencies, and manufacturing problems \u2014 in minutes.\n\n3\n\nReview, approve, hand off\n\nPin comments, track what's resolved. Everyone \u2014 team and suppliers \u2014 reviews in one place.\n\nWHAT YOU GET\nAI handles the first-pass review\n\nA second pair of eyes that flags missing tolerances, conflicting dimensions, and common errors \u2014 so your engineers can focus on the decisions that need human judgment. Every finding is a suggestion, not a verdict.\n\nPen\n\nAI REVIEW\n\nDiameter dimension missing between the \u00d845 k6 journal and the pinion.\n\nComment exactly where it matters\n\nPin comments directly on the drawing. No more ambiguous references or hunting for what someone meant.\n\nSarah Collins\n\n\u00d845 k6 bearing seat: do you need this ground or is turned acceptable?\n\nMartin Keller\n\nGround, please. The bearing sits there.\n\nKnow what's resolved\n(no 'did you fix that?' loops)\n\nTrack open issues, resolved items, and items needing clarification. Ever",
+    "network_requests": [
+      {
+        "type": "request",
+        "method": "POST",
+        "url": "https://www.clearhandoff.com/api/analytics/pageview/"
+      },
+      {
+        "type": "request",
+        "method": "GET",
+        "url": "https://www.clearhandoff.com/api/auth/me/"
+      },
+      {
+        "type": "request",
+        "method": "POST",
+        "url": "https://www.clearhandoff.com/api/analytics/pageview/"
+      },
+      {
+        "type": "request",
+        "method": "GET",
+        "url": "https://www.clearhandoff.com/api/stripe/mode/"
+      },
+      {
+        "type": "response",
+        "status": 201,
+        "url": "https://www.clearhandoff.com/api/analytics/pageview/"
+      },
+      {
+        "type": "response",
+        "status": 200,
+        "url": "https://www.clearhandoff.com/api/auth/me/"
+      },
+      {
+        "type": "request",
+        "method": "GET",
+        "url": "https://www.clearhandoff.com/api/subscription/"
+      },
+      {
+        "type": "request",
+        "method": "GET",
+        "url": "https://www.clearhandoff.com/api/stripe/mode/"
+      },
+      {
+        "type": "response",
+        "status": 201,
+        "url": "https://www.clearhandoff.com/api/analytics/pageview/"
+      },
+      {
+        "type": "response",
+        "status": 200,
+        "url": "https://www.clearhandoff.com/api/stripe/mode/"
+      },
+      {
+        "type": "response",
+        "status": 200,
+        "url": "https://www.clearhandoff.com/api/subscription/"
+      },
+      {
+        "type": "response",
+        "status": 200,
+        "url": "https://www.clearhandoff.com/api/stripe/mode/"
+      }
+    ]
+  },
+  "settings_team": {
+    "requested": "https://www.clearhandoff.com/settings/team",
+    "actual_url": "https://www.clearhandoff.com/en",
+    "title": "Engineering Drawing Review With AI | ClearHandoff",
+    "body_snippet": "ClearHandoff\nProduct\nSolutions\nFree tools\nPricing\nEnglish\nV\nAI drawing review before manufacturing\n\nFaster reviews, fewer errors. One place for your team to collaborate on drawings and hand them off.\n\nTry with example drawing\nUpload your drawing\n\nAI feedback in minutes. Free to start, no credit card needed.\n\nUSED AT\nHOW IT WORKS\nFrom CAD to manufacturing. No more email threads, no more PowerPoint markups.\n\n1\n\nDrawing done? Upload it.\n\nDrop a PDF or DXF from any CAD system. Your file stays private and secure.\n\n2\n\nAI does the first pass\n\nAI flags missing specs, inconsistencies, and manufacturing problems \u2014 in minutes.\n\n3\n\nReview, approve, hand off\n\nPin comments, track what's resolved. Everyone \u2014 team and suppliers \u2014 reviews in one place.\n\nWHAT YOU GET\nAI handles the first-pass review\n\nA second pair of eyes that flags missing tolerances, conflicting dimensions, and common errors \u2014 so your engineers can focus on the decisions that need human judgment. Every finding is a suggestion, not a verdict.\n\nPen\n\nAI REVIEW\n\nDiameter dimension missing between the \u00d845 k6 journal and the pinion.\n\nComment exactly where it matters\n\nPin comments directly on the drawing. No more ambiguous references or hunting for what someone meant.\n\nSarah Collins\n\n\u00d845 k6 bearing seat: do you need this ground or is turned acceptable?\n\nMartin Keller\n\nGround, please. The bearing sits there.\n\nKnow what's resolved\n(no 'did you fix that?' loops)\n\nTrack open issues, resolved items, and items needing clarification. Ever",
+    "network_requests": [
+      {
+        "type": "request",
+        "method": "POST",
+        "url": "https://www.clearhandoff.com/api/analytics/pageview/"
+      },
+      {
+        "type": "request",
+        "method": "GET",
+        "url": "https://www.clearhandoff.com/api/auth/me/"
+      },
+      {
+        "type": "request",
+        "method": "POST",
+        "url": "https://www.clearhandoff.com/api/analytics/pageview/"
+      },
+      {
+        "type": "request",
+        "method": "GET",
+        "url": "https://www.clearhandoff.com/api/stripe/mode/"
+      },
+      {
+        "type": "response",
+        "status": 201,
+        "url": "https://www.clearhandoff.com/api/analytics/pageview/"
+      },
+      {
+        "type": "response",
+        "status": 200,
+        "url": "https://www.clearhandoff.com/api/auth/me/"
+      },
+      {
+        "type": "request",
+        "method": "GET",
+        "url": "https://www.clearhandoff.com/api/subscription/"
+      },
+      {
+        "type": "request",
+        "method": "GET",
+        "url": "https://www.clearhandoff.com/api/stripe/mode/"
+      },
+      {
+        "type": "response",
+        "status": 201,
+        "url": "https://www.clearhandoff.com/api/analytics/pageview/"
+      },
+      {
+        "type": "response",
+        "status": 200,
+        "url": "https://www.clearhandoff.com/api/stripe/mode/"
+      },
+      {
+        "type": "response",
+        "status": 200,
+        "url": "https://www.clearhandoff.com/api/subscription/"
+      },
+      {
+        "type": "response",
+        "status": 200,
+        "url": "https://www.clearhandoff.com/api/stripe/mode/"
+      }
+    ]
+  },
+  "settings_api_keys": {
+    "requested": "https://www.clearhandoff.com/settings/api-keys",
+    "actual_url": "https://www.clearhandoff.com/en",
+    "title": "Engineering Drawing Review With AI | ClearHandoff",
+    "body_snippet": "ClearHandoff\nProduct\nSolutions\nFree tools\nPricing\nEnglish\nV\nAI drawing review before manufacturing\n\nFaster reviews, fewer errors. One place for your team to collaborate on drawings and hand them off.\n\nTry with example drawing\nUpload your drawing\n\nAI feedback in minutes. Free to start, no credit card needed.\n\nUSED AT\nHOW IT WORKS\nFrom CAD to manufacturing. No more email threads, no more PowerPoint markups.\n\n1\n\nDrawing done? Upload it.\n\nDrop a PDF or DXF from any CAD system. Your file stays private and secure.\n\n2\n\nAI does the first pass\n\nAI flags missing specs, inconsistencies, and manufacturing problems \u2014 in minutes.\n\n3\n\nReview, approve, hand off\n\nPin comments, track what's resolved. Everyone \u2014 team and suppliers \u2014 reviews in one place.\n\nWHAT YOU GET\nAI handles the first-pass review\n\nA second pair of eyes that flags missing tolerances, conflicting dimensions, and common errors \u2014 so your engineers can focus on the decisions that need human judgment. Every finding is a suggestion, not a verdict.\n\nPen\n\nAI REVIEW\n\nDiameter dimension missing between the \u00d845 k6 journal and the pinion.\n\nComment exactly where it matters\n\nPin comments directly on the drawing. No more ambiguous references or hunting for what someone meant.\n\nSarah Collins\n\n\u00d845 k6 bearing seat: do you need this ground or is turned acceptable?\n\nMartin Keller\n\nGround, please. The bearing sits there.\n\nKnow what's resolved\n(no 'did you fix that?' loops)\n\nTrack open issues, resolved items, and items needing clarification. Ever",
+    "network_requests": [
+      {
+        "type": "request",
+        "method": "POST",
+        "url": "https://www.clearhandoff.com/api/analytics/pageview/"
+      },
+      {
+        "type": "request",
+        "method": "GET",
+        "url": "https://www.clearhandoff.com/api/auth/me/"
+      },
+      {
+        "type": "request",
+        "method": "POST",
+        "url": "https://www.clearhandoff.com/api/analytics/pageview/"
+      },
+      {
+        "type": "request",
+        "method": "GET",
+        "url": "https://www.clearhandoff.com/api/stripe/mode/"
+      },
+      {
+        "type": "response",
+        "status": 201,
+        "url": "https://www.clearhandoff.com/api/analytics/pageview/"
+      },
+      {
+        "type": "response",
+        "status": 200,
+        "url": "https://www.clearhandoff.com/api/auth/me/"
+      },
+      {
+        "type": "request",
+        "method": "GET",
+        "url": "https://www.clearhandoff.com/api/subscription/"
+      },
+      {
+        "type": "request",
+        "method": "GET",
+        "url": "https://www.clearhandoff.com/api/stripe/mode/"
+      },
+      {
+        "type": "response",
+        "status": 200,
+        "url": "https://www.clearhandoff.com/api/stripe/mode/"
+      },
+      {
+        "type": "response",
+        "status": 201,
+        "url": "https://www.clearhandoff.com/api/analytics/pageview/"
+      },
+      {
+        "type": "response",
+        "status": 200,
+        "url": "https://www.clearhandoff.com/api/subscription/"
+      },
+      {
+        "type": "response",
+        "status": 200,
+        "url": "https://www.clearhandoff.com/api/stripe/mode/"
+      }
+    ]
+  },
+  "settings_billing": {
+    "requested": "https://www.clearhandoff.com/settings/billing",
+    "actual_url": "https://www.clearhandoff.com/en",
+    "title": "Engineering Drawing Review With AI | ClearHandoff",
+    "body_snippet": "ClearHandoff\nProduct\nSolutions\nFree tools\nPricing\nEnglish\nV\nAI drawing review before manufacturing\n\nFaster reviews, fewer errors. One place for your team to collaborate on drawings and hand them off.\n\nTry with example drawing\nUpload your drawing\n\nAI feedback in minutes. Free to start, no credit card needed.\n\nUSED AT\nHOW IT WORKS\nFrom CAD to manufacturing. No more email threads, no more PowerPoint markups.\n\n1\n\nDrawing done? Upload it.\n\nDrop a PDF or DXF from any CAD system. Your file stays private and secure.\n\n2\n\nAI does the first pass\n\nAI flags missing specs, inconsistencies, and manufacturing problems \u2014 in minutes.\n\n3\n\nReview, approve, hand off\n\nPin comments, track what's resolved. Everyone \u2014 team and suppliers \u2014 reviews in one place.\n\nWHAT YOU GET\nAI handles the first-pass review\n\nA second pair of eyes that flags missing tolerances, conflicting dimensions, and common errors \u2014 so your engineers can focus on the decisions that need human judgment. Every finding is a suggestion, not a verdict.\n\nPen\n\nAI REVIEW\n\nDiameter dimension missing between the \u00d845 k6 journal and the pinion.\n\nComment exactly where it matters\n\nPin comments directly on the drawing. No more ambiguous references or hunting for what someone meant.\n\nSarah Collins\n\n\u00d845 k6 bearing seat: do you need this ground or is turned acceptable?\n\nMartin Keller\n\nGround, please. The bearing sits there.\n\nKnow what's resolved\n(no 'did you fix that?' loops)\n\nTrack open issues, resolved items, and items needing clarification. Ever",
+    "network_requests": [
+      {
+        "type": "request",
+        "method": "POST",
+        "url": "https://www.clearhandoff.com/api/analytics/pageview/"
+      },
+      {
+        "type": "request",
+        "method": "GET",
+        "url": "https://www.clearhandoff.com/api/auth/me/"
+      },
+      {
+        "type": "request",
+        "method": "POST",
+        "url": "https://www.clearhandoff.com/api/analytics/pageview/"
+      },
+      {
+        "type": "request",
+        "method": "GET",
+        "url": "https://www.clearhandoff.com/api/stripe/mode/"
+      },
+      {
+        "type": "response",
+        "status": 201,
+        "url": "https://www.clearhandoff.com/api/analytics/pageview/"
+      },
+      {
+        "type": "response",
+        "status": 200,
+        "url": "https://www.clearhandoff.com/api/auth/me/"
+      },
+      {
+        "type": "request",
+        "method": "GET",
+        "url": "https://www.clearhandoff.com/api/subscription/"
+      },
+      {
+        "type": "request",
+        "method": "GET",
+        "url": "https://www.clearhandoff.com/api/stripe/mode/"
+      },
+      {
+        "type": "response",
+        "status": 200,
+        "url": "https://www.clearhandoff.com/api/stripe/mode/"
+      },
+      {
+        "type": "response",
+        "status": 201,
+        "url": "https://www.clearhandoff.com/api/analytics/pageview/"
+      },
+      {
+        "type": "response",
+        "status": 200,
+        "url": "https://www.clearhandoff.com/api/subscription/"
+      },
+      {
+        "type": "response",
+        "status": 200,
+        "url": "https://www.clearhandoff.com/api/stripe/mode/"
+      }
+    ]
+  },
+  "draft_bracket_plate": {
+    "requested": "https://www.clearhandoff.com/drawing/8be48de9-bc96-4489-87a9-8b25cb089c33",
+    "actual_url": "https://www.clearhandoff.com/drawing/8be48de9-bc96-4489-87a9-8b25cb089c33/",
+    "title": "",
+    "body_snippet": "Drawing not found",
+    "network_requests": [
+      {
+        "type": "request",
+        "method": "POST",
+        "url": "https://www.clearhandoff.com/api/analytics/pageview/"
+      },
+      {
+        "type": "request",
+        "method": "GET",
+        "url": "https://www.clearhandoff.com/api/auth/me/"
+      },
+      {
+        "type": "response",
+        "status": 201,
+        "url": "https://www.clearhandoff.com/api/analytics/pageview/"
+      },
+      {
+        "type": "response",
+        "status": 200,
+        "url": "https://www.clearhandoff.com/api/auth/me/"
+      },
+      {
+        "type": "request",
+        "method": "GET",
+        "url": "https://www.clearhandoff.com/api/drawings/8be48de9-bc96-4489-87a9-8b25cb089c33/"
+      },
+      {
+        "type": "response",
+        "status": 404,
+        "url": "https://www.clearhandoff.com/api/drawings/8be48de9-bc96-4489-87a9-8b25cb089c33/"
+      },
+      {
+        "type": "request",
+        "method": "GET",
+        "url": "https://www.clearhandoff.com/api/drawings/8be48de9-bc96-4489-87a9-8b25cb089c33/"
+      },
+      {
+        "type": "response",
+        "status": 404,
+        "url": "https://www.clearhandoff.com/api/drawings/8be48de9-bc96-4489-87a9-8b25cb089c33/"
+      },
+      {
+        "type": "request",
+        "method": "GET",
+        "url": "https://www.clearhandoff.com/api/subscription/"
+      },
+      {
+        "type": "request",
+        "method": "GET",
+        "url": "https://www.clearhandoff.com/api/ai-review-profiles/"
+      },
+      {
+        "type": "response",
+        "status": 200,
+        "url": "https://www.clearhandoff.com/api/ai-review-profiles/"
+      },
+      {
+        "type": "response",
+        "status": 200,
+        "url": "https://www.clearhandoff.com/api/subscription/"
+      }
+    ]
+  }
+}

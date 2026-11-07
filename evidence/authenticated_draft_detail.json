@@ -1,0 +1,6 @@
+{
+  "status": 404,
+  "json": {
+    "detail": "No Drawing matches the given query."
+  }
+}

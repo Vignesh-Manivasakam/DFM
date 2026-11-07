@@ -1,0 +1,32 @@
+{
+  "status": 200,
+  "json": {
+    "eligible": false,
+    "outcome": "profile_created",
+    "options": {
+      "focus": [
+        {
+          "key": "missing_dimensions",
+          "label": "Missing dimensions",
+          "in_list": "missing dimensions"
+        },
+        {
+          "key": "tolerances_gdt",
+          "label": "Tolerances and GD&T",
+          "in_list": "tolerances and GD&T"
+        },
+        {
+          "key": "welds",
+          "label": "Welds",
+          "in_list": "welds"
+        },
+        {
+          "key": "bom_balloons",
+          "label": "BOM and balloons",
+          "in_list": "BOM and balloons"
+        }
+      ]
+    },
+    "prefill_focus_text": "explore ir"
+  }
+}

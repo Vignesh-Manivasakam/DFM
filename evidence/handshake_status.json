@@ -1,0 +1,12 @@
+{
+  "status": "waiting_for_user_login",
+  "authenticated": false,
+  "timestamp": "2026-11-06T09:54:40.675Z",
+  "pid": 2580,
+  "cdpPort": 9222,
+  "currentUrl": "https://www.clearhandoff.com/en/",
+  "title": "Engineering Drawing Review With AI | ClearHandoff",
+  "browserProfile": "C:\\Users\\Vignesh.M\\teamwork_projects\\clearhandoff_replication\\browser_profile",
+  "authStatePath": "C:\\Users\\Vignesh.M\\teamwork_projects\\clearhandoff_replication\\evidence\\auth_state.json",
+  "message": "Waiting for human-in-the-loop sign-in or sign-up in visible browser window."
+}

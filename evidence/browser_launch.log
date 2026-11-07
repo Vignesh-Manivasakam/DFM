@@ -1,0 +1,97 @@
+[2026-11-06T09:46:04.218Z] ========================================================================
+[2026-11-06T09:46:04.221Z] Starting ClearHandoff Visible Browser Automation (Milestone 0)
+[2026-11-06T09:46:04.222Z] Target URL: https://www.clearhandoff.com/en/
+[2026-11-06T09:46:04.222Z] Persistent Browser Profile: C:\Users\Vignesh.M\teamwork_projects\clearhandoff_replication\browser_profile
+[2026-11-06T09:46:04.223Z] CDP Port: 9222
+[2026-11-06T09:46:04.223Z] Evidence Directory: C:\Users\Vignesh.M\teamwork_projects\clearhandoff_replication\evidence
+[2026-11-06T09:46:04.224Z] ========================================================================
+[2026-11-06T09:46:04.658Z] Resolved Chromium executable: C:\Users\Vignesh.M\AppData\Local\ms-playwright\chromium-1243\chrome-win64\chrome.exe
+[2026-11-06T09:46:04.659Z] Launching VISIBLE Chromium browser window...
+[2026-11-06T09:46:05.257Z] FATAL ERROR: context.browser(...).process is not a function
+TypeError: context.browser(...).process is not a function
+    at main (file:///C:/Users/Vignesh.M/teamwork_projects/clearhandoff_replication/scripts/launch_visible_browser.mjs:292:53)
+    at runNextTicks (node:internal/process/task_queues:65:5)
+    at process.processImmediate (node:internal/timers:472:9)
+[2026-11-06T09:46:31.572Z] ========================================================================
+[2026-11-06T09:46:31.574Z] Starting ClearHandoff Visible Browser Automation (Milestone 0)
+[2026-11-06T09:46:31.574Z] Target URL: https://www.clearhandoff.com/en/
+[2026-11-06T09:46:31.575Z] Persistent Browser Profile: C:\Users\Vignesh.M\teamwork_projects\clearhandoff_replication\browser_profile
+[2026-11-06T09:46:31.575Z] CDP Port: 9222
+[2026-11-06T09:46:31.576Z] Evidence Directory: C:\Users\Vignesh.M\teamwork_projects\clearhandoff_replication\evidence
+[2026-11-06T09:46:31.576Z] ========================================================================
+[2026-11-06T09:46:31.966Z] Resolved Chromium executable: C:\Users\Vignesh.M\AppData\Local\ms-playwright\chromium-1243\chrome-win64\chrome.exe
+[2026-11-06T09:46:31.967Z] Launching VISIBLE Chromium browser window...
+[2026-11-06T09:46:32.529Z] Browser launched successfully! Runner Process PID: 16548
+[2026-11-06T09:46:32.530Z] Navigating page to https://www.clearhandoff.com/en/...
+[2026-11-06T09:46:34.255Z] Navigation complete. Current URL: https://www.clearhandoff.com/en/
+[2026-11-06T09:46:34.282Z] ------------------------------------------------------------------------
+[2026-11-06T09:46:34.283Z] HUMAN-IN-THE-LOOP ACTIVE:
+[2026-11-06T09:46:34.284Z] Please sign in or sign up in the visible browser window on your screen.
+[2026-11-06T09:46:34.285Z] This script will actively monitor and detect authentication automatically.
+[2026-11-06T09:46:34.286Z] CDP is active at http://127.0.0.1:9222 for DevTools and inspection.
+[2026-11-06T09:46:34.287Z] ------------------------------------------------------------------------
+[2026-11-06T09:46:36.799Z] [AUTH DETECTED] Route: https://www.clearhandoff.com/en/ | Indicators: Found auth cookie: csrftoken (www.clearhandoff.com)
+[2026-11-06T09:46:36.807Z] [SAVED] Authenticated storage state successfully written to: C:\Users\Vignesh.M\teamwork_projects\clearhandoff_replication\evidence\auth_state.json
+[2026-11-06T09:46:39.310Z] [AUTH DETECTED] Route: https://www.clearhandoff.com/en/ | Indicators: Found auth cookie: csrftoken (www.clearhandoff.com)
+[2026-11-06T09:46:39.314Z] [SAVED] Authenticated storage state successfully written to: C:\Users\Vignesh.M\teamwork_projects\clearhandoff_replication\evidence\auth_state.json
+[2026-11-06T09:46:41.809Z] [AUTH DETECTED] Route: https://www.clearhandoff.com/en/ | Indicators: Found auth cookie: csrftoken (www.clearhandoff.com)
+[2026-11-06T09:46:41.813Z] [SAVED] Authenticated storage state successfully written to: C:\Users\Vignesh.M\teamwork_projects\clearhandoff_replication\evidence\auth_state.json
+[2026-11-06T09:46:44.321Z] [AUTH DETECTED] Route: https://www.clearhandoff.com/en/ | Indicators: Found auth cookie: csrftoken (www.clearhandoff.com)
+[2026-11-06T09:46:44.325Z] [SAVED] Authenticated storage state successfully written to: C:\Users\Vignesh.M\teamwork_projects\clearhandoff_replication\evidence\auth_state.json
+[2026-11-06T09:46:46.834Z] [AUTH DETECTED] Route: https://www.clearhandoff.com/en/ | Indicators: Found auth cookie: csrftoken (www.clearhandoff.com)
+[2026-11-06T09:46:46.838Z] [SAVED] Authenticated storage state successfully written to: C:\Users\Vignesh.M\teamwork_projects\clearhandoff_replication\evidence\auth_state.json
+[2026-11-06T09:46:49.334Z] [AUTH DETECTED] Route: https://www.clearhandoff.com/en/ | Indicators: Found auth cookie: csrftoken (www.clearhandoff.com)
+[2026-11-06T09:46:49.338Z] [SAVED] Authenticated storage state successfully written to: C:\Users\Vignesh.M\teamwork_projects\clearhandoff_replication\evidence\auth_state.json
+[2026-11-06T09:46:51.848Z] [AUTH DETECTED] Route: https://www.clearhandoff.com/en/ | Indicators: Found auth cookie: csrftoken (www.clearhandoff.com)
+[2026-11-06T09:46:51.852Z] [SAVED] Authenticated storage state successfully written to: C:\Users\Vignesh.M\teamwork_projects\clearhandoff_replication\evidence\auth_state.json
+[2026-11-06T09:46:54.362Z] [AUTH DETECTED] Route: https://www.clearhandoff.com/en/ | Indicators: Found auth cookie: csrftoken (www.clearhandoff.com)
+[2026-11-06T09:46:54.366Z] [SAVED] Authenticated storage state successfully written to: C:\Users\Vignesh.M\teamwork_projects\clearhandoff_replication\evidence\auth_state.json
+[2026-11-06T09:46:56.875Z] [AUTH DETECTED] Route: https://www.clearhandoff.com/en/ | Indicators: Found auth cookie: csrftoken (www.clearhandoff.com)
+[2026-11-06T09:46:56.879Z] [SAVED] Authenticated storage state successfully written to: C:\Users\Vignesh.M\teamwork_projects\clearhandoff_replication\evidence\auth_state.json
+[2026-11-06T09:46:59.385Z] [AUTH DETECTED] Route: https://www.clearhandoff.com/en/ | Indicators: Found auth cookie: csrftoken (www.clearhandoff.com)
+[2026-11-06T09:46:59.389Z] [SAVED] Authenticated storage state successfully written to: C:\Users\Vignesh.M\teamwork_projects\clearhandoff_replication\evidence\auth_state.json
+[2026-11-06T09:47:01.890Z] [AUTH DETECTED] Route: https://www.clearhandoff.com/en/ | Indicators: Found auth cookie: csrftoken (www.clearhandoff.com)
+[2026-11-06T09:47:01.894Z] [SAVED] Authenticated storage state successfully written to: C:\Users\Vignesh.M\teamwork_projects\clearhandoff_replication\evidence\auth_state.json
+[2026-11-06T09:47:04.402Z] [AUTH DETECTED] Route: https://www.clearhandoff.com/en/ | Indicators: Found auth cookie: csrftoken (www.clearhandoff.com)
+[2026-11-06T09:47:04.406Z] [SAVED] Authenticated storage state successfully written to: C:\Users\Vignesh.M\teamwork_projects\clearhandoff_replication\evidence\auth_state.json
+[2026-11-06T09:47:06.915Z] [AUTH DETECTED] Route: https://www.clearhandoff.com/en/ | Indicators: Found auth cookie: csrftoken (www.clearhandoff.com)
+[2026-11-06T09:47:06.919Z] [SAVED] Authenticated storage state successfully written to: C:\Users\Vignesh.M\teamwork_projects\clearhandoff_replication\evidence\auth_state.json
+[2026-11-06T09:47:09.431Z] [AUTH DETECTED] Route: https://www.clearhandoff.com/en/ | Indicators: Found auth cookie: csrftoken (www.clearhandoff.com)
+[2026-11-06T09:47:09.435Z] [SAVED] Authenticated storage state successfully written to: C:\Users\Vignesh.M\teamwork_projects\clearhandoff_replication\evidence\auth_state.json
+[2026-11-06T09:47:11.930Z] [AUTH DETECTED] Route: https://www.clearhandoff.com/en/ | Indicators: Found auth cookie: csrftoken (www.clearhandoff.com)
+[2026-11-06T09:47:11.934Z] [SAVED] Authenticated storage state successfully written to: C:\Users\Vignesh.M\teamwork_projects\clearhandoff_replication\evidence\auth_state.json
+[2026-11-06T09:47:14.442Z] [AUTH DETECTED] Route: https://www.clearhandoff.com/en/ | Indicators: Found auth cookie: csrftoken (www.clearhandoff.com)
+[2026-11-06T09:47:14.446Z] [SAVED] Authenticated storage state successfully written to: C:\Users\Vignesh.M\teamwork_projects\clearhandoff_replication\evidence\auth_state.json
+[2026-11-06T09:47:16.955Z] [AUTH DETECTED] Route: https://www.clearhandoff.com/en/ | Indicators: Found auth cookie: csrftoken (www.clearhandoff.com)
+[2026-11-06T09:47:16.959Z] [SAVED] Authenticated storage state successfully written to: C:\Users\Vignesh.M\teamwork_projects\clearhandoff_replication\evidence\auth_state.json
+[2026-11-06T09:47:19.456Z] [AUTH DETECTED] Route: https://www.clearhandoff.com/en/ | Indicators: Found auth cookie: csrftoken (www.clearhandoff.com)
+[2026-11-06T09:47:19.460Z] [SAVED] Authenticated storage state successfully written to: C:\Users\Vignesh.M\teamwork_projects\clearhandoff_replication\evidence\auth_state.json
+[2026-11-06T09:47:21.969Z] [AUTH DETECTED] Route: https://www.clearhandoff.com/en/ | Indicators: Found auth cookie: csrftoken (www.clearhandoff.com)
+[2026-11-06T09:47:21.973Z] [SAVED] Authenticated storage state successfully written to: C:\Users\Vignesh.M\teamwork_projects\clearhandoff_replication\evidence\auth_state.json
+[2026-11-06T09:47:24.483Z] [AUTH DETECTED] Route: https://www.clearhandoff.com/en/ | Indicators: Found auth cookie: csrftoken (www.clearhandoff.com)
+[2026-11-06T09:47:24.487Z] [SAVED] Authenticated storage state successfully written to: C:\Users\Vignesh.M\teamwork_projects\clearhandoff_replication\evidence\auth_state.json
+[2026-11-06T09:47:26.982Z] [AUTH DETECTED] Route: https://www.clearhandoff.com/en/ | Indicators: Found auth cookie: csrftoken (www.clearhandoff.com)
+[2026-11-06T09:47:26.986Z] [SAVED] Authenticated storage state successfully written to: C:\Users\Vignesh.M\teamwork_projects\clearhandoff_replication\evidence\auth_state.json
+[2026-11-06T09:47:29.495Z] [AUTH DETECTED] Route: https://www.clearhandoff.com/en/ | Indicators: Found auth cookie: csrftoken (www.clearhandoff.com)
+[2026-11-06T09:47:29.498Z] [SAVED] Authenticated storage state successfully written to: C:\Users\Vignesh.M\teamwork_projects\clearhandoff_replication\evidence\auth_state.json
+[2026-11-06T09:48:39.121Z] ========================================================================
+[2026-11-06T09:48:39.123Z] Starting ClearHandoff Visible Browser Automation (Milestone 0)
+[2026-11-06T09:48:39.124Z] Target URL: https://www.clearhandoff.com/en/
+[2026-11-06T09:48:39.124Z] Persistent Browser Profile: C:\Users\Vignesh.M\teamwork_projects\clearhandoff_replication\browser_profile
+[2026-11-06T09:48:39.124Z] CDP Port: 9222
+[2026-11-06T09:48:39.125Z] Evidence Directory: C:\Users\Vignesh.M\teamwork_projects\clearhandoff_replication\evidence
+[2026-11-06T09:48:39.125Z] ========================================================================
+[2026-11-06T09:48:39.542Z] Resolved Chromium executable: C:\Users\Vignesh.M\AppData\Local\ms-playwright\chromium-1243\chrome-win64\chrome.exe
+[2026-11-06T09:48:39.543Z] Launching VISIBLE Chromium browser window...
+[2026-11-06T09:48:40.057Z] Browser launched successfully! Runner Process PID: 2580
+[2026-11-06T09:48:40.058Z] Navigating page to https://www.clearhandoff.com/en/...
+[2026-11-06T09:48:41.991Z] Navigation complete. Current URL: https://www.clearhandoff.com/en/
+[2026-11-06T09:48:42.016Z] ------------------------------------------------------------------------
+[2026-11-06T09:48:42.017Z] HUMAN-IN-THE-LOOP ACTIVE:
+[2026-11-06T09:48:42.017Z] Please sign in or sign up in the visible browser window on your screen.
+[2026-11-06T09:48:42.018Z] This script will actively monitor and detect authentication automatically.
+[2026-11-06T09:48:42.019Z] CDP is active at http://127.0.0.1:9222 for DevTools and inspection.
+[2026-11-06T09:48:42.019Z] ------------------------------------------------------------------------
+[2026-11-06T09:49:38.949Z] Connecting to running browser on port 9222 to save storage state...
+[2026-11-06T09:49:39.417Z] Saved storage state to C:\Users\Vignesh.M\teamwork_projects\clearhandoff_replication\evidence\auth_state.json
+[2026-11-06T09:54:41.318Z] Browser window was closed by user or system.
