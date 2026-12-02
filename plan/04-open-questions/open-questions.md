@@ -168,3 +168,18 @@ Priority: **P0** = answer before the build starts, **P1** = before the affected 
   3. *Metadata/comment diff:* Should compare include a side-by-side list diff of comments resolved vs carried forward (`US-058`) and review status changes?
 - **Stories:** `US-124`.
 - **Cost to change later:** high for 3D diff; medium for 2D visual diff.
+
+### OQ-22 Login rate-limit scope and HTTPS cookie flag for production (`US-010`)
+- **Question:** For production deployment, should failed-login throttling remain strictly per-email (10 failures per 15 minutes, reset on success) or also throttle by client IP, and should `SESSION_COOKIE_SECURE` / `CSRF_COOKIE_SECURE` be driven by an environment variable when served over HTTPS?
+- **Assumptions made in US-010:**
+  1. Per-email cache counter (case-insensitive SHA-256 key, 10 allowed failures, 11th returns 429 within 15 minutes, cleared on successful login).
+  2. `SESSION_COOKIE_HTTPONLY = True`, `SESSION_COOKIE_SAMESITE = "Lax"`, `CSRF_COOKIE_SAMESITE = "Lax"`, leaving `*_SECURE` at Django defaults (`False`) so HTTP local dev and test clients work without HTTPS.
+  3. CSRF is explicitly enforced on `POST /api/auth/login/` as well as `POST /api/auth/logout/`, and `MeSerializer` exposes the 13 `User` fields from `data-model.md` plus `team`/`role` (`null` until US-020).
+- **Options:** (a) Keep per-email throttling and make `SESSION_COOKIE_SECURE` / `CSRF_COOKIE_SECURE` configurable via env for HTTPS deployment; (b) also add DRF `AnonRateThrottle` / IP rate limiting on login.
+- **Recommendation (provisional):** (a) — simple per-email cache counter for internal team size (OQ-01: ~20 users) plus env-driven `*_SECURE` flags in production deployment (EPIC-13).
+- **Stories:** `US-010`, `US-131`.
+- **Cost to change later:** low (isolated in `accounts/services.py` and `config/settings.py`).
+- **Deployment notes for the ops story (`US-131` / EPIC-13):**
+  - (a) The login throttle counts per email only, so an attacker can lock a target account for 15 minutes; consider adding per-IP counting.
+  - (b) There is no `CACHES` setting, so Django's per-process local-memory cache (`LocMemCache`) is in use: with `N` server processes the throttle allows about `10×N` failures, and a successful login clears only one process's counter; configure a shared cache (Redis) before multi-process deployment.
+  - (c) `SESSION_COOKIE_SECURE` and `CSRF_COOKIE_SECURE` must be `True` behind HTTPS.
