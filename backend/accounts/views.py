@@ -8,6 +8,7 @@ from rest_framework.views import APIView
 
 from accounts.serializers import LoginSerializer, MeSerializer
 from accounts.services import authenticate_and_login, logout_user
+from teams.services import ensure_user_workspace
 
 
 class CsrfView(APIView):
@@ -40,6 +41,7 @@ class LoginView(APIView):
             email=serializer.validated_data["email"],
             password=serializer.validated_data["password"],
         )
+        ensure_user_workspace(user)
         return Response(MeSerializer(user).data, status=status.HTTP_200_OK)
 
 

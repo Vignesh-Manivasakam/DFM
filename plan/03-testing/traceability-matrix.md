@@ -128,7 +128,7 @@ Result: `—` = not run yet. Set to `pass YYYY-MM-DD` when the story is DONE.
 | US-012 | READY | TC-012-01..05 | — |
 | US-013 | READY | TC-013-01..06 | — |
 | US-014 | READY | TC-014-01..04 | — |
-| US-020 | READY | TC-020-01..06 | — |
+| US-020 | DONE | TC-020-01..06 | pass 2026-12-02 |
 | US-021 | READY | TC-021-01..06 | — |
 | US-022 | READY | TC-022-01..07 | — |
 | US-023 | READY | TC-023-01..08 | — |

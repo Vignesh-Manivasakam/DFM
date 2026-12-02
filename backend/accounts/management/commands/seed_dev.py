@@ -7,6 +7,8 @@ from django.conf import settings
 from django.contrib.auth import get_user_model
 from django.core.management.base import BaseCommand, CommandError
 
+from teams.services import ensure_default_team, ensure_user_workspace
+
 
 class Command(BaseCommand):
     help = "Seeds local development database with standard test user (idempotent)."
@@ -46,6 +48,9 @@ class Command(BaseCommand):
 
         user.set_password(password)
         user.save()
+
+        ensure_default_team(admin_user=user)
+        ensure_user_workspace(user)
 
         action = "Created" if created else "Updated"
         self.stdout.write(self.style.SUCCESS(f"{action} dev user '{user.email}'."))

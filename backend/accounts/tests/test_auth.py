@@ -14,8 +14,10 @@ Test cases:
 """
 
 import logging
+from uuid import UUID
 
 import pytest
+from django.conf import settings
 from django.core.cache import cache
 from rest_framework import status
 from rest_framework.test import APIClient
@@ -96,8 +98,11 @@ def test_tc_010_01_login_success_returns_me_payload_and_httponly_samesite_cookie
     assert data["first_name"] == "Ada"
     assert data["last_name"] == "Lovelace"
     assert data["language"] == "en"
-    assert data["role"] is None
-    assert data["team"] is None
+    assert data["role"] == "member"
+    assert set(data["team"].keys()) == {"id", "name", "plan"}
+    assert UUID(data["team"]["id"])
+    assert data["team"]["name"] == settings.DEFAULT_TEAM_NAME
+    assert data["team"]["plan"] == "internal"
     assert data["email_on_new_review"] is True
     assert data["avatar"] == ""
     assert data["onboarding_completed"] is True
