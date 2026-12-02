@@ -1,5 +1,5 @@
 # US-005 Playwright harness, dev seed command, smoke test
-Epic: EPIC-01 Foundation / Product: both / Status: READY
+Epic: EPIC-01 Foundation / Product: both / Status: DONE
 Suggested model tier: small-ok — standard Playwright setup and one management command.
 Size: S
 
@@ -27,10 +27,10 @@ As a developer, I want a seeded test user and an end-to-end smoke test, so that 
 - CI file (from US-004): add a job that starts Postgres, Redis, `runserver`, `npm run dev`, runs `seed_dev`, then `npx playwright test e2e/smoke.spec.ts`. Secret `DEV_SEED_PASSWORD` comes from the CI secret store.
 
 ## Acceptance criteria
-1. Given `DEV_SEED_PASSWORD` is set and `DEBUG=true`, when I run `uv run python manage.py seed_dev` twice, then exactly one user `test@example.com` exists and can log in.
-2. Given `DEV_SEED_PASSWORD` is empty, when I run `seed_dev`, then it exits with code 1 and the message above.
-3. Given `DEBUG=false`, when I run `seed_dev`, then it exits with code 1.
-4. Given API and SPA dev servers run, when I run `npx playwright test e2e/smoke.spec.ts`, then the test passes.
+- [x] 1. Given `DEV_SEED_PASSWORD` is set and `DEBUG=true`, when I run `uv run python manage.py seed_dev` twice, then exactly one user `test@example.com` exists and can log in.
+- [x] 2. Given `DEV_SEED_PASSWORD` is empty, when I run `seed_dev`, then it exits with code 1 and the message above.
+- [x] 3. Given `DEBUG=false`, when I run `seed_dev`, then it exits with code 1.
+- [x] 4. Given API and SPA dev servers run, when I run `npx playwright test e2e/smoke.spec.ts`, then the test passes.
 
 ## Out of scope
 Seeding teams, drawings or fixtures (later epics add their own factories); visual regression.

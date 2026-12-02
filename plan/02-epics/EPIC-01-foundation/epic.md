@@ -11,13 +11,13 @@ A runnable, testable empty application: a Django API, a React SPA, local Postgre
 ## Stories (build order)
 | ID | Title | Status | Size |
 |---|---|---|---|
-| US-001 | Backend skeleton with custom User model and health endpoint | READY | S |
-| US-002 | Frontend skeleton showing API health | READY | S |
-| US-003 | Local Postgres and Redis, env-based settings | READY | S |
-| US-004 | Lint, format, typecheck and task commands | READY | S |
-| US-007 | Job wrapper and Celery configuration | READY | S |
-| US-006 | AI provider adapter (fake, frontier, local) | READY | M |
-| US-005 | Playwright harness, dev seed command, smoke test | READY | S (needs US-010 from EPIC-02) |
+| US-001 | Backend skeleton with custom User model and health endpoint | DONE | S |
+| US-002 | Frontend skeleton showing API health | DONE | S |
+| US-003 | Local Postgres and Redis, env-based settings | DONE | S |
+| US-004 | Lint, format, typecheck and task commands | DONE | S |
+| US-007 | Job wrapper and Celery configuration | DONE | S |
+| US-006 | AI provider adapter (fake, frontier, local) | DONE | M |
+| US-005 | Playwright harness, dev seed command, smoke test | DONE | S (needs US-010 from EPIC-02) |
 
 ## Exit criteria
 - `cd backend && uv run pytest -q` and `cd frontend && npm run test` pass on a clean checkout after the install commands in `CLAUDE.md`.

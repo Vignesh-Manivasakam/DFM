@@ -26,7 +26,7 @@ Planning output of Phase 2 (2026-11-07). No application code exists yet.
 ```
 
 ## Status at a glance
-- 16 epics, 96 stories: **74 READY**, **13 BLOCKED-BY-DATA**, **9 DECISION-NEEDED**.
+- 16 epics, 96 stories: **82 READY**, **13 BLOCKED-BY-DATA**, **1 OUT-OF-SCOPE**, **0 DECISION-NEEDED**.
 - First milestones: M1 login and shell (US-013) → M2 view a PDF (US-040) → M3 manual 2D review (US-055) → M4 AI review end to end (US-073) → M5 3D view and face comments (US-113).
 
 ## How to pick up a story

@@ -1,5 +1,5 @@
 # US-003 Local Postgres and Redis, env-based settings
-Epic: EPIC-01 Foundation / Product: both / Status: READY
+Epic: EPIC-01 Foundation / Product: both / Status: DONE
 Suggested model tier: small-ok — config files only.
 Size: S
 

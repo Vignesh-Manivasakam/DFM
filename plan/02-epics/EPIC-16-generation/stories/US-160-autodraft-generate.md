@@ -1,5 +1,5 @@
 # US-160 Autodraft: generate a drawing from STEP
-Epic: EPIC-16 Generation / Product: B / Status: DECISION-NEEDED (OQ-09)
+Epic: EPIC-16 Generation / Product: B / Status: READY (D-31, pending US-145)
 Suggested model tier: frontier-recommended — geometry projection plus AI dimensioning.
 Size: M (will be split if approved)
 

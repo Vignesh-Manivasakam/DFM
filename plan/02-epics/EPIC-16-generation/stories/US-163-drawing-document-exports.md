@@ -1,5 +1,5 @@
 # US-163 Drawing document exports
-Epic: EPIC-16 Generation / Product: B / Status: DECISION-NEEDED (OQ-09)
+Epic: EPIC-16 Generation / Product: B / Status: READY (D-31, pending US-145)
 Suggested model tier: small-ok — once the document schema exists (ezdxf, SVG, reportlab).
 Size: M
 

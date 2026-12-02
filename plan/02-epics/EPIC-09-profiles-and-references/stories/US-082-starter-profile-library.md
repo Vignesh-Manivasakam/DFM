@@ -1,5 +1,5 @@
 # US-082 Starter profile library
-Epic: EPIC-09 Profiles and references / Product: both / Status: DECISION-NEEDED (OQ-10)
+Epic: EPIC-09 Profiles and references / Product: both / Status: READY (D-32)
 Suggested model tier: small-ok — seed data and a copy action.
 Size: S
 

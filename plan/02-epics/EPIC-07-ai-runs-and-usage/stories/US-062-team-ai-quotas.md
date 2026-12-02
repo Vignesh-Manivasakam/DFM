@@ -1,5 +1,5 @@
 # US-062 Team AI quotas
-Epic: EPIC-07 AI runs and usage / Product: both / Status: DECISION-NEEDED (OQ-05)
+Epic: EPIC-07 AI runs and usage / Product: both / Status: READY (D-27)
 Suggested model tier: small-ok — a check before run creation.
 Size: S
 

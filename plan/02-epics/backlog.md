@@ -9,18 +9,18 @@ Build order is the order of the table. Epics after EPIC-03 can proceed in parall
 
 | ID | Title | Epic | Prod | St | Size | Depends on |
 |---|---|---|---|---|---|---|
-| US-001 | Backend skeleton with custom User model and health endpoint | 01 Foundation | both | R | S | — |
-| US-002 | Frontend skeleton showing API health | 01 | both | R | S | 001 |
-| US-003 | Local Postgres and Redis, env-based settings | 01 | both | R | S | 001 |
-| US-004 | Lint, format, typecheck and task commands | 01 | both | R | S | 001, 002 |
-| US-005 | Playwright harness, dev seed command, smoke test | 01 | both | R | S | 002, 003, 010 |
-| US-006 | AI provider adapter (fake, frontier, local) | 01 | both | R | M | 001 |
-| US-007 | Job wrapper and Celery configuration | 01 | both | R | S | 003 |
+| US-001 | Backend skeleton with custom User model and health endpoint | 01 Foundation | both | DONE | S | — |
+| US-002 | Frontend skeleton showing API health | 01 | both | DONE | S | 001 |
+| US-003 | Local Postgres and Redis, env-based settings | 01 | both | DONE | S | 001 |
+| US-004 | Lint, format, typecheck and task commands | 01 | both | DONE | S | 001, 002 |
+| US-005 | Playwright harness, dev seed command, smoke test | 01 | both | DONE | S | 002, 003, 010 |
+| US-006 | AI provider adapter (fake, frontier, local) | 01 | both | DONE | M | 001 |
+| US-007 | Job wrapper and Celery configuration | 01 | both | DONE | S | 003 |
 | US-010 | Session login, logout and current user API | 02 Identity & shell | both | R | S | 001, 003 |
 | US-011 | Login page, auth guard and CSRF-aware API client | 02 | both | R | S | 002, 010 |
 | US-012 | App shell: top bar, avatar menu, left rail | 02 | both | R | S | 011 |
 | US-013 | Settings layout and profile page | 02 | both | R | M | 012 |
-| US-014 | Organisation single sign-on | 02 | both | DN (OQ-02) | M | 010 |
+| US-014 | Organisation single sign-on | 02 | both | R (D-24) | M | 010 |
 | US-020 | Teams, memberships and drives created at first login | 03 Teams & roles | both | R | M | 010 |
 | US-021 | Role permissions module and team API | 03 | both | R | M | 020 |
 | US-022 | Team settings page: members, roles, remove | 03 | both | R | M | 021, 013 |
@@ -52,7 +52,7 @@ Build order is the order of the table. Epics after EPIC-03 can proceed in parall
 | US-059 | Annotated PDF export | 06 | A | R | M | 053, 038 |
 | US-060 | AI run model, lifecycle, status API (fake provider) | 07 AI runs & usage | both | R | M | 006, 007, 030 |
 | US-061 | Usage ledger and team usage API | 07 | both | R | S | 060, 021 |
-| US-062 | Team AI quotas | 07 | both | DN (OQ-05) | S | 061 |
+| US-062 | Team AI quotas | 07 | both | R (D-27) | S | 061 |
 | US-063 | Usage page | 07 | both | R | S | 061, 013 |
 | US-070 | Page rasterisation for AI input | 08 2D AI review | A | R | S | 030 |
 | US-071 | 2D review prompt, output schema and provider call | 08 | A | R | M | 060, 070 |
@@ -65,7 +65,7 @@ Build order is the order of the table. Epics after EPIC-03 can proceed in parall
 | US-078 | Multi-page findings navigation | 08 | A | R | S | 073 |
 | US-080 | Review profile model and CRUD API | 09 Profiles & references | both | R | M | 021 |
 | US-081 | Review profiles settings page | 09 | both | R | M | 080, 013 |
-| US-082 | Starter profile library | 09 | both | DN (OQ-10) | S | 080 |
+| US-082 | Starter profile library | 09 | both | R (D-32) | S | 080 |
 | US-083 | Profile drafting wizard | 09 | both | R | M | 081, 006 |
 | US-084 | Reference library: upload, list, delete PDFs | 09 | both | R | S | 021, 013 |
 | US-085 | Use reference documents in reviews with citations | 09 | both | BD (G5) | M | 084, 071 |
@@ -86,13 +86,13 @@ Build order is the order of the table. Epics after EPIC-03 can proceed in parall
 | US-113 | 3D pins with occlusion fade and sidebar sync | 12 | B | R | M | 112, 053 |
 | US-114 | Show 3D AI findings on faces | 12 | B | BD (G7) | S | 103, 113 |
 | US-120 | Share a file with teammates | 13 Sharing & containers | both | BD (G10) | M | 032 |
-| US-121 | Link sharing and guest view | 13 | both | DN (OQ-08) | M | 120 |
+| US-121 | Link sharing and guest view | 13 | both | OUT-OF-SCOPE (D-30) | M | 120 |
 | US-122 | Packages (model + drawings) | 13 | both | BD (G11) | M | 032, 100 |
 | US-123 | Binders (multi-sheet sets) | 13 | A | BD (G4, G11) | M | 032 |
 | US-124 | Revision compare | 13 | both | BD (G3) | M | 041 |
 | US-130 | Operator admin | 14 Operations | both | R | S | 060, 021 |
 | US-131 | Backup and restore | 14 | both | R | S | 003 |
-| US-132 | Production-like deployment | 14 | both | R (PROVISIONAL OQ-03) | M | 007, 004 |
+| US-132 | Production-like deployment | 14 | both | R (D-25) | M | 007, 004 |
 | US-133 | Security and permission test sweep | 14 | both | R | M | 035, 056, 073, 081, 112 |
 | US-134 | Large-file performance check | 14 | both | R | S | 040, 110 |
 | US-140 | AI evaluation harness | 15 Evaluation & spikes | both | R | M | 006 |
@@ -100,13 +100,13 @@ Build order is the order of the table. Epics after EPIC-03 can proceed in parall
 | US-142 | Spike: 3D face packaging | 15 | B | R | M | 001 |
 | US-143 | Spike: 3D review content quality | 15 | B | R | M | 102, 140 |
 | US-144 | Spike: local model benchmark | 15 | both | R | M | 140 |
-| US-145 | Spike: Autodraft feasibility | 15 | B | DN (OQ-09) | M | 101, 140 |
-| US-160 | Autodraft: generate a drawing from STEP | 16 Generation | B | DN (OQ-09) | M | 145 |
-| US-161 | Drawing document model and versioned sync | 16 | B | DN (OQ-09) | M | 030 |
-| US-162 | Drawing editor UI | 16 | B | DN (OQ-09) | M | 161 |
-| US-163 | Drawing document exports | 16 | B | DN (OQ-09) | M | 161 |
+| US-145 | Spike: Autodraft feasibility | 15 | B | R (D-31) | M | 101, 140 |
+| US-160 | Autodraft: generate a drawing from STEP | 16 Generation | B | R (D-31) | M | 145 |
+| US-161 | Drawing document model and versioned sync | 16 | B | R (D-31) | M | 030 |
+| US-162 | Drawing editor UI | 16 | B | R (D-31) | M | 161 |
+| US-163 | Drawing document exports | 16 | B | R (D-31) | M | 161 |
 
-**Totals:** 96 stories in 16 epics. READY 74 · BLOCKED-BY-DATA 13 · DECISION-NEEDED 9.
+**Totals:** 96 stories in 16 epics. READY 82 · BLOCKED-BY-DATA 13 · OUT-OF-SCOPE 1 · DECISION-NEEDED 0.
 
 ## 2. Parallel tracks
 

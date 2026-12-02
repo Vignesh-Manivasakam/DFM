@@ -16,7 +16,7 @@ Two parts:
 | 6 | Profile edit, avatar | US-013 | avatar upload out of v1 |
 | 7 | Countries / VAT | Out of scope | billing (DR-18) |
 | 8 | Logout | US-010, US-012 | |
-| 9 | SSO/SAML | US-014 (DN, OQ-02) | |
+| 9 | SSO/SAML | US-014 (R, D-24) | |
 | 10 | API keys | Out of scope | no public API in v1 |
 | 11 | Team members, invites, roles, remove, leave | US-020–US-024 | roles corrected to admin/member/billing_admin (EV) |
 | 12 | Team AI-usage ledger | US-061, US-063 | |
@@ -51,7 +51,7 @@ Two parts:
 | 41 | Summary + recommendation | US-071, US-072 | |
 | 42 | Findings materialised as comments | US-072 | |
 | 43 | Review cache (`cache_hit`) | Out of v1 | field returned as false; revisit after G3 |
-| 44 | Built-in profiles | US-082 (DN, OQ-10) | |
+| 44 | Built-in profiles | US-082 (R, D-32) | |
 | 45 | Profile drafting wizard | US-083 | |
 | 46 | Profile CRUD, reorder | US-080, US-081 | |
 | 47 | Reference documents | US-084, US-085 (BD) | |
@@ -83,10 +83,10 @@ Two parts:
 | 73 | Assembly tree | US-101, US-104 | |
 | 74 | Mating check | Out of scope | no live evidence (scope §5) |
 | 75 | PMI display | Out of v1 | US-104 shows "No PMI" |
-| 76–88 | Autodraft, datums, assumptions, drafts, sync, presence, editor, exports | US-145, US-160–US-163 (DN, OQ-09) | |
+| 76–88 | Autodraft, datums, assumptions, drafts, sync, presence, editor, exports | US-145, US-160–US-163 (R, D-31) | |
 | 89 | Text-to-drawing | Out of scope | no evidence |
 | 90 | JSON-to-drawing | Out of scope | no evidence |
-| 91 | Share link / guests | US-120 (BD), US-121 (DN) | |
+| 91 | Share link / guests | US-120 (BD), US-121 (Out of scope, D-30) | |
 | 92 | Binders | US-123 (BD) | |
 | 93 | Packages | US-122 (BD) | |
 | 94 | Checklists | US-092, US-093 | |
@@ -95,7 +95,7 @@ Two parts:
 | 97 | Credit costs per action | US-060, US-061, US-103 | recorded, not billed |
 | 98 | Stripe checkout etc. | Out of scope | billing |
 | 99 | Billing settings | Out of scope | billing |
-| 100 | Behaviour at 0 credits | US-062 (DN, OQ-05) | |
+| 100 | Behaviour at 0 credits | US-062 (R, D-27) | |
 | 101 | Public REST API v1 | Out of scope | no internal consumer |
 | 102 | Webhooks | Out of scope | vendor has none either |
 | 103 | CAD/PLM integrations | Out of scope | vendor waitlist only |
@@ -106,7 +106,7 @@ Two parts:
 | E-2 | Review requests | US-091 (BD, G11) | |
 | E-3 | Comment carry-over fields | US-058 (BD, G3) | |
 | E-4 | Upload requests (`/api/upload-requests/`) | Out of v1 | purpose unknown; no evidence beyond an empty list |
-| E-5 | Autodraft profiles settings | EPIC-16 (DN) | |
+| E-5 | Autodraft profiles settings | EPIC-16 (R, D-31) | |
 | E-6 | Settings routes and navigation | US-013 | |
 
 ## 2. Story → test cases
@@ -115,13 +115,13 @@ Result: `—` = not run yet. Set to `pass YYYY-MM-DD` when the story is DONE.
 
 | Story | Status | Test cases | Result |
 |---|---|---|---|
-| US-001 | READY | TC-001-01..06 | — |
-| US-002 | READY | TC-002-01..04 | — |
-| US-003 | READY | TC-003-01..04 | — |
-| US-004 | READY | TC-004-01..04 | — |
-| US-005 | READY | TC-005-01..04 | — |
-| US-006 | READY | TC-006-01..09 | — |
-| US-007 | READY | TC-007-01..05 | — |
+| US-001 | DONE | TC-001-01..06 | pass 2026-11-07 |
+| US-002 | DONE | TC-002-01..04 | pass 2026-11-07 |
+| US-003 | DONE | TC-003-01..04 | pass 2026-11-07 |
+| US-004 | DONE | TC-004-01..04 | pass 2026-11-10 |
+| US-005 | DONE | TC-005-01..04 | pass 2026-11-10 |
+| US-006 | DONE | TC-006-01..09 | pass 2026-11-07 |
+| US-007 | DONE | TC-007-01..05 | pass 2026-11-10 |
 | US-010 | READY | TC-010-01..09 | — |
 | US-011 | READY | TC-011-01..08 | — |
 | US-012 | READY | TC-012-01..05 | — |

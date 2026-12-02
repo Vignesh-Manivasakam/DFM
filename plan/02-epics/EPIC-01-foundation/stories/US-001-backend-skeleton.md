@@ -1,5 +1,5 @@
 # US-001 Backend skeleton with custom User model and health endpoint
-Epic: EPIC-01 Foundation / Product: both / Status: READY
+Epic: EPIC-01 Foundation / Product: both / Status: DONE (2026-11-07: verified all 11 tests pass, ruff clean, zero migration drift)
 Suggested model tier: small-ok — standard Django project setup with exact file list.
 Size: S
 

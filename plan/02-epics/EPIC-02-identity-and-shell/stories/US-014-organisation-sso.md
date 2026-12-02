@@ -1,5 +1,5 @@
 # US-014 Organisation single sign-on
-Epic: EPIC-02 Identity and shell / Product: both / Status: DECISION-NEEDED (OQ-02)
+Epic: EPIC-02 Identity and shell / Product: both / Status: READY (D-24)
 Suggested model tier: frontier-recommended — identity-provider details vary and mistakes are security-relevant.
 Size: M
 

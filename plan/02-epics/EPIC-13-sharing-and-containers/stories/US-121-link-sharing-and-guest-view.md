@@ -1,5 +1,5 @@
 # US-121 Link sharing and guest view
-Epic: EPIC-13 Sharing and containers / Product: both / Status: DECISION-NEEDED
+Epic: EPIC-13 Sharing and containers / Product: both / Status: OUT-OF-SCOPE (D-30 - employees only in v1; no guest access)
 Suggested model tier: frontier-recommended — public access paths are security-sensitive
 Size: M
 

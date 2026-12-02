@@ -1,5 +1,5 @@
 # US-004 Lint, format, typecheck and task commands
-Epic: EPIC-01 Foundation / Product: both / Status: READY
+Epic: EPIC-01 Foundation / Product: both / Status: DONE
 Suggested model tier: small-ok — tool configuration only.
 Size: S
 
@@ -21,11 +21,11 @@ As a developer or coding agent, I want one set of lint, format, typecheck and te
 - Fix any lint findings in code from US-001..003.
 
 ## Acceptance criteria
-1. `cd backend && uv run ruff check . && uv run ruff format --check .` exits 0.
-2. `cd frontend && npm run lint && npm run typecheck` exits 0.
-3. Introducing an unused import in a backend file makes `ruff check` fail (then revert).
-4. Introducing a type error in `App.tsx` makes `npm run typecheck` fail (then revert).
-5. The CI file runs every command from CLAUDE.md "Lint / types" and "Backend/Frontend tests".
+- [x] 1. `cd backend && uv run ruff check . && uv run ruff format --check .` exits 0.
+- [x] 2. `cd frontend && npm run lint && npm run typecheck` exits 0.
+- [x] 3. Introducing an unused import in a backend file makes `ruff check` fail (then revert).
+- [x] 4. Introducing a type error in `App.tsx` makes `npm run typecheck` fail (then revert).
+- [x] 5. The CI file runs every command from CLAUDE.md "Lint / types" and "Backend/Frontend tests".
 
 ## Out of scope
 E2E in CI (added by US-005), pre-commit hooks, coverage gates.

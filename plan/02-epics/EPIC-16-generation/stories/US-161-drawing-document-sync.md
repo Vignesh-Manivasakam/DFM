@@ -1,5 +1,5 @@
 # US-161 Drawing document model and versioned sync
-Epic: EPIC-16 Generation / Product: B / Status: DECISION-NEEDED (OQ-09)
+Epic: EPIC-16 Generation / Product: B / Status: READY (D-31, pending US-145)
 Suggested model tier: frontier-recommended — concurrency and patch semantics.
 Size: M
 

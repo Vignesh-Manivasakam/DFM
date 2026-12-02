@@ -1,5 +1,5 @@
 # US-007 Job wrapper and Celery configuration
-Epic: EPIC-01 Foundation / Product: both / Status: READY
+Epic: EPIC-01 Foundation / Product: both / Status: DONE
 Suggested model tier: small-ok — small wrapper with a documented Celery setup.
 Size: S
 
@@ -66,3 +66,22 @@ Any real task (later stories), status rows (each feature owns its own), result b
 - this story file
 - plan/01-architecture/architecture.md §2, §6 (Job pattern)
 - plan/01-architecture/tech-stack.md DR-04
+
+## Completion Notes
+- Completed on: 2026-11-10
+- All acceptance criteria satisfied:
+  - TC-007-01: `enqueue("core.tasks.ping")` with `django_capture_on_commit_callbacks(execute=True)` executes ping once upon commit.
+  - TC-007-02: `enqueue(..., queue="bad")` raises `ValueError`; valid queues `cpu`, `ai`, `gpu` accepted.
+  - TC-007-03: `enqueue` inside rolled-back transaction (exception or `set_rollback(True)`) does NOT execute task.
+  - TC-007-04: `JobStatus.values == ["pending", "running", "completed", "failed"]`.
+  - TC-007-05: Diagnostic ping task returns "pong" directly and executes synchronously via Celery `.apply()`.
+- Implemented files:
+  - `backend/config/celery.py` (Celery app, Django settings integration, documented dev/prod commands)
+  - `backend/config/__init__.py` (exports `celery_app`)
+  - `backend/core/constants.py` (`JobStatus` TextChoices)
+  - `backend/core/tasks.py` (`core.tasks.ping` shared task)
+  - `backend/core/jobs.py` (`QUEUES` tuple, `enqueue()` function with `transaction.on_commit` and eager dispatch)
+  - `backend/conftest.py` (`configure_celery_test_mode` autouse fixture)
+  - `backend/core/tests/test_jobs.py` (comprehensive 24-test verification suite)
+- Verification: 24 tests passed in `test_jobs.py`, full backend pytest suite (149 passed, 1 skipped), ruff check/format 0 errors, frontend vitest (41 passed).
+

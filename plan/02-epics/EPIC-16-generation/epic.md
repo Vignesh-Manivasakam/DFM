@@ -1,6 +1,6 @@
 # EPIC-16 Generation: Autodraft and drawing editor
 Product: B (output is a 2D drawing, so it touches A as well)
-Status: all stories DECISION-NEEDED (OQ-09), pending spike US-145.
+Status: in scope to try in v1 (D-31), pending spike US-145 (remove if it does not perform well).
 
 ## Goal
 Generate a dimensioned 2D drawing from a STEP part, edit it in a browser drawing editor with versioned saves, and export it as DXF, SVG or PDF.
@@ -19,10 +19,10 @@ Full set of editor operations and their payloads; conflict behaviour on stale `b
 ## Stories
 | ID | Title | Status |
 |---|---|---|
-| US-160 | Autodraft: generate a drawing from STEP | DECISION-NEEDED (OQ-09) |
-| US-161 | Drawing document model and versioned sync | DECISION-NEEDED (OQ-09) |
-| US-162 | Drawing editor UI | DECISION-NEEDED (OQ-09) |
-| US-163 | Drawing document exports | DECISION-NEEDED (OQ-09) |
+| US-160 | Autodraft: generate a drawing from STEP | READY (D-31, pending US-145) |
+| US-161 | Drawing document model and versioned sync | READY (D-31, pending US-145) |
+| US-162 | Drawing editor UI | READY (D-31, pending US-145) |
+| US-163 | Drawing document exports | READY (D-31, pending US-145) |
 
 If OQ-09 = go, expect this epic to be re-split into 8–12 stories after captures G8/G9 (the editor alone is several stories).
 

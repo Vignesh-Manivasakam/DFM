@@ -1,5 +1,5 @@
 # US-162 Drawing editor UI
-Epic: EPIC-16 Generation / Product: B / Status: DECISION-NEEDED (OQ-09)
+Epic: EPIC-16 Generation / Product: B / Status: READY (D-31, pending US-145)
 Suggested model tier: frontier-recommended — a vector editor is a large, stateful UI.
 Size: M (placeholder; will become several stories)
 

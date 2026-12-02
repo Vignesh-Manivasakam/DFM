@@ -1,5 +1,5 @@
 # US-145 Spike: Autodraft feasibility
-Epic: EPIC-15 Evaluation and spikes / Product: B / Status: DECISION-NEEDED (OQ-09)
+Epic: EPIC-15 Evaluation and spikes / Product: B / Status: READY (D-31)
 Suggested model tier: frontier-recommended — projection geometry plus AI dimensioning.
 Size: M (time-box: 5 days)
 

@@ -1,5 +1,5 @@
 # US-002 Frontend skeleton showing API health
-Epic: EPIC-01 Foundation / Product: both / Status: READY
+Epic: EPIC-01 Foundation / Product: both / Status: DONE
 Suggested model tier: small-ok — Vite template plus one hook and one component.
 Size: S
 

@@ -1,5 +1,5 @@
 # US-006 AI provider adapter (fake, frontier, local)
-Epic: EPIC-01 Foundation / Product: both / Status: READY
+Epic: EPIC-01 Foundation / Product: both / Status: DONE
 Suggested model tier: frontier-recommended — interface design that every AI story depends on; HTTP client details for two API styles.
 Size: M
 
