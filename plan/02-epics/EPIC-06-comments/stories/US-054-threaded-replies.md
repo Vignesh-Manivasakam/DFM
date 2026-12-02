@@ -13,12 +13,9 @@ As a reviewer, I want to reply under a comment, so that the discussion about one
 | Reply fields `id, text, source ("human"|"ai"), created_by, created_at, reference_citation, reactions, user_reactions, reaction_users` | EV comments query (`replies[]`) | OBSERVED | High |
 | Replies are nested in the comment list | EV comments query | OBSERVED | High |
 
-Observed reply response (P3 §2.4):
-```json
-{"id":"<uuid>","text":"...","source":"human","created_at":"2026-11-06T10:53:43.257926Z",
- "ai_mention_triggered":false,"ai_questions_remaining":20}
-```
-`ai_mention_triggered` and `ai_questions_remaining` are filled by US-076; in this story always return `false` and `null`.
+Reference & internal schema (captured vendor JSON omitted):
+- Reference report: `LIVE_TRANSACTIONS_ORCHESTRATION_REPORT.md` §2.4 (comment reply transaction)
+- Internal response schema (`POST /api/comments/{id}/reply/` -> `201`, per `data-model.md` `Reply` and `api-catalogue.md` `Comments`): returns `{id, text, source ("human" | "ai"), created_by, created_at, reference_citation, reactions, user_reactions, reaction_users, ai_mention_triggered, ai_questions_remaining}`. In this story `ai_mention_triggered` is always `false` and `ai_questions_remaining` is always `null` (populated later by US-076).
 
 ## Detailed requirements
 ### API

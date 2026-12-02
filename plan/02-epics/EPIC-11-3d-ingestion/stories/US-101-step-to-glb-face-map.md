@@ -15,12 +15,9 @@ As an engineer, I want my STEP model converted into a web mesh that knows which 
 | One mesh per part + face map (option B) | DR-10 | PROVISIONAL (spike US-142) | — |
 | Draco compression | P1 §3.6 | OBSERVED (vendor) — not needed for v1 | — |
 
-Observed model-info (P3 §2.6):
-```json
-{"pmi":[],"tree":[{"id":"n0","name":"mounting-bracket","part":0}],"unit":"mm",
- "parts":[{"name":"Open CASCADE STEP translator 7.9 1","faces":10}],"stats":{"parts":1,"triangles":444},"format":1,"pmi_unit":"mm"}
-```
-Note: the observed `parts[0].name` is the STEP translator string, not a real part name. We use the STEP product name (or the file name if empty).
+Reference & internal schema (captured vendor JSON omitted):
+- Reference report: `LIVE_TRANSACTIONS_ORCHESTRATION_REPORT.md` §2.6 (3D STEP conversion `model-info` shape)
+- Internal schema (`GET /api/versions/{id}/model-info/` -> `200`, per `data-model.md` `Version.model_info` and `api-catalogue.md` `Files and versions`): `{"pmi": [], "tree": [{"id": str, "name": str, "part": int}], "unit": "mm", "parts": [{"name": str, "faces": int}], "stats": {"parts": int, "triangles": int}, "format": 1, "pmi_unit": "mm"}`. Populate `parts[].name` from the STEP product name (falling back to the uploaded file name if empty).
 
 ## Detailed requirements
 ### Pipeline `cad/pipeline.py::step_to_web(version)`

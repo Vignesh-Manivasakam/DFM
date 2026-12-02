@@ -15,10 +15,9 @@ As a team admin, I want to answer a few questions and get a drafted profile, so 
 | Draft output format "Focus:\n<items>." | P3 §2.2 (`"instructions":"Focus:\nWelds."`) | OBSERVED | High |
 | Local model allowed for this feature | hardware-and-models.md §2 | plan decision | — |
 
-Observed draft response:
-```json
-{"name":"a","instructions":"Focus:\nWelds.","source":"llm","drafted_by_ai_model":"gpt-6-luna","asked_about":"Welds, explore ir","max_length":5000}
-```
+Reference & internal schema (captured vendor JSON omitted):
+- Reference report: `LIVE_TRANSACTIONS_ORCHESTRATION_REPORT.md` §2.2 (profile drafting wizard output)
+- Internal output schema (`AIReviewRun.results` for `kind="profile_draft"`, per `data-model.md` `AIReviewRun` and `api-catalogue.md` `Profiles, references`): `{"name": str (<=60 chars), "instructions": str (starts with "Focus:", <=5000 chars), "asked_about": str, "source": "llm", "drafted_by_ai_model": str, "max_length": 5000}`.
 
 ## Detailed requirements
 ### API (app `profiles`)

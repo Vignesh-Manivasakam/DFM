@@ -16,12 +16,9 @@ As an engineer, I want the AI to read my drawing pages and return structured fin
 | Prompt text and analyzer names | — | ASSUMED (our own; vendor prompts must not be reused, OQ-10) | — |
 | How the vendor computes coordinates | RP row 50 | Unknown — spike US-141 measures our approach | — |
 
-Observed completed results (P3 §2.3, trimmed):
-```json
-{"summary":"The drawing is not ready for release: ...","recommendation":"request_changes",
- "findings":[{"page":1,"issue":"Weld metal is shown on both sides ... no weld symbol ...","x_percent":50.2,"y_percent":26.4,
-              "comment_id":"<uuid>","confidence":"High","suggested_fix":"Add a weld specification ...","from_analyzers":["generalist"]}]}
-```
+Reference & internal schema (captured vendor JSON omitted):
+- Reference report: `LIVE_TRANSACTIONS_ORCHESTRATION_REPORT.md` §2.3 (completed 2D AI review findings payload)
+- Internal output schema (`AIReviewRun.results`, per `data-model.md` `AIReviewRun` and `DRAWING_REVIEW_SCHEMA` below): `{"summary": str, "recommendation": "approve" | "request_changes", "findings": [{"page": int, "issue": str, "x_percent": number, "y_percent": number, "confidence": "High" | "Medium" | "Low", "suggested_fix": str | null, "from_analyzers": [str], "comment_id": uuid | null}]}`.
 
 ## Detailed requirements
 ### Files

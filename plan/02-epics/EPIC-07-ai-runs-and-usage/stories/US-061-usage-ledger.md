@@ -15,13 +15,9 @@ As a team admin, I want a record of every AI run and its cost, so that I can see
 | Assistant follow-up recorded with `credits: 0` | P3 §3 | OBSERVED | High |
 | `period_usage` = running total in the period | P3 §3 values 10, 10, 20 | INFERRED | Medium |
 
-Observed excerpt:
-```json
-{"events":[{"type":"usage","id":"<uuid>","date":"2026-11-06T11:00:25+00:00","user_name":"V M","drawing_name":"mounting-bracket","version_number":1,"period_usage":20,"credits_included":0,"credits":10},
-           {"type":"reset","date":"2026-11-06T04:41:44+00:00","credits_available":0}],
- "credits_summary":{"credits_included":0,"credits_used":0,"credits_remaining":0,"overage_used":0,
-                    "current_period_start":"2026-11-06T04:41:44Z","current_period_end":"2026-12-06T04:41:44Z"}}
-```
+Reference & internal schema (captured vendor JSON omitted):
+- Reference report: `LIVE_TRANSACTIONS_ORCHESTRATION_REPORT.md` §3 (AI usage ledger)
+- Internal response schema (`GET /api/team/ai-usage/?page=` -> `200`, per `data-model.md` `UsageEvent` / `Quota` and `api-catalogue.md` `AI runs, usage`): returns `{"events": [...], "next": int | null, "credits_summary": {"credits_included": int | null, "credits_used": int, "credits_remaining": int | null, "overage_used": int, "current_period_start": iso, "current_period_end": iso}}`. Each `"usage"` event includes `{id, type: "usage", date, user_name, drawing_name, version_number, period_usage, credits_included, credits}`; each `"reset"` event includes `{id, type: "reset", date, credits_available}`.
 
 ## Detailed requirements
 ### Data (app `usage`)
