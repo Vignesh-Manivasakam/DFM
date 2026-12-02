@@ -1,6 +1,6 @@
 # US-039 ZIP bulk upload
-Epic: EPIC-04 File library / Product: both / Status: BLOCKED-BY-DATA (G4)
-Suggested model tier: small-ok — once behaviour is known.
+Epic: EPIC-04 File library / Product: both / Status: DECISION-NEEDED (OQ-19)
+Suggested model tier: small-ok — once OQ-19 product rules are decided.
 Size: M
 
 ## Story
@@ -13,21 +13,17 @@ As an engineer, I want to upload a ZIP of drawings, so that a whole release land
 | ZIP unpacked "into discrete drawings or packages" | P1 §2.2 | OBSERVED (docs, vague) | Low |
 | How files are named, foldered, which types are accepted, how errors are reported | — | Unknown | — |
 
-## What is missing
-Whether the ZIP creates separate files, a package, or a folder; handling of nested folders, unsupported entries and duplicates; response shape; limits.
+## Decision needed (OQ-19)
+See `plan/04-open-questions/open-questions.md` (`OQ-19`) for product decisions required before implementation:
+1. Flat import into current folder vs recreating nested `Folder` hierarchy from ZIP directories.
+2. Mixed `.zip` (STEP + PDFs) importing as discrete `ReviewFile` rows vs auto-creating a `ReleasePackage` (`US-122`).
+3. Duplicate filename and partial failure handling (skip + error list vs reject whole archive), plus total `MAX_UPLOAD_MB_ZIP` limit.
 
-## Capture steps (product owner, manual; protocol in docs/replica-plan.md §5.0)
-1. Make a ZIP with: two small PDFs, one DXF, one `.txt`, and a subfolder containing one PDF.
-2. In the vendor file list, upload the ZIP (drag onto the list). Record a HAR from drop until the list refreshes. Save as `G04-zip-upload.har`.
-3. Screenshot the progress, result toast/dialog and the resulting list (and folders, if any).
-4. Copy the request and response body of the zip upload call into `notes.md`.
-5. Repeat with a ZIP containing a PDF that has the same name as an existing file; screenshot what happens.
-
-## Provisional requirements (do not build until captured)
-- Accept `.zip` up to a configurable size; create one ReviewFile per supported entry in the current folder; skip others and report them.
+## Provisional requirements (do not build until OQ-19 is decided)
+- Accept `.zip` up to `MAX_UPLOAD_MB_ZIP` on `POST /api/files/bulk-upload/`; extract supported files, skip unsupported entries, and return a created/skipped summary.
 
 ## Acceptance criteria
-To be written after capture.
+To be finalised after `OQ-19`.
 
 ## Out of scope
 Packages (US-122).
@@ -35,13 +31,13 @@ Packages (US-122).
 ## Tests
 | ID | Level | Input / steps | Expected |
 |---|---|---|---|
-| TC-039-01 | integration | ZIP with 2 PDFs + 1 txt | defined after capture |
+| TC-039-01 | integration | ZIP with 2 PDFs + 1 txt | finalised after `OQ-19` |
 
 ## Agent hints
-- Status is BLOCKED-BY-DATA: stop and report. Do not implement.
+- Status is DECISION-NEEDED (`OQ-19`): stop and ask the product owner before implementing.
 
 ## Dependencies
-US-030; capture G4.
+US-030; `OQ-19`.
 
 ## Context pack
-- this story; docs/replica-plan.md §5 (G4)
+- this story; `plan/04-open-questions/open-questions.md` (`OQ-19`)

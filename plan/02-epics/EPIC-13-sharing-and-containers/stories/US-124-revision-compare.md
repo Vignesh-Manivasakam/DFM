@@ -1,5 +1,5 @@
 # US-124 Revision compare
-Epic: EPIC-13 Sharing and containers / Product: both / Status: BLOCKED-BY-DATA
+Epic: EPIC-13 Sharing and containers / Product: both / Status: DECISION-NEEDED (OQ-21)
 Suggested model tier: frontier-recommended — visual diff of PDF pages or 3D meshes is non-trivial
 Size: M
 
@@ -14,19 +14,14 @@ As a reviewer, I want to compare two versions of a file, so that I can see what 
 | Review decision field `addressed_in_version_number` | EV `reviews` query | OBSERVED (null) | High for existence |
 | What the compare view shows (overlay, side by side, highlighted differences) | none | UNKNOWN | — |
 
-## Detailed requirements
-Not specifiable yet. This story may share captures with US-058 (carrying comments to a new version).
-
-## Capture steps (gap G3 step 5 and G11 step 7, from `docs/replica-plan.md` §5.1)
-1. Take a drawing with open comments. Start a HAR. Upload a second version with a small visible change (e.g. one changed dimension). Save as `G3-new-version.har`.
-2. Open version 2. Screenshot the comments sidebar: are old comments shown, marked as carried, or unpinned?
-3. Look for a compare or diff entry in the Version menu (the viewer header has "File / Version / View / Help" menus, EV `authenticated_drawing_viewer_detailed.png`). Screenshot every option in the Version menu.
-4. If a compare view exists, open it, screenshot each mode and save the HAR.
-5. Repeat steps 1–4 with a STEP model (two versions).
-6. Redact and save to `evidence/captures/G3-compare/`.
+## Decision needed (OQ-21)
+See `plan/04-open-questions/open-questions.md` (`OQ-21`) for product decisions required before implementation:
+1. 2D comparison UX: side-by-side synchronized pan/zoom, pixel red/green overlay diff, or both.
+2. Scope: 2D PDF visual diff only in v1 vs adding 3D STEP mesh overlay diff.
+3. Metadata/comment diff: side-by-side summary of resolved vs carried-forward comments (`US-058`) and review decisions.
 
 ## Acceptance criteria
-To be written when unblocked.
+To be finalised after `OQ-21`.
 
 ## Out of scope
 Carrying comments forward (US-058). Automatic AI comparison of versions.
@@ -34,15 +29,16 @@ Carrying comments forward (US-058). Automatic AI comparison of versions.
 ## Tests
 | ID | Level | Input / steps | Expected |
 |---|---|---|---|
-| TC-124-01 | manual | (placeholder) open compare for v1 and v2 | changed area is visible |
+| TC-124-01 | manual | (placeholder) open compare for v1 and v2 | finalised after `OQ-21` |
 
 ## Agent hints
-- Do not implement. Status is BLOCKED-BY-DATA. Stop and report.
+- Do not implement. Status is DECISION-NEEDED (`OQ-21`). Stop and ask the product owner.
 
 ## Dependencies
 - Stories: US-041
-- Data or decisions: captures G3 step 5, G11 step 7
+- Data or decisions: `OQ-21`
 
 ## Context pack
 - this story file
 - plan/01-architecture/data-model.md (Comment, ReviewDecision)
+- plan/04-open-questions/open-questions.md (`OQ-21`)

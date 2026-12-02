@@ -1,6 +1,6 @@
 # US-094 Email notification on new review
-Epic: EPIC-10 Review and checklists / Product: both / Status: BLOCKED-BY-DATA (G13)
-Suggested model tier: small-ok — Django email once content and triggers are known.
+Epic: EPIC-10 Review and checklists / Product: both / Status: DECISION-NEEDED (OQ-20)
+Suggested model tier: small-ok — Django email once OQ-20 product rules are decided.
 Size: S
 
 ## Story
@@ -13,21 +13,17 @@ As a file owner, I want an email when a new review is posted on my file, so that
 | Which events send emails, to whom, and the content | — | Unknown | — |
 | Organisation mail server | — | Unknown (OQ-03) | — |
 
-## What is missing
-Triggers (AI review done? human decision? reply?), recipients (owner, uploader, watchers?), email text and links.
+## Decision needed (OQ-20)
+See `plan/04-open-questions/open-questions.md` (`OQ-20`) for product decisions required before implementation:
+1. Trigger events: human `ReviewDecision`, completed `AIRun`, assigned `ReviewRequest` (`US-091`), and/or `@ai`/teammate reply mention.
+2. Recipient rules: `file.created_by` only, thread participants, or requested reviewers.
+3. Production SMTP host (`EMAIL_HOST`, `DEFAULT_FROM_EMAIL`).
 
-## Capture steps (product owner, manual)
-1. Make sure "email on new review" is on in the vendor profile settings; screenshot the setting (`G13-profile-email-setting.png`).
-2. Run an AI review on your drawing; check your inbox for 10 minutes; save any email as PDF (`G13-email-ai-review.pdf`).
-3. With a second account (if possible), post a human review decision on your drawing; save any email.
-4. Reply to a comment from the second account; save any email.
-5. Note sender name, subject line pattern, and where the email's links go (don't click unsubscribe links).
-
-## Provisional requirements (do not build until captured)
-- On a new ReviewDecision (human or AI), email the file's creator if `email_on_new_review` is true, via Django's email backend configured from env (`EMAIL_HOST`, ...); console backend in dev.
+## Provisional requirements (do not build until OQ-20 is decided)
+- On a new `ReviewDecision` (human or AI), email the file's creator if `email_on_new_review` is true, via Django's email backend configured from env (`EMAIL_HOST`, ...); console backend in dev.
 
 ## Acceptance criteria
-To be written after capture.
+To be finalised after `OQ-20`.
 
 ## Out of scope
 In-app notification inbox; digests.
@@ -35,13 +31,13 @@ In-app notification inbox; digests.
 ## Tests
 | ID | Level | Input / steps | Expected |
 |---|---|---|---|
-| TC-094-01 | integration | new decision with preference on | defined after capture (Django `mail.outbox`) |
+| TC-094-01 | integration | new decision with preference on | finalised after `OQ-20` (Django `mail.outbox`) |
 
 ## Agent hints
-- BLOCKED-BY-DATA: stop and report.
+- DECISION-NEEDED (`OQ-20`): stop and ask the product owner before implementing.
 
 ## Dependencies
-US-090; capture G13; mail server details (OQ-03).
+US-090; `OQ-20`.
 
 ## Context pack
-- this story; docs/replica-plan.md §5 (G13)
+- this story; `plan/04-open-questions/open-questions.md` (`OQ-20`)
