@@ -17,14 +17,14 @@ As a team admin, I want to answer a few questions and get a drafted profile, so 
 
 Reference & internal schema (captured vendor JSON omitted):
 - Reference report: `LIVE_TRANSACTIONS_ORCHESTRATION_REPORT.md` §2.2 (profile drafting wizard output)
-- Internal output schema (`AIReviewRun.results` for `kind="profile_draft"`, per `data-model.md` `AIReviewRun` and `api-catalogue.md` `Profiles, references`): `{"name": str (<=60 chars), "instructions": str (starts with "Focus:", <=5000 chars), "asked_about": str, "source": "llm", "drafted_by_ai_model": str, "max_length": 5000}`.
+- Internal output schema (`AIReviewRun.results` for `kind="profile_draft"`, per `data-model.md` `AIReviewRun` and `api-catalogue.md` `Profiles, references`): `{"name": str (<=60 chars), "instructions": str (starts with "## Review Scope", <=5000 chars), "asked_about": str, "source": "llm", "drafted_by_ai_model": str, "max_length": 5000}`.
 
 ## Detailed requirements
 ### API (app `profiles`)
 - `GET /api/review-profiles/wizard/` → `{"options":{"focus":[...4 observed items...]}}` (we drop `eligible`, `outcome`, `prefill_focus_text` — onboarding-gating not needed) [ASSUMED simplification].
 - `POST /api/review-profiles/wizard/draft/` body `{focus: [keys], focus_text (≤500), rules (≤2000), dont_flag (≤2000), file_kind}` → runs synchronously? No: AI calls run as jobs. Create `AIReviewRun(kind="profile_draft", file_version=None)` — make `file_version` nullable for this kind — enqueue, return 202 `{"run_id"}`; client polls `GET /api/ai-review/<id>/status/`; `results` = `{"name","instructions","asked_about","source":"llm","drafted_by_ai_model"}`.
 - If neither focus nor any text is given → 400.
-- Handler `profile_draft`: prompt files `ai/prompts/profile_draft_system.md` / `_user.md` (our text): write concise review instructions starting with "Focus:" then bullet-like lines; include "Rules:" and "Do not flag:" sections only when given; ≤1500 characters; `complete_json` with schema `{name (≤60), instructions (≤5000)}`. `asked_about` = labels of chosen focus + focus_text joined by ", ".
+- Handler `profile_draft`: prompt files `ai/prompts/profile_draft_system.md` / `_user.md` (our text): write concise review instructions starting with "## Review Scope" then bullet-like lines; include "## Mandatory Rules" and "## Exclusions" sections only when given; ≤1500 characters; `complete_json` with schema `{name (≤60), instructions (≤5000)}`. `asked_about` = labels of chosen focus + focus_text joined by ", ".
 - `POST /api/review-profiles/wizard/commit/ {name, instructions, file_kind}` → same validation as US-080 create → 201.
 - Feature provider: `AI_FEATURE_PROFILE_DRAFT_PROVIDER` (default = `LLM_PROVIDER`). No usage credits (0) but a usage event is recorded [ASSUMED].
 ### UI
@@ -32,7 +32,7 @@ Reference & internal schema (captured vendor JSON omitted):
 
 ## Acceptance criteria
 1. `GET /api/review-profiles/wizard/` returns the four observed focus options.
-2. With the fake provider, drafting returns a run that completes with `instructions` starting "Focus:".
+2. With the fake provider, drafting returns a run that completes with `instructions` starting "## Review Scope".
 3. An empty request returns 400.
 4. Saving the preview creates a profile of the current tab's `file_kind`.
 5. The provider used follows `AI_FEATURE_PROFILE_DRAFT_PROVIDER`.

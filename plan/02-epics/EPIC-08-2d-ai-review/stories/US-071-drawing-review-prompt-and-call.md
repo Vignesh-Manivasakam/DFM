@@ -27,7 +27,7 @@ Reference & internal schema (captured vendor JSON omitted):
 - `backend/ai/schemas.py` — JSON schema `DRAWING_REVIEW_SCHEMA`: summary (string ≤2000), recommendation (enum approve|request_changes), findings (array ≤50) of objects with required page (int), issue (string ≤2000), x_percent, y_percent (number), confidence (enum), optional suggested_fix (string ≤2000), analyzer (string, default "general").
 ### Handler `ai/handlers.py::drawing_review(run)` (replaces the US-060 placeholder)
 1. Images: `rasterize_all(version, max_px=settings.AI_PAGE_MAX_PX)` (US-070); if `page_count > settings.AI_MAX_PAGES` (default 10, from the vendor's 10-page binder threshold, P1 §2.3) → raise `AIProviderError("Drawings with more than 10 pages are not supported yet.")`.
-2. Build prompts from the templates (missing profile → instructions "General analysis: no custom instructions.", matching the vendor's default profile text "General analysis", EV settings text).
+2. Build prompts from the templates (missing profile → instructions "Standard Review: no custom instructions.").
 3. `get_provider("drawing_review").complete_json(system, prompt, schema, images=[png bytes])` (the adapter retries once on invalid JSON, US-006).
 4. Post-process (`ai/postprocess.py::clean_findings`): drop findings with page outside 1..page_count; clamp x/y to [0, 100]; trim whitespace; drop empty `issue`; de-duplicate findings on the same page with identical issue text; map `analyzer` to `from_analyzers: [analyzer]`.
 5. Return `{"summary","recommendation","findings"}`.
@@ -47,7 +47,7 @@ Creating comments (US-072); UI (US-073); references (US-085); tiling for huge sh
 | ID | Level | Input / steps | Expected |
 |---|---|---|---|
 | TC-071-01 | unit | `clean_findings` with page 7 / x 104 / empty issue / duplicate | dropped / clamped / dropped / one kept |
-| TC-071-02 | unit | prompt builder with profile "Focus: welds" | contains text; placeholders all filled |
+| TC-071-02 | unit | prompt builder with profile "Prioritize weld symbols" | contains text; placeholders all filled |
 | TC-071-03 | integration | handler, fake provider, 3-page version | results valid against schema; provider received 3 images |
 | TC-071-04 | integration | 11-page version | run failed with message |
 | TC-071-05 | unit | schema rejects `confidence: "Very high"` | validation error |

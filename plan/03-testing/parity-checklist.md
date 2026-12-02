@@ -36,8 +36,8 @@ Test files: `sample-1page.pdf`, `sample-3page.pdf`, `sample.dxf`, `plate-4holes.
 - [ ] P-33 AI summary and recommendation shown as a review entry.
 - [ ] P-34 Thumbs up/down and dismiss behave the same.
 - [ ] P-35 Assistant question in a thread: 👀 while answering, answer in thread, questions-left counter.
-- [ ] P-36 Review profiles page: tabs Drawings / 3D CAD, default "General analysis", create/edit/delete/reorder.
-- [ ] P-37 Drafting wizard: same four focus options; draft starts with "Focus:".
+- [ ] P-36 Review profiles page: tabs Drawings / 3D CAD, default "Standard Review", create/edit/delete/reorder.
+- [ ] P-37 Drafting wizard: same four focus options; draft starts with "## Review Scope".
 - [ ] P-38 Reference library: upload limit text, list.
 - [ ] P-39 Usage history: one row per review, assistant questions at 0.
 

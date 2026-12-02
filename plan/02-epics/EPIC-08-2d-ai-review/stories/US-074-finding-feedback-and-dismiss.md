@@ -30,7 +30,7 @@ On AI comment cards: 👍 / 👎 toggle buttons (active state from `user_feedbac
 4. Reopen restores the dismissed finding to open.
 
 ## Out of scope
-Free-text feedback; the "Did I catch what matters?" prompt (shape unknown).
+Free-text feedback and post-run feedback prompts.
 
 ## Tests
 | ID | Level | Input / steps | Expected |
