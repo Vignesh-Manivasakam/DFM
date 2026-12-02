@@ -1,0 +1,38 @@
+[project]
+name = "dfm-backend"
+version = "0.1.0"
+description = "DFM Engineering Review Platform API"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "django>=5.2,<5.3",
+    "djangorestframework>=3.15.0",
+    "django-environ>=0.11.0",
+    "psycopg[binary]>=3.1.0",
+    "celery[redis]>=5.4.0",
+    "httpx>=0.28.1",
+    "jsonschema>=4.26.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0.0",
+    "pytest-django>=4.8.0",
+    "factory-boy>=3.3.0",
+    "ruff>=0.8.0",
+    "respx>=0.23.1",
+    "pyyaml>=6.0.1",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+extend-exclude = [
+    "*/migrations/*",
+]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "DJ"]
+
+[tool.ruff.lint.per-file-ignores]
+"*/migrations/*" = ["ALL"]

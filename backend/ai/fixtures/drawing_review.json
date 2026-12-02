@@ -1,0 +1,16 @@
+{
+  "text": "Fake summary.",
+  "summary": "Fake summary.",
+  "recommendation": "request_changes",
+  "findings": [
+    {
+      "page": 1,
+      "issue": "Fake issue",
+      "x_percent": 50.0,
+      "y_percent": 40.0,
+      "confidence": "High",
+      "suggested_fix": "Fake fix",
+      "analyzer": "general"
+    }
+  ]
+}
