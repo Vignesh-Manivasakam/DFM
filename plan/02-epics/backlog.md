@@ -16,6 +16,7 @@ Build order is the order of the table. Epics after EPIC-03 can proceed in parall
 | US-005 | Playwright harness, dev seed command, smoke test | 01 | both | DONE | S | 002, 003, 010 |
 | US-006 | AI provider adapter (fake, frontier, local) | 01 | both | DONE | M | 001 |
 | US-007 | Job wrapper and Celery configuration | 01 | both | DONE | S | 003 |
+| US-008 | Foundation code hygiene and D-29/D-35 settings alignment | 01 | both | R | S | 003, 004, 006 |
 | US-010 | Session login, logout and current user API | 02 Identity & shell | both | R | S | 001, 003 |
 | US-011 | Login page, auth guard and CSRF-aware API client | 02 | both | R | S | 002, 010 |
 | US-012 | App shell: top bar, avatar menu, left rail | 02 | both | R | S | 011 |
@@ -106,7 +107,7 @@ Build order is the order of the table. Epics after EPIC-03 can proceed in parall
 | US-162 | Drawing editor UI | 16 | B | R (D-31) | M | 161 |
 | US-163 | Drawing document exports | 16 | B | R (D-31) | M | 161 |
 
-**Totals:** 96 stories in 16 epics. DONE 7 · READY 75 · BLOCKED-BY-DATA 10 · DECISION-NEEDED 3 · OUT-OF-SCOPE 1.
+**Totals:** 97 stories in 16 epics. DONE 7 · READY 76 · BLOCKED-BY-DATA 10 · DECISION-NEEDED 3 · OUT-OF-SCOPE 1.
 
 ## 2. Parallel tracks
 

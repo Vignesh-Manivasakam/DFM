@@ -27,7 +27,7 @@ Reference & internal schema (captured vendor JSON omitted):
 4. Write one glTF mesh per part (single primitive with POSITION, NORMAL, indices) using `trimesh` or `pygltflib`, node name = part name; save `glb_file`.
 5. Write `faces.json`: `{"version":1,"parts":[{"part":0,"node":"<name>","faces":[{"id":"face-0","start":0,"count":24,"type":"plane","area_mm2":4800.0,"center":[x,y,z],"normal":[nx,ny,nz]|null,"radius_mm":null}]}]}` where `start`/`count` are triangle ranges in that part's index buffer; `type` from `BRepAdaptor_Surface.GetType()` (plane, cylinder, cone, sphere, torus, bspline, other); `normal` only for planes, `radius_mm` only for cylinders/cones(ref radius)/spheres. Store as `faces_file`.
 6. `model_info` JSON in the observed shape: `tree` from XCAF labels (`n0`, `n1`…), `parts[{name, faces}]`, `stats{parts, triangles}`, `unit:"mm"`, `pmi:[]` (PMI out of v1), `format:1`, `pmi_unit:"mm"`.
-7. `glb_status="completed"`; on exception `failed` + short `glb_error` (e.g. "The STEP file could not be read.").
+7. `glb_status="completed"` (`glb_error_code=null`); on failure set `glb_status="failed"`, short human-readable `glb_error`, and structured `glb_error_code` (`model_unreadable` for corrupt/invalid STEP, `model_external_parts` for unresolved external assembly references, `model_too_complex` when triangle/face ceiling is exceeded, `model_conversion_stuck` on soft time limit).
 ### API
 `GET /api/versions/<id>/glb/` (model/gltf-binary), `/faces/` (JSON), `/model-info/` (JSON) — team-scoped, 404 while not completed.
 
@@ -36,7 +36,7 @@ Reference & internal schema (captured vendor JSON omitted):
 2. The triangle ranges in `faces.json` exactly partition the index buffer (no gaps, no overlaps).
 3. Face ids are stable: converting the same file twice gives identical `faces.json`.
 4. The GLB loads in `trimesh.load` with the same triangle count as `stats.triangles`.
-5. A corrupt STEP fails with a readable `glb_error`.
+5. A corrupt or failing STEP sets `glb_status="failed"` with a readable `glb_error` and matching `glb_error_code`.
 
 ## Out of scope
 Draco/meshopt compression; PMI; cross-revision face matching (P1 §6.2 signature idea is a design, not evidence).
@@ -51,6 +51,7 @@ Draco/meshopt compression; PMI; cross-revision face matching (P1 §6.2 signature
 | TC-101-05 | pipeline | truncated STEP | failed, glb_error set |
 | TC-101-06 | integration | GET glb / faces / model-info after eager conversion | 200 with right content types |
 | TC-101-07 | integration | other team | 404 |
+| TC-101-08 | unit / integration | unreadable STEP / unresolved external refs / complexity cap / soft timeout | populates `glb_error_code` (`model_unreadable`, `model_external_parts`, `model_too_complex`, `model_conversion_stuck`) + `glb_error` |
 
 ## Agent hints
 1. Write the pipeline tests first using the US-100 fixture generator.

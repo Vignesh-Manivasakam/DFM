@@ -26,9 +26,11 @@ As a reviewer, I want to click a point on the drawing and type a comment, so tha
 - Validation (`400 {"detail": ...}` or DRF field errors): `text` non-empty after trim, ≤5000 chars [ASSUMED]; `page` between 1 and `version.page_count` [INFERRED from page_count, EV]; `x_percent`/`y_percent` numbers 0–100 [OBSERVED P1 §2.9].
 - `shape` defaults to `pin`; `cloud` is handled in US-052 (reject `cloud` here with 400 until US-052 lands is NOT needed: write serializer so cloud fields are optional; US-052 adds the cloud rules).
 - Version of another team → 404. billing_admin → 403.
+- **Drag-to-reposition (backend):** `PATCH /api/comments/<id>/` also accepts optional `{x_percent, y_percent}` (same `[0, 100]` validation, 3 decimals) for `source="user"` pin comments (reject coordinate edits on `source="ai"` with 400; enforce member/admin & team scope).
 ### UI (`frontend/src/features/viewer2d/`)
 - Toolbar button "Comment" (speech-bubble icon) toggles pin mode; `Esc` returns to select mode [ASSUMED].
 - In pin mode, clicking the page computes `x = (clientX - rect.left) / rect.width * 100`, same for y, rounded to 3 decimals and clamped to [0,100], where `rect` is the page canvas `getBoundingClientRect()` [OBSERVED P1 §3.3].
+- In select mode, dragging an existing `source === "user"` pin updates a live preview over the canvas rect and commits `{x_percent, y_percent}` via `PATCH /api/comments/<id>/` on pointer release (invalidating `comments` query; disabled for `billing_admin`).
 - A draft marker appears at the point with a popover: textarea, "Post" and "Cancel". "Post" disabled while text is empty or while saving.
 - On success: the popover closes, `comments` query is invalidated, the new pin shows with its number. On error: inline error text in the popover, text kept.
 - Strings in `features/viewer2d/strings.ts`.
@@ -40,6 +42,7 @@ As a reviewer, I want to click a point on the drawing and type a comment, so tha
 4. Given `page=3` on a 1-page version, then the API returns 400.
 5. Given a client sends `source="ai"`, then the stored comment still has `source="user"`.
 6. Given a billing_admin, then POST returns 403; given another team's version, 404.
+7. Dragging an existing user pin in select mode updates its percent coordinates via `PATCH /api/comments/<id>/` and keeps the updated position after reload.
 
 ## Out of scope
 - Clouds (US-052), sidebar (US-053), editing (US-056), 3D anchors (US-112).
@@ -58,6 +61,7 @@ As a reviewer, I want to click a point on the drawing and type a comment, so tha
 | TC-051-09 | unit (frontend) | click outside rect | clamped to 0 or 100 |
 | TC-051-10 | component | pin mode, click, type, Post (MSW 201) | POST body correct, popover closes |
 | TC-051-11 | component | MSW 400 | error text shown, text kept |
+| TC-051-12 | integration / component | drag existing user pin to new spot on canvas | `PATCH /api/comments/{id}/` sends clamped `{x_percent, y_percent}` and pin persists at new spot |
 
 ## Agent hints
 1. Write backend tests in `backend/comments/tests/test_create.py`, frontend tests next to the components; confirm failures.

@@ -44,7 +44,7 @@ Conventions (DR-17): JSON, trailing slash, session cookie + `X-CSRFToken` header
 | POST | `/api/files/bulk-upload/` | multipart zip | O path (P2 §2.2) | US-039 (BD) |
 | GET | `/api/versions/{id}/file/` | viewable PDF (original or converted from DXF) | A (replaces signed S3 URLs, DR-07) | US-038 |
 | GET | `/api/versions/{id}/original/` | original upload (PDF/DXF/STEP) | I (P1 §2.9 #8–9) | US-038 |
-| GET | `/api/versions/{id}/annotated-pdf/` | PDF with numbered pins + comment table | I (P1 §2.9 #10, per drawing there) | US-059 |
+| GET | `/api/versions/{id}/annotated-pdf/?open_only=1` | PDF with numbered pins + comment table (`open_only=1` excludes resolved/dismissed by default) | I (P1 §2.9 #10, per drawing there) | US-059 |
 | GET | `/api/versions/{id}/glb/` | web mesh | A | US-101 |
 | GET | `/api/versions/{id}/faces/` | face map JSON | A (DR-10) | US-101 |
 | GET | `/api/versions/{id}/model-info/` | model info JSON; `?include=summary` adds the AI geometry summary | O (P3 §2.6); param A | US-101, US-102, US-104 |
@@ -54,7 +54,7 @@ Conventions (DR-17): JSON, trailing slash, session cookie + `X-CSRFToken` header
 |---|---|---|---|---|
 | GET | `/api/comments/?version={id}` | comments with nested `replies[]` and reactions | O (EV comment list) | US-050 |
 | POST | `/api/comments/` | `{version, page, x_percent, y_percent, shape, width_percent?, height_percent?, text}` or `{version, anchor, text}` for 3D | O fields (P2 §2.8, P1 §2.9); `anchor` I | US-051, US-052, US-112 |
-| PATCH | `/api/comments/{id}/` | `{text}` | O (P2 §2.8) | US-056 |
+| PATCH | `/api/comments/{id}/` | `{text?, x_percent?, y_percent?}` | O (P2 §2.8) + Study Delta pin drag | US-051, US-056 |
 | DELETE | `/api/comments/{id}/` | 204 | O (P2 §2.8) | US-056 |
 | POST | `/api/comments/{id}/resolve/` | → `status: resolved` | O (P3 §2.5) | US-055 |
 | POST | `/api/comments/{id}/reopen/` | → `status: open` | O (P2 §2.8) | US-055 |
@@ -71,7 +71,7 @@ Conventions (DR-17): JSON, trailing slash, session cookie + `X-CSRFToken` header
 | POST | `/api/versions/{id}/ai-runs/` | `{review_profile_id?, custom_instructions?, depth?}` → 201 run | O (P3 §2.3; P2 §2.3) | US-060, US-073 |
 | GET | `/api/ai-runs/{id}/` | run with `status`, `results`, `usage_units` | O (P3 §2.3) | US-060 |
 | GET | `/api/team/usage/` | `{events[], usage_summary}` | O (P3 §3, EV) | US-061 |
-| GET/PUT | `/api/team/quota/` | `{monthly_limit_units}` per period | A | US-062 (DN) |
+| GET/PUT | `/api/team/quota/` | `{monthly_limit_units}` per period | A | US-062 |
 
 ## Reviews, checklists
 | Method | Path | Purpose | Basis | Story |
@@ -82,7 +82,7 @@ Conventions (DR-17): JSON, trailing slash, session cookie + `X-CSRFToken` header
 | GET/POST | `/api/checklists/?file_kind=` | templates | O (P2 §2.11, EV) | US-092 |
 | PUT/DELETE | `/api/checklists/{id}/` | update / delete | O (P2 §2.11) | US-092 |
 | GET/PUT/DELETE | `/api/versions/{id}/checklist/` | attached checklist `{checklist_id}` | O (P2 §2.11) | US-093 |
-| POST | `/api/versions/{id}/checklist-items/` | `{item_id, state: bool}` | O (P2 §2.11) | US-093 |
+| POST | `/api/versions/{id}/checklist-items/` | `{item_id, state: "checked"\|"unchecked"\|"not_applicable"}` | O (P2 §2.11) + Study Delta tri-state | US-093 |
 
 ## Profiles, references
 | Method | Path | Purpose | Basis | Story |

@@ -16,10 +16,10 @@ As an engineer, I want to open a model and rotate, pan and zoom it, so that I ca
 
 ## Detailed requirements
 `features/viewer3d/ModelViewer.tsx`, rendered by `ViewerPage` when `file.kind === "model"` and `glb_status === "completed"` (pending/failed states from US-100 stay).
-- Load `GET /api/versions/<id>/glb/` with drei `useGLTF` (no Draco needed). Material: `MeshStandardMaterial` light grey-blue, `flatShading: false`, plus edges overlay (`EdgesGeometry`, threshold 30°, dark grey lines) for CAD readability.
+- Load `GET /api/versions/<id>/glb/` with drei `useGLTF` (no Draco needed). Material: `MeshStandardMaterial` light grey-blue, `flatShading: false`, plus edges overlay (`EdgesGeometry`, threshold `25°`, dark grey lines) for CAD readability.
 - Lighting: ambient 0.6 + two directional lights; background `#f4f6f8`.
 - Camera: perspective, fov 35; on load and on "Home", fit the model's bounding sphere (drei `Bounds` with `fit clip observe margin={1.2}`).
-- Controls: drei `OrbitControls` (left rotate, right pan, wheel zoom, damping on).
+- Controls: drei `TrackballControls` (unconstrained 3D CAD tumbling, rotate/pan/zoom, damping enabled).
 - View cube: drei `GizmoHelper` + `GizmoViewcube` top-right; clicking a face of the cube animates to that view.
 - Home button under the cube; keyboard `H` = home.
 - View menu (US-041 header) gains "Home view" and "Show edges" toggle.
@@ -43,6 +43,7 @@ Face picking (US-111); pins (US-113); measurements.
 | TC-110-02 | component | ViewerPage with kind model + completed (R3F test renderer or mocked Canvas) | ModelViewer mounted |
 | TC-110-03 | component | kind model, glb pending | converting message |
 | TC-110-04 | e2e | fixture plate | canvas visible; screenshot comparison not required; no console errors; Home button works |
+| TC-110-05 | unit / component | edges config & viewer controls | `EdgesGeometry` uses `25°` threshold and viewer mounts `TrackballControls` |
 
 ## Agent hints
 1. Pure camera helper in `features/viewer3d/camera.ts` with unit tests first; component tests mock `@react-three/fiber` Canvas.

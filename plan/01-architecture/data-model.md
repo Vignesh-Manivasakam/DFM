@@ -100,7 +100,7 @@ Excluded in v1: `slug`, `from_upload_request_*`, `submitted_by`, `binder_*`, `sh
 | file | original PDF (or PDF converted from DXF) | O |
 | dxf_file, step_file, glb_file | file, nullable | O (EV) |
 | pdf_status, glb_status | null \| pending \| running \| completed \| failed | O fields (EV); values I from job status enum |
-| pdf_error, glb_error | str, default "" | O |
+| pdf_error, glb_error | str, default "" (+ nullable `glb_error_code`: `model_unreadable` \| `model_external_parts` \| `model_too_complex` \| `model_conversion_stuck`) | O / A |
 | page_count | int | O |
 | uploaded_by, uploaded_at | | O |
 | review_status, reviewed_by, reviewed_at | nullable | O (EV); set from latest human ReviewDecision (I) |
@@ -185,7 +185,7 @@ Constraint: max 100 profiles per team (O `max_profiles: 100`).
 `id, team, name, file (PDF ≤50 MB), uploaded_by, created_at, page_count, index_status`. Basis: O endpoint `/api/reference-documents/` and the 50 MB limit on screen (EV settings tabs); fields A. The "max 200 files" claim (E §1.2) has no raw evidence: treat it as A.
 
 ### Checklist, ChecklistItem, VersionChecklist, ChecklistItemState
-O: settings page text ("Lists your reviewers tick off on a version. Pick one when you ask for a review.", tabs Drawings / 3D CAD), endpoints `/api/checklists/`, `/api/versions/{id}/checklist/`, `/ticks/` (P2 §2.11, EV). Fields A: `Checklist(id, team, name, file_kind, items)`, `ChecklistItem(id, checklist, text, position)`, `ChecklistItemState(version, item, checked, user, at)`.
+O: settings page text ("Lists your reviewers tick off on a version. Pick one when you ask for a review.", tabs Drawings / 3D CAD), endpoints `/api/checklists/`, `/api/versions/{id}/checklist/`, `/ticks/` (P2 §2.11, EV). Fields A: `Checklist(id, team, name, file_kind, items)`, `ChecklistItem(id, checklist, text, position)`, `ChecklistItemState(version, item, state: checked|unchecked|not_applicable, user, at)`.
 
 ### UsageEvent (`usage`)
 | Field | Basis |

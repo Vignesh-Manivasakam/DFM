@@ -18,6 +18,7 @@ A runnable, testable empty application: a Django API, a React SPA, local Postgre
 | US-007 | Job wrapper and Celery configuration | DONE | S |
 | US-006 | AI provider adapter (fake, frontier, local) | DONE | M |
 | US-005 | Playwright harness, dev seed command, smoke test | DONE | S (needs US-010 from EPIC-02) |
+| US-008 | Foundation code hygiene and D-29/D-35 settings alignment | READY | S |
 
 ## Exit criteria
 - `cd backend && uv run pytest -q` and `cd frontend && npm run test` pass on a clean checkout after the install commands in `CLAUDE.md`.

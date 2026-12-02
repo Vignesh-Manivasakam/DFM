@@ -18,7 +18,7 @@ As a reviewer, I want to open a drawing and read it at any zoom level, so that I
 ### Route and data
 `/files/:id` → `useReviewFile(id)` (`GET /api/files/<id>/`). Version shown = `?version=<uuid>` or `latest_version`. If `file.kind === "model"`, render the 3D viewer placeholder ("3D viewer comes in EPIC-12") — US-110 replaces it. 404 → "File not found" page with link back.
 ### Rendering (`features/viewer2d/PdfViewer.tsx`)
-- Load `GET /api/versions/<id>/file/` with `pdfjs-dist` (worker via `new URL('pdfjs-dist/build/pdf.worker.min.mjs', import.meta.url)`).
+- Load `GET /api/versions/<id>/file/` with `pdfjs-dist`; bundle the worker (`new URL('pdfjs-dist/build/pdf.worker.min.mjs', import.meta.url)`) and `pdfjs-dist` WASM / standard font / CMap assets via local Vite static imports or copied asset dirs (offline/internal network safety — zero external CDN fetches).
 - Render pages stacked vertically with 16 px gaps (all pages, lazily: render a page when within one viewport of view, using IntersectionObserver).
 - Canvas pixel size = CSS size × `window.devicePixelRatio`; CSS size = page viewport at the current scale.
 - Each page sits in a wrapper `div` with `position: relative` and `data-page={n}`; the overlay layer (US-042) is an absolutely positioned child covering exactly the canvas box.
@@ -36,6 +36,7 @@ As a reviewer, I want to open a drawing and read it at any zoom level, so that I
 4. "Fit width" makes the page width equal to the container width minus padding.
 5. A 404 file id shows the not-found page.
 6. A model file shows the 3D placeholder instead of trying pdf.js.
+7. Production Vite build bundles pdf.js worker and WASM/CMap assets locally with zero external CDN requests.
 
 ## Out of scope
 Header and version switcher (US-041), overlay (US-042), comment tools (EPIC-06).
@@ -49,6 +50,7 @@ Header and version switcher (US-041), overlay (US-042), comment tools (EPIC-06).
 | TC-040-04 | component | mock pdf.js with 3 pages | 3 page wrappers, indicator "1 / 3" |
 | TC-040-05 | component | MSW 404 | not-found message |
 | TC-040-06 | e2e | open seeded 3-page PDF, next page, zoom in | indicator 2/3, zoom label 125 % |
+| TC-040-07 | build / unit | Vite build + pdf.js asset URL config | worker and WASM/CMap URLs resolve to local bundled assets (no CDN URL) |
 
 ## Agent hints
 1. Write unit tests for pure helpers in `features/viewer2d/geometry.ts` first; then component tests with pdf.js mocked (`vi.mock('pdfjs-dist')`).
