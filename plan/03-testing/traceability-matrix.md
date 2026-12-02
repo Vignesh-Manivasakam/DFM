@@ -62,7 +62,7 @@ Two parts:
 | 52 | Create pin / cloud | US-051, US-052 | |
 | 53 | Edit / delete comment | US-056 | |
 | 54 | Reply | US-054 | |
-| 55 | `@pen` assistant | US-076 | handle `@ai` (OQ-13) |
+| 55 | `@ai` assistant | US-076 | handle `@ai` (OQ-13) |
 | 56 | 👀 reaction while answering | US-076, US-057 | |
 | 57 | Resolve | US-055 | |
 | 58 | Reopen; dismiss | US-055, US-074 | |

@@ -7,7 +7,7 @@ Reviewers can pin comments and revision clouds on a drawing, discuss them in thr
 
 ## Scope
 **In:** Comment and Reply models; the list API; pin and cloud creation; comments sidebar; replies; resolve/reopen; edit/delete own; reactions; annotated PDF export.
-**Out:** AI findings creation (US-072), feedback and dismiss (US-074), `@pen` (US-076), 3D anchors UI (US-112), carrying comments to new versions (US-058, blocked), sharing with guests (EPIC-13).
+**Out:** AI findings creation (US-072), feedback and dismiss (US-074), `@ai` (US-076), 3D anchors UI (US-112), carrying comments to new versions (US-058, blocked), sharing with guests (EPIC-13).
 
 ## Stories in build order
 | ID | Title | Status | Size | Depends on |

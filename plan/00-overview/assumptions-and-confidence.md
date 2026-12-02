@@ -61,7 +61,7 @@ Gap IDs refer to `docs/replica-plan.md` §5 (capture steps there and in `plan/03
 ## 4. Items needing a separate (legal or permission) decision
 
 Flagged only; they don't change feasibility. Repeated from RP §7, updated:
-1. Vendor names ("Pen", product name), visual design, colours: the plan uses neutral names and Mantine defaults.
+1. No vendor assistant names or mention handles, visual design, or colours: the plan uses neutral names and Mantine defaults.
 2. Vendor review-profile texts (17 in P1/P2): not reused until OQ-10 is decided; US-071 prompt is our own.
 3. Code shown as "recovered" from vendor bundles: stories specify behaviour neutrally; agents are told not to copy it.
 4. Capture method: E and the `scripts/` folder show automated CDP sessions against the live product. Check the vendor's terms before further capture.

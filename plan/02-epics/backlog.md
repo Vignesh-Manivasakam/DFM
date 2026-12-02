@@ -60,7 +60,7 @@ Build order is the order of the table. Epics after EPIC-03 can proceed in parall
 | US-073 | Run-review dialog, progress polling, results refresh | 08 | A | R | M | 072, 053 |
 | US-074 | Finding feedback (up/down) and dismiss | 08 | both | R | S | 053, 072 |
 | US-075 | Failed runs and retry | 08 | both | R | S | 073 |
-| US-076 | Ask Pen with @pen in a reply | 08 | both | R | M | 054, 057, 060 |
+| US-076 | Ask Assistant with @ai in a reply | 08 | both | R | M | 054, 057, 060 |
 | US-077 | Light review depth | 08 | A | BD (G3) | S | 073 |
 | US-078 | Multi-page findings navigation | 08 | A | R | S | 073 |
 | US-080 | Review profile model and CRUD API | 09 Profiles & references | both | R | M | 021 |

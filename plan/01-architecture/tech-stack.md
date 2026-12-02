@@ -49,7 +49,7 @@ Options: PostgreSQL · SQLite · SQL Server. PostgreSQL: ++ JSONB for review res
 | Dramatiq + Redis | + | + | + | + |
 | Postgres-backed queue (Procrastinate) | + | ++ | + | 0 |
 
-**Why:** the jobs (DXF→PDF, STEP→GLB, AI review, Pen answer) need time limits, retries and per-queue concurrency (one GPU queue). Celery is the most documented choice. Every job goes through one wrapper (US-013), so swapping the runner later touches one module.
+**Why:** the jobs (DXF→PDF, STEP→GLB, AI review, Assistant reply) need time limits, retries and per-queue concurrency (one GPU queue). Celery is the most documented choice. Every job goes through one wrapper (US-013), so swapping the runner later touches one module.
 **Would change if:** hosting must be native Windows without Docker. Then use `django-tasks` or Procrastinate; cost is low thanks to the wrapper.
 
 ## DR-05 Real-time updates — **HTTP polling, no WebSockets**

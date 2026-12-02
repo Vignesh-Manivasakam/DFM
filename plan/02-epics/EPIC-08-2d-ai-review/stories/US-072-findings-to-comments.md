@@ -10,8 +10,8 @@ As an engineer, I want each AI finding to appear as a pinned comment and the AI'
 | Requirement | Source | Basis | Confidence |
 |---|---|---|---|
 | Findings materialised as comments; `comment_id` in each finding | P3 §2.3; P1 §2.9 (V1Finding `comment_id`) | OBSERVED | High |
-| AI comment fields `source:"ai", ai_confidence, ai_suggested_fix, ai_dismissed:false, pen_version, ai_review_profile_name, ai_review_run, shape:"pin"` | EV comments query | OBSERVED | High |
-| AI review decision `{decision:"comment", comment:"<summary>\n\nThe AI suggests requesting changes.", is_ai:true, ai_recommendation:"request_changes", pen_version, ai_review_profile_name, ai_review_run}` | EV reviews query | OBSERVED | High |
+| AI comment fields `source:"ai", ai_confidence, ai_suggested_fix, ai_dismissed:false, model_label (an observed model/version label field), ai_review_profile_name, ai_review_run, shape:"pin"` | EV comments query | OBSERVED | High |
+| AI review decision `{decision:"comment", comment:"<summary>\n\nThe AI suggests requesting changes.", is_ai:true, ai_recommendation:"request_changes", model_label, ai_review_profile_name, ai_review_run}` | EV reviews query | OBSERVED | High |
 | `GET /api/reviews/?version=` | EV query key `reviews` | OBSERVED | High |
 
 Reference capture & internal schema (captured vendor JSON omitted):
@@ -20,7 +20,7 @@ Reference capture & internal schema (captured vendor JSON omitted):
 
 ## Detailed requirements
 ### Service `ai/materialise.py::materialise_drawing_review(run)` — called by `execute_run` after the handler succeeds, inside one transaction
-1. For each finding: create `Comment(drawing_version, page, x_percent, y_percent, shape="pin", text=issue, status="open", source="ai", ai_confidence, ai_suggested_fix, ai_dismissed=False, from_analyzers, pen_version=settings.AI_MODEL_LABEL, ai_review_profile_name=run.review_profile_name, ai_review_run=run, created_by=None)`; write the new `comment_id` back into `run.results.findings[i]`.
+1. For each finding: create `Comment(drawing_version, page, x_percent, y_percent, shape="pin", text=issue, status="open", source="ai", ai_confidence, ai_suggested_fix, ai_dismissed=False, from_analyzers, model_label=settings.AI_MODEL_LABEL, ai_review_profile_name=run.review_profile_name, ai_review_run=run, created_by=None)`; write the new `comment_id` back into `run.results.findings[i]`.
 2. Create `ReviewDecision(decision="comment", comment=summary + suffix, is_ai=True, ai_recommendation=recommendation, ai_review_run=run, created_by=None)`. Suffix: `"\n\nThe AI suggests requesting changes."` for request_changes; `"\n\nThe AI suggests approving."` for approve [second text ASSUMED].
 3. AI decisions never change `Version.review_status` (that's for human decisions, US-090).
 4. If materialisation fails, the run is marked failed and nothing is half-created (transaction).

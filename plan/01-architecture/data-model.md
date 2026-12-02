@@ -127,7 +127,7 @@ Excluded in v1: `slug`, `from_upload_request_*`, `submitted_by`, `binder_*`, `sh
 | ai_dismissed | bool | O |
 | ai_review_run | FK AIReviewRun, nullable | O |
 | ai_review_profile_name | str snapshot | O |
-| pen_version | str, nullable | O (we store our own model label; A) |
+| model_label | str, nullable | O (an observed model/version label field; we store our own model label, A) |
 | from_analyzers | JSON list | O (P3 §2.3 finding) |
 | user_feedback | `up` \| `down` \| null | O (EV `user_feedback: "up"`) |
 | reference_citation | JSON, nullable | O field (null, EV); shape unknown (blocked US-085) |
@@ -147,14 +147,14 @@ Constraints: `x_percent`, `y_percent` within [0,100]; cloud needs width/height >
 |---|---|---|
 | id | uuid | O |
 | drawing_version | FK; nullable only for `kind=profile_draft` (US-083) | O / A |
-| kind | `drawing_review` \| `model_review` \| `pen_answer` \| `profile_draft` | A (needed for the shared run table) |
+| kind | `drawing_review` \| `model_review` \| `assistant_reply` \| `profile_draft` | A (needed for the shared run table) |
 | status | pending \| running \| completed \| failed | O |
 | review_profile | FK nullable; `review_profile_name`, `custom_instructions` snapshots | O |
 | depth | `deep` (only value in v1) \| `light` | O (`light` blocked, US-077) |
 | reference_document_names | JSON list | O |
 | prior_ai_findings_in_context | bool | O field (EV); meaning I: earlier AI findings were given to the model |
 | results | JSONB `{summary, recommendation, findings[]}` | O (P3 §2.3) |
-| ai_model, model_label | str | O `ai_model`, `pen_version`; values ours (A) |
+| ai_model, model_label | str | O (`ai_model` and an observed model/version label field; values ours, A) |
 | cache_hit | bool | O field; caching blocked (A: always false in v1) |
 | started_at, completed_at, created_at | | O |
 | created_by | FK User | A |

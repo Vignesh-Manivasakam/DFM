@@ -9,7 +9,7 @@ As a team admin, I want to upload our company standards as PDFs, so that reviews
 ## Evidence
 | Requirement | Source | Basis | Confidence |
 |---|---|---|---|
-| Page text: "Reference library — PDFs Pen can check your drawings against. Shared with everyone on your team."; drop zone "Drop a PDF here to add a reference document — Up to 50 MB each — Browse files"; empty "No reference documents yet." | EV settings Reference library tab text | OBSERVED | High |
+| Page text: "Reference library — PDFs the assistant can check your drawings against. Shared with everyone on your team."; drop zone "Drop a PDF here to add a reference document — Up to 50 MB each — Browse files"; empty "No reference documents yet." | EV settings Reference library tab text (`evidence/authenticated_settings_all_tabs.json`) | OBSERVED | High |
 | `GET /api/reference-documents/` | EV settings network list | OBSERVED (path) | High |
 | Profiles link references via `reference_document_ids`; runs store `reference_document_names` | EV profiles, drawing detail | OBSERVED | High |
 | Max 200 files | E §1.2 (no raw evidence) | ASSUMED | Low |

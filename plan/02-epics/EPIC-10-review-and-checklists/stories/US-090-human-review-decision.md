@@ -9,7 +9,7 @@ As a team member reviewing a drawing or model, I want to record my decision (app
 ## Evidence
 | Requirement | Source | Basis | Confidence |
 |---|---|---|---|
-| Review decision object fields: `id, drawing_version, decision, comment, is_ai, ai_recommendation, pen_version, ai_review_profile_name, ai_review_run, created_by, created_at, replies, reply_count, addressed_in_version_number, reactions, user_reactions, reaction_users` | EV `authenticated_query_cache_dump.json` query `["reviews", <version>]` | OBSERVED | High |
+| Review decision object fields: `id, drawing_version, decision, comment, is_ai, ai_recommendation, model_label (an observed model/version label field), ai_review_profile_name, ai_review_run, created_by, created_at, replies, reply_count, addressed_in_version_number, reactions, user_reactions, reaction_users` | EV `authenticated_query_cache_dump.json` query `["reviews", <version>]` | OBSERVED | High |
 | `decision: "comment"` on the AI decision | same | OBSERVED | High |
 | Human decision values `approve`, `request_changes` | `ai_recommendation` values (P3 §2.3, §2.6) and `Version.review_status` field (EV) | INFERRED | Medium |
 | `GET /api/reviews/?version=` | EV query key `reviews` | OBSERVED | High |

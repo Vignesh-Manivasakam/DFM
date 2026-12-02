@@ -9,7 +9,7 @@ As a designer, I want to generate a first dimensioned drawing from my STEP part,
 ## Evidence
 | Requirement | Source | Basis | Confidence |
 |---|---|---|---|
-| Flow: faces preview → optional datum picking (A/B/C, AI guesses shown dashed) → generate → poll → document | P3 §1.2; EV face-picking screenshot ("Pale faces with dashed letters are Pen's guess") | OBSERVED | Medium-High |
+| Flow: faces preview → optional datum picking (A/B/C, AI guesses shown dashed) → generate → poll → document | P3 §1.2; EV face-picking screenshot ("Pale faces with dashed letters are the assistant's guess") | OBSERVED | Medium-High |
 | Status payload `{id, status, model_tier, document}`; assumptions threads/datums/dimensioning/general_tolerance/material with `source: "guess"` | P3 §2.8; EV autodraft sample | OBSERVED | High |
 | Request `FormData {step_file, language, datums, part, profile}` | P2 §2.6 | OBSERVED (bundle) | Medium |
 | ≤50 MB STEP; 2–4 minutes; 10 credits | P1 §2.3, §2.11; E §1.5 | OBSERVED (docs) | Medium |

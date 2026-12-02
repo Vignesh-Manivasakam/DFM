@@ -30,4 +30,4 @@ After US-073: with `LLM_PROVIDER=fake`, upload a PDF, click **Run AI review**, w
 2. The Playwright spec `frontend/e2e/ai-review.spec.ts` covers: run review, then findings visible, then thumbs up, dismiss, resolve, then `@ai` question answered.
 3. A failed provider call ends in `failed`, with a readable message and a working retry.
 4. One manual run on 5 drawings from the evaluation set (US-140) with the frontier provider gives valid JSON every time (or the retry recovers it).
-5. No vendor names ("Pen", "@pen") and no vendor prompt text appear in code or UI.
+5. No vendor assistant names or mention handles and no vendor prompt text appear in code or UI.

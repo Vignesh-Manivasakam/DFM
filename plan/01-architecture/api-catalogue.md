@@ -60,7 +60,7 @@ Conventions (DR-17): JSON, trailing slash, session cookie + `X-CSRFToken` header
 | POST | `/api/comments/{id}/reopen/` | → `status: open` | O (P2 §2.8) | US-055 |
 | POST | `/api/comments/{id}/dismiss_ai/` | AI only → `status: dismissed`, `ai_dismissed: true` | O (P2 §2.8) | US-074 |
 | POST | `/api/comments/{id}/feedback/` | `{feedback: "up"\|"down"\|null}` | O path; body I (stored field `user_feedback`, EV; P2 and P3 disagree on body) | US-074 |
-| POST | `/api/comments/{id}/reply/` | `{text}` → reply (+ Pen trigger) | O (P3 §2.4) | US-054, US-076 |
+| POST | `/api/comments/{id}/reply/` | `{text}` → reply (+ `@ai` assistant trigger) | O (P3 §2.4) | US-054, US-076 |
 | PATCH/DELETE | `/api/replies/{id}/` | edit / delete own reply | A | US-056 |
 | POST | `/api/comments/{id}/react/` | `{emoji}` toggles the user's reaction | O path (P2 §2.8) | US-057 |
 | POST | `/api/replies/{id}/react/` | `{emoji}` | I (E §1.3, no raw evidence) | US-057 |
