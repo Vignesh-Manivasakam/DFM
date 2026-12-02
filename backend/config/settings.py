@@ -37,6 +37,7 @@ env = environ.Env(
     AI_LOG_PROMPTS=(bool, False),
     CELERY_TASK_ALWAYS_EAGER=(bool, False),
     DEV_SEED_PASSWORD=(str, ""),
+    DEFAULT_TEAM_NAME=(str, "Engineering"),
     DJANGO_READ_DOTENV=(bool, True),
 )
 
@@ -69,6 +70,7 @@ if ("pytest" in sys.modules or DEBUG) and "testserver" not in ALLOWED_HOSTS:
     ALLOWED_HOSTS.append("testserver")
 
 DEV_SEED_PASSWORD = env("DEV_SEED_PASSWORD", default="")
+DEFAULT_TEAM_NAME = env("DEFAULT_TEAM_NAME", default="Engineering").strip() or "Engineering"
 
 # Application definition
 INSTALLED_APPS = [
@@ -83,6 +85,7 @@ INSTALLED_APPS = [
     # Local apps
     "accounts.apps.AccountsConfig",
     "core.apps.CoreConfig",
+    "teams.apps.TeamsConfig",
     "ai.apps.AiConfig",
 ]
 

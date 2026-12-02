@@ -183,3 +183,19 @@ Priority: **P0** = answer before the build starts, **P1** = before the affected 
   - (a) The login throttle counts per email only, so an attacker can lock a target account for 15 minutes; consider adding per-IP counting.
   - (b) There is no `CACHES` setting, so Django's per-process local-memory cache (`LocMemCache`) is in use: with `N` server processes the throttle allows about `10×N` failures, and a successful login clears only one process's counter; configure a shared cache (Redis) before multi-process deployment.
   - (c) `SESSION_COOKIE_SECURE` and `CSRF_COOKIE_SECURE` must be `True` behind HTTPS.
+
+### OQ-23 Production bootstrap for the first default-team admin (`US-020`, `D-40`, `US-131`)
+- **Question:** Under `D-40`, ordinary users who log in via `ensure_user_workspace()` always join as `member`, and only `seed_dev` creates an `admin` `Membership` via `ensure_default_team(admin_user=...)`. How should the first team `admin` be provisioned in production where `seed_dev` is disabled (`DEBUG=false`)?
+- **US-020 text alignment:** US-020 lines 30, 41 (AC 3), and 54 (`TC-020-03`) were corrected to match `D-40` (ordinary logins always receive `role="member"`; only the seeded admin receives `role="admin"`).
+- **Assumptions made in US-020 (implementing `D-40`):**
+  1. `ensure_user_workspace(user, default_role="member")` always joins unassigned users as `member` (never auto-promoting an ordinary login user to `admin`). Admin membership is created via `ensure_default_team(admin_user=...)` in `seed_dev`.
+  2. `GET /api/drives/` returns a plain JSON list of `{id, kind, name, role, member_count, external, externals}` where team drive `role` is `"owner"` for `admin` and `"editor"` for `member`/`billing_admin` (per US-020 `[ASSUMED]`), and personal drive `role` is `"owner"`.
+- **Options:** (a) Add a dedicated production-safe management command (e.g. `ensure_team_admin` / `bootstrap_team`) or `DEFAULT_ADMIN_EMAIL` setting checked during user provisioning; (b) promote an existing user via Django admin or `US-130` internal staff tools.
+- **Recommendation:** (a) — add an explicit production bootstrap command or `DEFAULT_ADMIN_EMAIL` setting in `US-131`.
+- **Impact:** Production deployment onboarding when `DEBUG=false`.
+- **Stories:** `US-020`, `US-014`, `US-130`, `US-131`.
+- **Cost to change later:** low (isolated in `teams/services.py` and an ops management command).
+- **Deployment notes for the ops story (`US-131`):**
+  - There is no production bootstrap for the first team admin: `seed_dev` is development-only (`CommandError("seed_dev only runs with DEBUG=true")` when `DEBUG=False`).
+  - Django's `createsuperuser` only creates a `User` (`is_staff=True`, `is_superuser=True`) and does **not** create a `Membership` or `Drive`.
+  - `US-131` needs a dedicated management command or setting (such as `DEFAULT_ADMIN_EMAIL`) to create or assign the default team `admin` on a real deployment.

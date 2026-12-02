@@ -1,6 +1,8 @@
 from django.contrib.auth import get_user_model
 from rest_framework import serializers
 
+from teams.services import get_active_membership
+
 User = get_user_model()
 
 
@@ -37,13 +39,30 @@ class MeSerializer(serializers.ModelSerializer):
         ]
         read_only_fields = fields
 
+    def _get_membership(self, obj):
+        cache = getattr(self, "_membership_cache", None)
+        if cache is None:
+            cache = {}
+            self._membership_cache = cache
+        if obj.pk not in cache:
+            cache[obj.pk] = get_active_membership(obj)
+        return cache[obj.pk]
+
     def get_role(self, obj) -> str | None:
-        """Role is derived from team membership (null until US-020)."""
-        return None
+        """Return the user's active team membership role, or None if unassigned."""
+        membership = self._get_membership(obj)
+        return membership.role if membership is not None else None
 
     def get_team(self, obj) -> dict | None:
-        """Team is derived from team membership (null until US-020)."""
-        return None
+        """Return the user's active team summary, or None if unassigned."""
+        membership = self._get_membership(obj)
+        if membership is None:
+            return None
+        return {
+            "id": str(membership.team.id),
+            "name": membership.team.name,
+            "plan": "internal",
+        }
 
     def get_has_usable_password(self, obj) -> bool:
         return obj.has_usable_password()
