@@ -21,7 +21,7 @@ As an engineer, I want to upload a STEP model into the library, so that it can b
 - Create `ReviewFile(kind="model")`, `Version(step_file=..., file empty, page_count=0, glb_status="pending", glb_error_code=null)`, enqueue `cad.tasks.convert_step(version_id)` on queue `cpu`.
 - Uploads must stream to disk (Django `FILE_UPLOAD_MAX_MEMORY_SIZE` default keeps big files on disk; set `DATA_UPLOAD_MAX_MEMORY_SIZE` appropriately) — no full-file reads in memory except the header check.
 ### Task skeleton (app `cad`)
-`convert_step(version_id)`: set `running`; call `cad.pipeline.step_to_web(version)` (US-101 implements; here a stub raising `NotImplementedError` is caught → `failed` with `glb_error="Conversion not available yet."` and nullable structured `glb_error_code`: `model_unreadable | model_external_parts | model_too_complex | model_conversion_stuck`). Soft time limit `STEP_CONVERT_TIMEOUT_S` (default 900; soft timeout sets `model_conversion_stuck`).
+`convert_step(version_id)`: set `running`; call `cad.pipeline.step_to_web(version)` (US-101 implements; here a stub raising `NotImplementedError` is caught → `failed` with `glb_error="Conversion not available yet."` and nullable structured `glb_error_code`: `unreadable_file | external_references | too_complex | conversion_timeout`). Soft time limit `STEP_CONVERT_TIMEOUT_S` (default 900; soft timeout sets `conversion_timeout`).
 ### UI
 - Upload dropzone accepts `.step,.stp` and shows the 500 MB limit.
 - List rows for models show a cube icon and "Converting…" while `glb_status` is pending/running (poll the list every 3 s while any row is converting).

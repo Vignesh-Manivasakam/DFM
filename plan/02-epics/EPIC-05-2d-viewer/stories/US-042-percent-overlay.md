@@ -18,11 +18,11 @@ As a reviewer, I want comments drawn at their exact spot on the page at any zoom
 ### Component `features/viewer2d/Overlay.tsx`
 Props: `comments` (for one page), `numbers` (map id → display number, supplied by the caller), `selectedId`, `onSelect(id)`. Rendered inside the page wrapper with `position:absolute; inset:0` over the canvas. It has two layers:
 - **SVG layer** (`<svg>` sized to the page box with `viewBox="0 0 W H"` in CSS pixels; size tracked with ResizeObserver). In this story, cloud comments are drawn as a dashed rectangle from `percentToPx` of x, y, width, height. US-052 replaces the rectangle with the scalloped path.
-- **Pin layer:** a 24 px circle with the display number at `left: x%`, `top: y%`, `transform: translate(-50%, -50%)`. When multiple pins on a page lie within `2%` percent distance of one another, group them into a single numbered cluster badge showing the member count (clicking selects/cycles or expands the group cleanly). Colours (neutral palette, ASSUMED): AI comment purple, user comment blue, resolved or dismissed grey at 50 % opacity. The selected item gets a ring. Click → `onSelect(id)`. Cloud comments also get a number badge at their top-left corner.
+- **Pin layer:** a 24 px circle with the display number at `left: x%`, `top: y%`, `transform: translate(-50%, -50%)`. When multiple pins on a page lie within `2%` percent distance of one another (starting value chosen by us, tunable after usability testing), group them into a single numbered cluster badge showing the member count (clicking selects/cycles or expands the group cleanly). Colours (neutral palette, ASSUMED): AI comment purple, user comment blue, resolved or dismissed grey at 50 % opacity. The selected item gets a ring. Click → `onSelect(id)`. Cloud comments also get a number badge at their top-left corner.
 ### Pure functions (add to `features/viewer2d/geometry.ts` from US-040)
 - `percentToPx(p, size) = p / 100 * size`.
 - `boxToPx({x_percent, y_percent, width_percent, height_percent}, W, H) → {x, y, w, h}`.
-- `clusterPins(comments, thresholdPct = 2)` → groups pin comments within `thresholdPct` distance into cluster descriptors (`center`, `items[]`, `count`).
+- `clusterPins(comments, thresholdPct = 2)` → groups pin comments within `thresholdPct` distance (default `2%`, starting value chosen by us, tunable after usability testing) into cluster descriptors (`center`, `items[]`, `count`).
 
 ## Acceptance criteria
 1. Given a pin at (50, 25) on a page rendered at 800×1000 px, its centre is at (400, 250) px; at 1600×2000 px it is at (800, 500).

@@ -16,7 +16,7 @@ As an engineer, I want to open a model and rotate, pan and zoom it, so that I ca
 
 ## Detailed requirements
 `features/viewer3d/ModelViewer.tsx`, rendered by `ViewerPage` when `file.kind === "model"` and `glb_status === "completed"` (pending/failed states from US-100 stay).
-- Load `GET /api/versions/<id>/glb/` with drei `useGLTF` (no Draco needed). Material: `MeshStandardMaterial` light grey-blue, `flatShading: false`, plus edges overlay (`EdgesGeometry`, threshold `25°`, dark grey lines) for CAD readability.
+- Load `GET /api/versions/<id>/glb/` with drei `useGLTF` (no Draco needed). Material: `MeshStandardMaterial` light grey-blue, `flatShading: false`, plus edges overlay (`EdgesGeometry`, threshold `25°` — starting value chosen by us, tunable after usability testing, dark grey lines) for CAD readability.
 - Lighting: ambient 0.6 + two directional lights; background `#f4f6f8`.
 - Camera: perspective, fov 35; on load and on "Home", fit the model's bounding sphere (drei `Bounds` with `fit clip observe margin={1.2}`).
 - Controls: drei `TrackballControls` (unconstrained 3D CAD tumbling, rotate/pan/zoom, damping enabled).

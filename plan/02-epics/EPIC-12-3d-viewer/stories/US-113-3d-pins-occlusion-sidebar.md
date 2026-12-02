@@ -19,7 +19,7 @@ As an engineer, I want numbered pins on the model that fade when hidden and link
   1. Backface: if `dot(normalize(pin − cameraPos), normal) > 0.05` → occluded.
   2. Raycast from the camera to the pin against part meshes (`raycaster.far = distance`); a hit closer than `distance − ε` (ε = 0.1 % of radius) → occluded.
   Occluded pins: `opacity 0.25`, still clickable.
-- Selecting a pin (or the comment in the sidebar) highlights the anchor face (`highlightFaces([anchor.face])`), smoothly tweens the camera over `0.45 s` to `anchor.camera` if present (else frames the point via `focusPoint`), and dims all non-selected part meshes to `15%` opacity (`opacity: 0.15`, `transparent: true`). Deselecting or resetting Home restores full `1.0` opacity on all parts.
+- Selecting a pin (or the comment in the sidebar) highlights the anchor face (`highlightFaces([anchor.face])`), smoothly tweens the camera over `0.45 s` to `anchor.camera` if present (else frames the point via `focusPoint`), and dims all non-selected part meshes to `15%` opacity (`opacity: 0.15`, `transparent: true`) — both `0.45 s` tween duration and `15%` dimming opacity are starting values chosen by us, tunable after usability testing. Deselecting or resetting Home restores full `1.0` opacity on all parts.
 - Sidebar cards for 3D comments show "Face <n>" instead of "Page <n>".
 - Resolved/dismissed pins grey.
 

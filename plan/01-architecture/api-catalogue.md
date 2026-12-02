@@ -44,7 +44,7 @@ Conventions (DR-17): JSON, trailing slash, session cookie + `X-CSRFToken` header
 | POST | `/api/files/bulk-upload/` | multipart zip | O path (P2 §2.2) | US-039 (BD) |
 | GET | `/api/versions/{id}/file/` | viewable PDF (original or converted from DXF) | A (replaces signed S3 URLs, DR-07) | US-038 |
 | GET | `/api/versions/{id}/original/` | original upload (PDF/DXF/STEP) | I (P1 §2.9 #8–9) | US-038 |
-| GET | `/api/versions/{id}/annotated-pdf/?open_only=1` | PDF with numbered pins + comment table (`open_only=1` excludes resolved/dismissed by default) | I (P1 §2.9 #10, per drawing there) | US-059 |
+| GET | `/api/versions/{id}/annotated-pdf/?status=open` | PDF with numbered pins + comment table (`status=open` default excludes resolved/dismissed; `status=all` includes all) | I (P1 §2.9 #10, per drawing there) | US-059 |
 | GET | `/api/versions/{id}/glb/` | web mesh | A | US-101 |
 | GET | `/api/versions/{id}/faces/` | face map JSON | A (DR-10) | US-101 |
 | GET | `/api/versions/{id}/model-info/` | model info JSON; `?include=summary` adds the AI geometry summary | O (P3 §2.6); param A | US-101, US-102, US-104 |

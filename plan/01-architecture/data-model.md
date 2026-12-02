@@ -100,7 +100,7 @@ Excluded in v1: `slug`, `from_upload_request_*`, `submitted_by`, `binder_*`, `sh
 | file | original PDF (or PDF converted from DXF) | O |
 | dxf_file, step_file, glb_file | file, nullable | O (EV) |
 | pdf_status, glb_status | null \| pending \| running \| completed \| failed | O fields (EV); values I from job status enum |
-| pdf_error, glb_error | str, default "" (+ nullable `glb_error_code`: `model_unreadable` \| `model_external_parts` \| `model_too_complex` \| `model_conversion_stuck`) | O / A |
+| pdf_error, glb_error | str, default "" (+ nullable `glb_error_code`: `unreadable_file` \| `external_references` \| `too_complex` \| `conversion_timeout`) | O / A |
 | page_count | int | O |
 | uploaded_by, uploaded_at | | O |
 | review_status, reviewed_by, reviewed_at | nullable | O (EV); set from latest human ReviewDecision (I) |
