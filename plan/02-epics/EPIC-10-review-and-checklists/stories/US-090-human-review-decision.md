@@ -18,15 +18,9 @@ As a team member reviewing a drawing or model, I want to record my decision (app
 | `review_status` follows the latest human decision | — | INFERRED (field names) | Medium |
 | UI layout of the decision panel | — | ASSUMED | — |
 
-Observed AI decision (created by US-072):
-```json
-{"id":"bb7755e7-...","drawing_version":"6af21c56-...","decision":"comment",
- "comment":"The drawing is not ready for release: ...\n\nThe AI suggests requesting changes.",
- "is_ai":true,"ai_recommendation":"request_changes","pen_version":"2.2",
- "ai_review_profile_name":"a","ai_review_run":"ad0eb86b-...","created_by":null,
- "created_at":"2026-11-06T10:52:37.689399Z","replies":[],"reply_count":0,
- "addressed_in_version_number":null,"reactions":{},"user_reactions":[],"reaction_users":{}}
-```
+Reference capture & internal schema (captured vendor JSON omitted):
+- Raw capture: `evidence/authenticated_query_cache_dump.json` (`queryKey: ["reviews", ...]`)
+- Internal schema: `plan/01-architecture/data-model.md` (`ReviewDecision`, `Version`) and `plan/01-architecture/api-catalogue.md` (`Reviews, checklists` -> `GET /api/reviews/?version={id}`)
 
 ## Detailed requirements
 ### API

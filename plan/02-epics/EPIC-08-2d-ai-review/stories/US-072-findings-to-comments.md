@@ -14,14 +14,9 @@ As an engineer, I want each AI finding to appear as a pinned comment and the AI'
 | AI review decision `{decision:"comment", comment:"<summary>\n\nThe AI suggests requesting changes.", is_ai:true, ai_recommendation:"request_changes", pen_version, ai_review_profile_name, ai_review_run}` | EV reviews query | OBSERVED | High |
 | `GET /api/reviews/?version=` | EV query key `reviews` | OBSERVED | High |
 
-Observed AI review object:
-```json
-{"id":"<uuid>","drawing_version":"<uuid>","decision":"comment",
- "comment":"The drawing is not ready for release: ... \n\nThe AI suggests requesting changes.",
- "is_ai":true,"ai_recommendation":"request_changes","pen_version":"2.2","ai_review_profile_name":"a",
- "ai_review_run":"<uuid>","created_by":null,"replies":[],"reply_count":0,"addressed_in_version_number":null,
- "reactions":{},"user_reactions":[],"reaction_users":{}}
-```
+Reference capture & internal schema (captured vendor JSON omitted):
+- Raw capture: `evidence/authenticated_query_cache_dump.json` (`queryKey: ["reviews", ...]`)
+- Internal schema: `plan/01-architecture/data-model.md` (`ReviewDecision`) and `plan/01-architecture/api-catalogue.md` (`Reviews, checklists` -> `GET /api/reviews/?version={id}`)
 
 ## Detailed requirements
 ### Service `ai/materialise.py::materialise_drawing_review(run)` — called by `execute_run` after the handler succeeds, inside one transaction

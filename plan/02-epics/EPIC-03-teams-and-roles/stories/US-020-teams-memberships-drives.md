@@ -16,11 +16,9 @@ As a new user, I want a team and drives to exist when I first log in, so that I 
 | New user's team created at sign-up; creator is admin | EV team `created_at` = user's reset event time; single admin member | INFERRED | Medium |
 | One team per user | EV `user.team` is a single object; OQ-06 | INFERRED / PROVISIONAL | Medium |
 
-Observed drives:
-```json
-[{"id":"<uuid>","kind":"team","name":"a","role":"owner","external":false,"member_count":1,"externals":[]},
- {"id":"<uuid>","kind":"personal","name":"My drive","role":"owner","external":false,"member_count":0,"externals":[]}]
-```
+Reference capture & internal schema (captured vendor JSON omitted):
+- Raw capture: `evidence/authenticated_query_cache_dump.json` (`queryKey: ["drives"]`)
+- Internal schema: `plan/01-architecture/data-model.md` (`Drive`) and `plan/01-architecture/api-catalogue.md` (`Teams, drives, folders` -> `GET /api/drives/`)
 
 ## Detailed requirements
 ### Data (app `teams`)

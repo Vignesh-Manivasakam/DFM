@@ -18,13 +18,9 @@ As a team member, I want to upload a PDF drawing into a drive, so that it is sto
 | `file` is a URL to an authenticated endpoint, not a signed S3 URL | DR-07 | ASSUMED | — |
 | Default drive is the user's team drive | I from EV drives list (team drive listed first, `location.drive.kind: "team"` on uploaded file) | INFERRED | Medium |
 
-Observed upload response (P3 §2.1, trimmed):
-```json
-{"id":"8c6e1b36-...","name":"bracket-weldment","kind":"drawing","share_token":"db73c6fc-...",
- "versions":[{"id":"6af21c56-...","version_number":1,"file":"https://...pdf","page_count":1,
-   "comment_count":0,"has_successful_ai_review":false}]}
-```
-Observed `location` (EV): `{"drive":{"id":"cb773799-...","kind":"team","name":"a"}}`.
+Reference capture & internal schema (captured vendor JSON omitted):
+- Raw capture: `evidence/authenticated_drawing_detail.json` (and `evidence/authenticated_query_cache_dump.json`, `queryKey: ["drawing", ...]`) for drawing/version and `location.drive` fields
+- Internal schema: `plan/01-architecture/data-model.md` (`Drawing`, `Version`), `plan/01-architecture/api-catalogue.md` (`Files and versions`), and `Payload (DrawingSerializer)` below
 
 ## Detailed requirements
 ### API

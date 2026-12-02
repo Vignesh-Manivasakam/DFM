@@ -14,10 +14,9 @@ As a reviewer, I want to react with an emoji, so that I can acknowledge a commen
 | Output per item: `reactions {emoji: count}`, `user_reactions [emoji]`, `reaction_users {emoji: [names | "AI"]}` | EV comments query | OBSERVED | High |
 | Allowed emoji set (8 fixed) | OQ-11 | ASSUMED (A-17) | — |
 
-Observed reply excerpt:
-```json
-{"reactions": {"👀": 1}, "user_reactions": [], "reaction_users": {"👀": ["AI"]}}
-```
+Reference capture & internal schema (captured vendor JSON omitted):
+- Raw capture: `evidence/authenticated_query_cache_dump.json` (`queryKey: ["comments", ...]`, nested `replies[]` reaction fields)
+- Internal schema: `plan/01-architecture/data-model.md` (`Reaction`) and `plan/01-architecture/api-catalogue.md` (`Comments`)
 
 ## Detailed requirements
 ### Data

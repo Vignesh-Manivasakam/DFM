@@ -15,13 +15,9 @@ As a team admin, I want to store review instructions as named profiles, so that 
 | Create/update/delete endpoints | E §4.2 | INFERRED (standard REST) | Medium |
 | Who may edit profiles | — | ASSUMED: admins and members ("work on files") | — |
 
-Observed list excerpt:
-```json
-{"review_profiles":[{"id":"<uuid>","name":"a","instructions":"Focus:\nWelds.","library_key":null,"file_kind":"drawing",
-   "is_starter":false,"position":0,"reference_document_ids":[],"created_at":"...","updated_at":"...",
-   "created_by":{"id":6173,"email":"...","first_name":"V","last_name":"M"},"updated_by":{"id":6173,"email":"...","first_name":"V","last_name":"M"}}],
- "max_length":5000,"max_profiles":100,"feature_available":true}
-```
+Reference capture & internal schema (captured vendor JSON omitted):
+- Raw capture: `evidence/authenticated_query_cache_dump.json` (`queryKey: ["aiReviewProfiles"]`)
+- Internal schema: `plan/01-architecture/data-model.md` (`ReviewProfile`) and `plan/01-architecture/api-catalogue.md` (`Profiles, references` -> `GET /api/ai-review-profiles/`)
 
 ## Detailed requirements
 ### Data (app `profiles`)

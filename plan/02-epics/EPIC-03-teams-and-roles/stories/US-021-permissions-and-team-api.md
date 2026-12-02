@@ -13,15 +13,9 @@ As an admin, I want roles enforced consistently, so that members work on files, 
 | `GET /api/team/` payload | EV `authenticated_team_state.json` | OBSERVED | High |
 | Per-member flags `can_manage_billing`, `can_work_on_drawings` | same | OBSERVED | High |
 
-Observed `/api/team/` (trimmed; we drop country, VAT and billing-address fields, `plan` is fixed `"internal"`, `api_eligible` dropped):
-```json
-{"team": {"id":"<uuid>","name":"a","created_at":"...","updated_at":"...","member_count":1},
- "members": [{"id":"<uuid>","user":{"id":6173,"email":"...","first_name":"V","last_name":"M"},
-              "role":"admin","created_at":"...","can_manage_billing":true,"can_work_on_drawings":true}],
- "invites": [], "current_user_role": "admin", "can_manage_team": true,
- "can_leave_team": false, "cannot_leave_reason": "SOLO_USER",
- "seats": {"total":1,"used":1,"pending":0,"available":0}, "plan": "free"}
-```
+Reference capture & internal schema (captured vendor JSON omitted; we drop country, VAT, billing-address fields, and `api_eligible`, and fix `plan` to `"internal"`):
+- Raw capture: `evidence/authenticated_team_state.json`
+- Internal schema: `plan/01-architecture/data-model.md` (`Team`, `Membership`) and `plan/01-architecture/api-catalogue.md` (`Teams, drives, folders` -> `GET /api/team/`)
 
 ## Detailed requirements
 ### Module `teams/permissions.py` (the only place with role logic)
@@ -30,7 +24,7 @@ Observed `/api/team/` (trimmed; we drop country, VAT and billing-address fields,
 - DRF classes: `IsTeamMember`, `CanManageTeam`, `CanManageBilling`, `CanWorkOnFiles`.
 - Helper `scope_to_team(queryset, user, team_field="team")` that filters by the user's team. Objects outside the team → `Http404`.
 ### API `GET /api/team/`
-Shape above. `invites`: always `[]` in v1 (A-16). `seats`: `total = used = member count`, `pending = 0`, `available = 0` (no seat purchase) [ASSUMED]. `can_leave_team` / `cannot_leave_reason` per US-024 rules (`"SOLO_USER"` when the user is the only member; `"LAST_ADMIN"` when the only admin among several [ASSUMED code]).
+Shape per `api-catalogue.md` (`GET /api/team/`) and `data-model.md` (`Team`, `Membership`). `invites`: always `[]` in v1 (A-16). `seats`: `total = used = member count`, `pending = 0`, `available = 0` (no seat purchase) [ASSUMED]. `can_leave_team` / `cannot_leave_reason` per US-024 rules (`"SOLO_USER"` when the user is the only member; `"LAST_ADMIN"` when the only admin among several [ASSUMED code]).
 `PATCH /api/team/ {name}` (1–100 chars) → admin only.
 ### Permissions table (tests must cover all cells)
 | Action | admin | member | billing_admin |

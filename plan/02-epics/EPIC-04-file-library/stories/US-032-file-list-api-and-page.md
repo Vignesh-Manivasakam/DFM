@@ -18,13 +18,10 @@ As a team member, I want to see, search and filter our files, so that I can find
 ## Detailed requirements
 ### API `GET /api/drawings/`
 Query: `drive` (uuid, or `team`/`personal` shortcuts), `folder` (uuid or `root`), `search` (case-insensitive substring of name), `kind` (`drawing`|`model`), `status` (`open_comments` = has open comments, `reviewed` = latest version has a ReviewDecision, `unreviewed`) [values ASSUMED; vendor "All statuses" options not captured], `sort` (`last_updated` default, `name`, `-name`, `created`), `page` (size 25).
-Excludes trashed files. Each result:
-```json
-{"type":"drawing","id":"<uuid>","name":"bracket-weldment","kind":"drawing","created_by":{"id":1,"first_name":"V","last_name":"M"},
- "created_at":"...","updated_at":"...","folder_id":null,"folder_name":null,
- "latest_version":{"id":"<uuid>","version_number":1,"page_count":1,"comment_count":2,"open_comment_count":1,"has_successful_ai_review":true,"pdf_status":null,"glb_status":null}}
-```
-(Field names OBSERVED in EV drawing detail; `type` always `"drawing"` in v1.) Scoped to the user's team; personal drives only visible to their owner. billing_admin → 403.
+Excludes trashed files. Result item schema (`type` always `"drawing"` in v1; each item includes `id`, `name`, `kind`, `created_by`, `created_at`, `updated_at`, `folder_id`, `folder_name`, and `latest_version` summary):
+- Raw capture: `evidence/authenticated_api_probe.json` and `evidence/authenticated_query_cache_dump.json` (`queryKey: ["drawings", {"sort": "last_updated", "page": 1}]`), plus `evidence/authenticated_drawing_detail.json`
+- Internal schema: `plan/01-architecture/data-model.md` (`Drawing`, `Version`) and `plan/01-architecture/api-catalogue.md` (`Files and versions` -> `GET /api/drawings/`)
+Scoped to the user's team; personal drives only visible to their owner. billing_admin → 403.
 ### UI `/drawings` (`features/library/FileListPage.tsx`)
 - Title = drive name; search input (debounced 300 ms); "All types" select (All, Drawings, 3D models); "All statuses" select (All, Open comments, Reviewed, Not reviewed); sort select; breadcrumb "Home".
 - Rows: kind icon (document / cube), name, `V<n>` badge, "Owner: <name> · Updated: <date> · <n> open comments" (omit the count part when 0), kebab menu placeholder (US-035 fills it). Click opens `/drawing/<id>`.

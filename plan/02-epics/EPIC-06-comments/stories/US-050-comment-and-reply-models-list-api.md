@@ -18,30 +18,9 @@ As a team member, I want to fetch every comment and its replies for a drawing ve
 | Reaction output shape | EV reply object | OBSERVED | High |
 | Reaction storage table | data-model.md | ASSUMED | — |
 
-Observed comment object (EV, trimmed):
-```json
-{
-  "id": "054ebc0b-...", "drawing_version": "6af21c56-...", "page": 1,
-  "x_percent": 50.2, "y_percent": 26.4, "shape": "pin",
-  "width_percent": null, "height_percent": null,
-  "text": "Weld metal is shown on both sides ...", "checklist_item": "",
-  "status": "resolved", "source": "ai", "ai_confidence": "High",
-  "ai_suggested_fix": "Add a weld specification ...", "ai_dismissed": false,
-  "reference_citation": null, "pen_version": "2.2", "ai_review_profile_name": "a",
-  "ai_review_run": "ad0eb86b-...", "anchor": null, "carried_from": null,
-  "is_unpinned": false, "carried_from_version": null, "resolved_in_version_number": null,
-  "created_by": null, "created_at": "2026-11-06T10:52:37.682887Z", "updated_at": "...",
-  "user_feedback": "up",
-  "replies": [
-    { "id": "b3b82732-...", "text": "@pen should this be a fillet weld?", "source": "human",
-      "created_by": { "id": 6173, "first_name": "Vignesh", "last_name": "M" },
-      "created_at": "...", "reference_citation": null,
-      "reactions": {"👀": 1}, "user_reactions": [], "reaction_users": {"👀": ["AI"]} },
-    { "id": "d4901a2a-...", "text": "Yes, a fillet weld ...", "source": "ai",
-      "created_by": null, "reactions": {}, "user_reactions": [], "reaction_users": {} }
-  ]
-}
-```
+Reference capture & internal schema (captured vendor JSON omitted):
+- Raw capture: `evidence/authenticated_query_cache_dump.json` (`queryKey: ["comments", ...]`)
+- Internal schema: `plan/01-architecture/data-model.md` (`Comment`, `Reply`, `Reaction`) and `plan/01-architecture/api-catalogue.md` (`Comments` -> `GET /api/comments/?version={id}`)
 
 ## Detailed requirements
 ### Data (`backend/comments/models.py`)
