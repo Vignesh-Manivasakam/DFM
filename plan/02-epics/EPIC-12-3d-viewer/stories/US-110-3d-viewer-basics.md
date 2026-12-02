@@ -12,10 +12,10 @@ As an engineer, I want to open a model and rotate, pan and zoom it, so that I ca
 | three.js + React Three Fiber + drei; GLTFLoader | P1 §3.1, §3.6; P2 §1 | OBSERVED (bundle) | Medium |
 | View cube (LEFT/FRONT/BOTTOM labels) top-right and a home button below it | EV `live_autodraft_face_picking-*.png` (Autodraft page, used as UI reference) | OBSERVED | Medium |
 | Light grey background, part in grey-blue | same | OBSERVED | Medium |
-| Same route `/drawing/:id`, viewer chosen by `kind` | architecture.md §1 | plan decision | — |
+| Same route `/files/:id`, viewer chosen by `kind` | architecture.md §1 | plan decision | — |
 
 ## Detailed requirements
-`features/viewer3d/ModelViewer.tsx`, rendered by `ViewerPage` when `drawing.kind === "model"` and `glb_status === "completed"` (pending/failed states from US-100 stay).
+`features/viewer3d/ModelViewer.tsx`, rendered by `ViewerPage` when `file.kind === "model"` and `glb_status === "completed"` (pending/failed states from US-100 stay).
 - Load `GET /api/versions/<id>/glb/` with drei `useGLTF` (no Draco needed). Material: `MeshStandardMaterial` light grey-blue, `flatShading: false`, plus edges overlay (`EdgesGeometry`, threshold 30°, dark grey lines) for CAD readability.
 - Lighting: ambient 0.6 + two directional lights; background `#f4f6f8`.
 - Camera: perspective, fov 35; on load and on "Home", fit the model's bounding sphere (drei `Bounds` with `fit clip observe margin={1.2}`).

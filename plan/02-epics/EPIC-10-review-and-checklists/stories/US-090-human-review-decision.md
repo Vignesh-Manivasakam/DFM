@@ -9,7 +9,7 @@ As a team member reviewing a drawing or model, I want to record my decision (app
 ## Evidence
 | Requirement | Source | Basis | Confidence |
 |---|---|---|---|
-| Review decision object fields: `id, drawing_version, decision, comment, is_ai, ai_recommendation, model_label (an observed model/version label field), ai_review_profile_name, ai_review_run, created_by, created_at, replies, reply_count, addressed_in_version_number, reactions, user_reactions, reaction_users` | EV `authenticated_query_cache_dump.json` query `["reviews", <version>]` | OBSERVED | High |
+| Review decision object fields: `id, file_version, decision, comment, is_ai, ai_recommendation, model_label (an observed model/version label field), ai_review_profile_name, ai_review_run, created_by, created_at, replies, reply_count, addressed_in_version_number, reactions, user_reactions, reaction_users` | EV `authenticated_query_cache_dump.json` query `["reviews", <version>]` | OBSERVED | High |
 | `decision: "comment"` on the AI decision | same | OBSERVED | High |
 | Human decision values `approve`, `request_changes` | `ai_recommendation` values (P3 §2.3, §2.6) and `Version.review_status` field (EV) | INFERRED | Medium |
 | `GET /api/reviews/?version=` | EV query key `reviews` | OBSERVED | High |
@@ -28,7 +28,7 @@ Reference capture & internal schema (captured vendor JSON omitted):
 - `POST /api/reviews/` body `{"version":"<uuid>","decision":"approve"|"request_changes"|"comment","comment":"<text, optional, max 5000>"}` → `201` with the created object (`is_ai: false`, `ai_recommendation: null`, `ai_review_run: null`, `created_by` = user summary `{id, first_name, last_name, email}`).
   - Invalid `decision` → `400 {"detail":"Invalid decision."}`.
   - `decision: "comment"` with empty `comment` → `400 {"detail":"A comment is required."}` [ASSUMED].
-- `GET /api/drawings/{id}/` version objects now return `review_status` (`approve` | `request_changes` | `comment` | null), `reviewed_by` (user summary or null), `reviewed_at`.
+- `GET /api/files/{id}/` version objects now return `review_status` (`approve` | `request_changes` | `comment` | null), `reviewed_by` (user summary or null), `reviewed_at`.
 ### Data
 - Reuse the `ReviewDecision` model from US-072 (`reviews/models.py`). If US-072 put it elsewhere, use that location; don't create a second model.
 - In `reviews/services.py`, `create_human_decision(user, version, decision, comment)` creates the row, then sets `version.review_status = decision`, `reviewed_by = user`, `reviewed_at = now` [INFERRED]. AI decisions never touch these fields.
@@ -39,10 +39,10 @@ Reference capture & internal schema (captured vendor JSON omitted):
   - Buttons "Approve", "Request changes", "Comment" open a small form with a textarea and Submit/Cancel.
   - Empty state: "No review decisions yet."
   - Loading state: skeleton lines. Error state: "Couldn't load review decisions." + Retry.
-  - After submit: invalidate the `["reviews", versionId]` and `["drawing", drawingId]` queries.
+  - After submit: invalidate the `["reviews", versionId]` and `["file", fileId]` queries.
 - The version badge in the header (US-041) shows a small status chip when `review_status` is set: "Approved" (green) or "Changes requested" (orange) [ASSUMED].
 ### Permissions
-- Roles `admin` and `member` (`can_work_on_drawings`) may list and create. `billing_admin` → 403.
+- Roles `admin` and `member` (`can_work_on_files`) may list and create. `billing_admin` → 403.
 - Version of another team → 404.
 
 ## Acceptance criteria

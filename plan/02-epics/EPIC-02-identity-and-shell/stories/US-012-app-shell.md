@@ -17,11 +17,11 @@ As a user, I want a consistent frame with navigation, so that I can move between
 
 ## Detailed requirements
 ### UI `frontend/src/components/AppShell.tsx`
-- Top bar: app name (`import.meta.env.VITE_APP_NAME`, default "Review Hub") linking to `/drawings`; avatar circle with the user's first initial. Menu: "Files" → `/drawings`, "Settings" → `/settings/profile`, "Logout" (`useLogout`). Leave out the vendor feedback links [ASSUMED]; show a "Help" item only if `VITE_HELP_URL` is set.
-- Left rail (icon + label): Team → `/drawings?drive=team`, My drive → `/drawings?drive=personal`, Shared → `/shared` (placeholder "Sharing is not available yet" until EPIC-13), Trash at the bottom → `/drawings/trash`. Highlight the active item from the URL.
+- Top bar: app name (`import.meta.env.VITE_APP_NAME`, default "Review Hub") linking to `/files`; avatar circle with the user's first initial. Menu: "Files" → `/files`, "Settings" → `/settings/profile`, "Logout" (`useLogout`). Leave out the vendor feedback links [ASSUMED]; show a "Help" item only if `VITE_HELP_URL` is set.
+- Left rail (icon + label): Team → `/files?drive=team`, My drive → `/files?drive=personal`, Shared → `/shared` (placeholder "Sharing is not available yet" until EPIC-13), Trash at the bottom → `/files/trash`. Highlight the active item from the URL.
 - Plan banner: not shown. Add an empty `<ShellBanner />` slot for later quota warnings (US-062).
 - Routes inside `RequireAuth` render inside the shell; `/login` doesn't.
-- `/drawings` and `/drawings/trash` show headings only until EPIC-04 fills them.
+- `/files` and `/files/trash` show headings only until EPIC-04 fills them.
 
 ## Acceptance criteria
 1. Given I am logged in, then the top bar shows the app name and my initial.
@@ -37,8 +37,8 @@ File list content (US-032), drive switching logic (US-034), settings pages (US-0
 |---|---|---|---|
 | TC-012-01 | component | render with me `first_name: "Vera"` | avatar shows "V" |
 | TC-012-02 | component | open menu, click Logout (MSW 204) | navigates to /login |
-| TC-012-03 | component | at `/drawings?drive=personal` | "My drive" active |
-| TC-012-04 | component | click Trash | URL `/drawings/trash` |
+| TC-012-03 | component | at `/files?drive=personal` | "My drive" active |
+| TC-012-04 | component | click Trash | URL `/files/trash` |
 | TC-012-05 | e2e | log in, click each rail item | no console errors |
 
 ## Agent hints

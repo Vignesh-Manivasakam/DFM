@@ -132,7 +132,7 @@ Options: uv · poetry · pip + venv; npm · pnpm. uv is fast, gives one lockfile
 
 ## DR-17 API style — **REST under `/api/`, trailing slashes, DRF conventions; errors as `{"detail": "..."}` with optional `"code"`**
 
-Observed: the web app uses `/api/...` with session auth (E §1, EV perf entries), and 404s return `{"detail": "No Drawing matches the given query."}` (EV `authenticated_draft_detail.json`). DRF produces this shape by default. Resource names follow the observed paths where we have them (e.g. `/api/comments/{id}/resolve/`), so the parity checklist stays meaningful. A separate public `/api/v1/` with API keys is out of v1 (scope doc).
+Observed: the web app uses `/api/...` with session auth (E §1, EV perf entries), and 404s return `{"detail": "No ReviewFile matches the given query."}` (EV `authenticated_draft_detail.json`). DRF produces this shape by default. Resource names follow the observed paths where we have them (e.g. `/api/comments/{id}/resolve/`), so the parity checklist stays meaningful. A separate public `/api/v1/` with API keys is out of v1 (scope doc).
 
 ## DR-18 Billing — **no payment integration; an internal usage ledger with optional team quotas** (quota policy PROVISIONAL, OQ-05)
 

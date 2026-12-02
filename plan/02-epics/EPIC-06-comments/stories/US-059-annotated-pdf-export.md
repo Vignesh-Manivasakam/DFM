@@ -9,7 +9,7 @@ As an engineer, I want to download the drawing with numbered pins and a comment 
 ## Evidence
 | Requirement | Source | Basis | Confidence |
 |---|---|---|---|
-| Annotated PDF: numbered pins burned in + comment table appended | P1 §2.9 #10 (`GET /drawings/{id}/annotated-pdf/`); P1 §2.2 | OBSERVED (public API docs) | Medium |
+| Annotated PDF: numbered pins burned in + comment table appended | P1 §2.9 #10 (`GET /files/{id}/annotated-pdf/`); P1 §2.2 | OBSERVED (public API docs) | Medium |
 | Endpoint per version `GET /api/versions/{id}/annotated-pdf/` | api-catalogue | INFERRED | — |
 | Library choice pypdf + reportlab | DR-08 | plan decision | — |
 | Which comments are included (open only?) and table columns | — | ASSUMED | — |

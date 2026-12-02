@@ -11,7 +11,7 @@ As an engineer, I want a PDF drawing set of more than 10 pages to become a binde
 |---|---|---|---|
 | PDFs with more than 10 pages are split into independent sheets with individual sign-offs; 10 pages or fewer stay one drawing | P1 §2.3 (help page `/en/help/binders/`) | OBSERVED (docs) | Medium |
 | Light review costs 2 credits per sheet in drawing sets | P1 §2.11; P2 §2.9 | OBSERVED (docs, bundle) | Medium |
-| Drawing fields `binder_id`, `binder_name`, `binder_revision_id`, `sheet_number` | EV drawing detail | OBSERVED (null values) | High for existence |
+| ReviewFile fields `binder_id`, `binder_name`, `binder_revision_id`, `sheet_number` | EV drawing detail | OBSERVED (null values) | High for existence |
 | Binder endpoints (list, detail, revisions, start-ai-review, export, sharing) | P2 §2.9 | OBSERVED (bundle only) | Low |
 | Route `/binders/:id`; `binders` query keys in the file list | E §1.2; EV query cache | OBSERVED | Medium |
 
@@ -36,7 +36,7 @@ Light review itself (US-077). Binder sharing (US-120/121).
 ## Tests
 | ID | Level | Input / steps | Expected |
 |---|---|---|---|
-| TC-123-01 | integration | (placeholder) upload 10-page PDF | one Drawing, no binder |
+| TC-123-01 | integration | (placeholder) upload 10-page PDF | one ReviewFile, no binder |
 | TC-123-02 | integration | (placeholder) upload 11-page PDF | binder with 11 sheets |
 
 ## Agent hints
@@ -48,4 +48,4 @@ Light review itself (US-077). Binder sharing (US-120/121).
 
 ## Context pack
 - this story file
-- plan/01-architecture/data-model.md (Drawing)
+- plan/01-architecture/data-model.md (ReviewFile)

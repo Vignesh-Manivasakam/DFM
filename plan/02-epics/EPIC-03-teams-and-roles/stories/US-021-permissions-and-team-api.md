@@ -11,7 +11,7 @@ As an admin, I want roles enforced consistently, so that members work on files, 
 |---|---|---|---|
 | Role permissions: ADMIN = manage team members, manage billing & subscription, work on files; MEMBER = work on files only; BILLING ADMIN = manage billing, cannot manage team, **cannot work on files** | EV settings Team tab text ("Role Permissions") | OBSERVED | High |
 | `GET /api/team/` payload | EV `authenticated_team_state.json` | OBSERVED | High |
-| Per-member flags `can_manage_billing`, `can_work_on_drawings` | same | OBSERVED | High |
+| Per-member flags `can_manage_billing`, `can_work_on_files` | same | OBSERVED | High |
 
 Reference capture & internal schema (captured vendor JSON omitted; we drop country, VAT, billing-address fields, and `api_eligible`, and fix `plan` to `"internal"`):
 - Raw capture: `evidence/authenticated_team_state.json`

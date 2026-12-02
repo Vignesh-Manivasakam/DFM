@@ -9,8 +9,8 @@ As an engineer, I want to start an AI review and follow its progress, so that I 
 ## Evidence
 | Requirement | Source | Basis | Confidence |
 |---|---|---|---|
-| `POST /api/versions/{id}/ai-review/ {review_profile_id}` → 201 `{id, drawing_version, status:"pending", ai_model, depth, cache_hit}` | P3 §2.3 | OBSERVED | High |
-| `GET /api/ai-review/{id}/status/` → `{id, drawing_version, status, started_at, completed_at, results, ai_model, model_label (an observed model/version label field), depth, credits_charged, credits_remaining}` | P3 §2.3 | OBSERVED | High |
+| `POST /api/versions/{id}/ai-review/ {review_profile_id}` → 201 `{id, file_version, status:"pending", ai_model, depth, cache_hit}` | P3 §2.3 | OBSERVED | High |
+| `GET /api/ai-review/{id}/status/` → `{id, file_version, status, started_at, completed_at, results, ai_model, model_label (an observed model/version label field), depth, credits_charged, credits_remaining}` | P3 §2.3 | OBSERVED | High |
 | Status values pending, running, completed, failed | P1 §2.9; P2 §2.3 | OBSERVED | High |
 | Run summary on drawing versions: `ai_review_runs[] {id, review_profile_id, review_profile_name, custom_instructions, reference_document_names, prior_ai_findings_in_context, depth, created_at, completed_at, findings_count}` | EV drawing detail | OBSERVED | High |
 | Deep review costs 10 credits | P3 §2.3 (`credits_charged: 10`) | OBSERVED | High |
@@ -18,7 +18,7 @@ As an engineer, I want to start an AI review and follow its progress, so that I 
 
 ## Detailed requirements
 ### Data (app `ai`)
-`AIReviewRun` with the fields in data-model.md: `id, drawing_version FK, kind (drawing_review|model_review|assistant_reply|profile_draft), status, review_profile FK null, review_profile_name, custom_instructions, depth (default "deep"), reference_document_names [], prior_ai_findings_in_context false, results JSON null, ai_model, model_label, cache_hit false, created_by, created_at, started_at, completed_at, error "", tokens_in, tokens_out, duration_ms, credits_charged`.
+`AIReviewRun` with the fields in data-model.md: `id, file_version FK, kind (drawing_review|model_review|assistant_reply|profile_draft), status, review_profile FK null, review_profile_name, custom_instructions, depth (default "deep"), reference_document_names [], prior_ai_findings_in_context false, results JSON null, ai_model, model_label, cache_hit false, created_by, created_at, started_at, completed_at, error "", tokens_in, tokens_out, duration_ms, credits_charged`.
 ### Handlers
 `ai/handlers.py`: `HANDLERS: dict[kind, callable(run) -> dict]`. This story registers `drawing_review` with a placeholder handler that calls `get_provider("drawing_review").complete_json(...)` with a fixed prompt and returns `{"summary","recommendation","findings":[]}` from the provider data. US-071 replaces it; US-103 adds `model_review`.
 ### Service `ai/services.py`
@@ -27,7 +27,7 @@ As an engineer, I want to start an AI review and follow its progress, so that I 
 ### API
 - `POST /api/versions/<id>/ai-review/` body `{review_profile_id?, custom_instructions? (≤5000), depth?}` → 201 with the observed trigger shape (+ `kind`). Errors: version still converting (`pdf_status` or `glb_status` pending/running) → 409; `depth` other than `deep` → 400 until US-077; profile from another team or wrong `file_kind` → 400; another run of the same kind `pending|running` on the version → 409 `{"detail":"A review is already running."}`. billing_admin → 403; other team → 404.
 - `GET /api/ai-review/<id>/status/` → observed status shape; `ai_model` = provider model name, `model_label` = `settings.AI_MODEL_LABEL` (default `"1.0"`), `credits_remaining` = null until US-062; `error` included when failed.
-- Drawing detail (US-030 serializer) gains `ai_review_runs[]` with the observed summary fields (`findings_count` = `len(results.findings)`), newest first; `has_successful_ai_review` = any completed `drawing_review`/`model_review` run.
+- ReviewFile detail (US-030 serializer) gains `ai_review_runs[]` with the observed summary fields (`findings_count` = `len(results.findings)`), newest first; `has_successful_ai_review` = any completed `drawing_review`/`model_review` run.
 
 ## Acceptance criteria
 1. Given the fake provider, when I POST a review, then I get 201 pending, and after the job the status endpoint shows completed with `results.summary`.

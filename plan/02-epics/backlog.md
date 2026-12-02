@@ -26,7 +26,7 @@ Build order is the order of the table. Epics after EPIC-03 can proceed in parall
 | US-022 | Team settings page: members, roles, remove | 03 | both | R | M | 021, 013 |
 | US-023 | Add team member by email | 03 | both | R | M | 022 |
 | US-024 | Leave team with last-admin guard | 03 | both | R | S | 021 |
-| US-030 | Drawing and version models, PDF upload API | 04 File library | both | R | M | 020 |
+| US-030 | ReviewFile and version models, PDF upload API | 04 File library | both | R | M | 020 |
 | US-031 | Upload dropzone with type and size validation | 04 | both | R | S | 030, 012 |
 | US-032 | File list API and page with search, filters, sort, paging | 04 | both | R | M | 030, 012 |
 | US-033 | Folders and breadcrumbs | 04 | both | R | M | 032 |

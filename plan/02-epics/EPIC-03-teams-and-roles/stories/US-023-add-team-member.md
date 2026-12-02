@@ -51,7 +51,7 @@ Sending emails; invite acceptance links; seat limits.
 1. Tests in `teams/tests/test_add_member.py`; component test `features/settings/AddMemberDialog.test.tsx`.
 2. Implement `services.add_member(team, email, role)`; view calls it; dialog uses `useAddMember()`.
 - Files: teams/services.py, teams/views.py, teams/urls.py, frontend/src/features/settings/AddMemberDialog.tsx, src/api/useTeam.ts.
-- Stop if: "has files" check needs the Drawing model and EPIC-04 isn't done — then treat "has files" as false and add a TODO test marked xfail referencing US-030.
+- Stop if: "has files" check needs the ReviewFile model and EPIC-04 isn't done — then treat "has files" as false and add a TODO test marked xfail referencing US-030.
 - Verify: `cd backend && uv run pytest teams -q`.
 
 ## Dependencies

@@ -16,14 +16,14 @@ As a team member, I want to organise files in folders, so that large projects st
 
 ## Detailed requirements
 ### Data
-`Folder(id uuid, drive FK, parent FK self null, name ≤100, created_by, created_at)`. Unique `(drive, parent, name)`. `Drawing.folder` FK nullable, must be in the same drive.
+`Folder(id uuid, drive FK, parent FK self null, name ≤100, created_by, created_at)`. Unique `(drive, parent, name)`. `ReviewFile.folder` FK nullable, must be in the same drive.
 ### API
 - `GET /api/folders/?drive=<id>&parent=<id|root>` → `[{"id","name","parent_id","drive_id","created_at"}]`.
 - `GET /api/folders/<id>/` → folder + `path: [{"id","name"}...]` from root (for breadcrumbs).
 - `POST /api/folders/ {name, drive_id, parent_id}` → 201. Duplicate name in the same parent → 400.
 - `PATCH /api/folders/<id>/ {name}` → rename.
 - `DELETE /api/folders/<id>/` → 204 only if it has no subfolders and no non-trashed files; else 400 `{"detail":"Folder is not empty."}`.
-- `PATCH /api/drawings/<id>/ {folder_id}` moves a file (same drive only, else 400).
+- `PATCH /api/files/<id>/ {folder_id}` moves a file (same drive only, else 400).
 - All scoped to team; personal drive folders only for the owner; billing_admin → 403.
 ### UI
 - File list shows folders first (folder icon, name), then files. Click a folder → `?folder=<id>`.

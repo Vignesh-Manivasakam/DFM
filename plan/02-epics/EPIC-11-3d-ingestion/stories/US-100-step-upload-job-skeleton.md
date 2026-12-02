@@ -18,7 +18,7 @@ As an engineer, I want to upload a STEP model into the library, so that it can b
 ### Upload branch (in `files/services.py`)
 - Extension `.step`/`.stp` and content starting with `ISO-10303-21;` (after optional whitespace/BOM) → else 400 "Not a valid STEP file."
 - Size ≤ `MAX_UPLOAD_MB_STEP` (default 500) → else 400.
-- Create `Drawing(kind="model")`, `Version(step_file=..., file empty, page_count=0, glb_status="pending")`, enqueue `cad.tasks.convert_step(version_id)` on queue `cpu`.
+- Create `ReviewFile(kind="model")`, `Version(step_file=..., file empty, page_count=0, glb_status="pending")`, enqueue `cad.tasks.convert_step(version_id)` on queue `cpu`.
 - Uploads must stream to disk (Django `FILE_UPLOAD_MAX_MEMORY_SIZE` default keeps big files on disk; set `DATA_UPLOAD_MAX_MEMORY_SIZE` appropriately) — no full-file reads in memory except the header check.
 ### Task skeleton (app `cad`)
 `convert_step(version_id)`: set `running`; call `cad.pipeline.step_to_web(version)` (US-101 implements; here a stub raising `NotImplementedError` is caught → `failed` with `glb_error="Conversion not available yet."`). Soft time limit `STEP_CONVERT_TIMEOUT_S` (default 900).

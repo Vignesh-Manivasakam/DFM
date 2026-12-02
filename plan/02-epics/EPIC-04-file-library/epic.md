@@ -5,13 +5,13 @@ Product: both (A drawings, B models share the same library)
 Users can upload drawings (PDF, DXF) into their team or personal drive, see them in a searchable, filterable list, organise them in folders, upload new versions, trash and restore files, and download them through authenticated endpoints.
 
 ## Scope
-**In:** `Drawing` and `Version` models; PDF upload; DXF upload with background conversion to PDF; the file list (search, type filter, status filter, sort, paging); folders and breadcrumbs; team vs personal drive switching; rename, trash, restore, permanent delete; new versions; authenticated downloads.
+**In:** `ReviewFile` and `Version` models; PDF upload; DXF upload with background conversion to PDF; the file list (search, type filter, status filter, sort, paging); folders and breadcrumbs; team vs personal drive switching; rename, trash, restore, permanent delete; new versions; authenticated downloads.
 **Out:** STEP upload (EPIC-11, US-100); sharing and access lists (EPIC-13); packages and binders (EPIC-13); presigned direct upload (DR-07); ZIP upload until data is captured (US-039, BLOCKED-BY-DATA); the "Shared" left-rail item shows an empty placeholder until US-120.
 
 ## Stories in build order
 | # | ID | Title | Status | Size |
 |---|---|---|---|---|
-| 1 | US-030 | Drawing and version models, PDF upload API | READY | M |
+| 1 | US-030 | ReviewFile and version models, PDF upload API | READY | M |
 | 2 | US-038 | Authenticated file download endpoints | READY | S |
 | 3 | US-031 | Upload dropzone with type and size validation | READY | S |
 | 4 | US-032 | File list API and page with search, filters, sort, paging | READY | M |

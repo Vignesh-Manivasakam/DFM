@@ -14,7 +14,7 @@ As an operator, I want an admin area to inspect users, teams, files and AI runs,
 
 ## Detailed requirements
 - Django admin at `/ops/` (not `/admin/`, to avoid clashing with SPA routes), staff users only (`is_staff`).
-- Register: User (search email, filter active/staff, action "set unusable password"), Team (inline memberships), Membership, Drive, Folder, Drawing (search name, filter kind, deleted), Version (read-only file fields, status fields editable), Comment (search text, filter source/status), AIReviewRun (list: kind, status, model, tokens, duration, created; filter status/kind; read-only `results` pretty-printed; action "mark failed"), UsageEvent (read-only), ReviewProfile, ReferenceDocument, Checklist.
+- Register: User (search email, filter active/staff, action "set unusable password"), Team (inline memberships), Membership, Drive, Folder, ReviewFile (search name, filter kind, deleted), Version (read-only file fields, status fields editable), Comment (search text, filter source/status), AIReviewRun (list: kind, status, model, tokens, duration, created; filter status/kind; read-only `results` pretty-printed; action "mark failed"), UsageEvent (read-only), ReviewProfile, ReferenceDocument, Checklist.
 - No AI prompt or key settings in admin.
 - `createsuperuser` documented in README; seed_dev creates no staff user unless `DEV_SEED_STAFF=true`.
 - SPA routing must not swallow `/ops/` (production profile US-132 routes it to Django).

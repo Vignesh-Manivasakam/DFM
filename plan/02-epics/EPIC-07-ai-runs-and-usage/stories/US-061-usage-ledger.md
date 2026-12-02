@@ -10,22 +10,22 @@ As a team admin, I want a record of every AI run and its cost, so that I can see
 | Requirement | Source | Basis | Confidence |
 |---|---|---|---|
 | `GET /api/team/ai-usage/` → `{events[], credits_summary}` | P3 §3; EV ai-usage (via E §2.4, matches the Subscription tab text) | OBSERVED | High |
-| Event fields `type ("usage"|"reset"), id, date, user_name, drawing_name, version_number, period_usage, credits_included, credits` | same | OBSERVED | High |
+| Event fields `type ("usage"|"reset"), id, date, user_name, file_name, version_number, period_usage, credits_included, credits` | same | OBSERVED | High |
 | Summary fields `credits_included, credits_used, credits_remaining, overage_used, current_period_start, current_period_end` | same | OBSERVED | High |
 | Assistant follow-up recorded with `credits: 0` | P3 §3 | OBSERVED | High |
 | `period_usage` = running total in the period | P3 §3 values 10, 10, 20 | INFERRED | Medium |
 
 Reference & internal schema (captured vendor JSON omitted):
 - Reference report: `LIVE_TRANSACTIONS_ORCHESTRATION_REPORT.md` §3 (AI usage ledger)
-- Internal response schema (`GET /api/team/ai-usage/?page=` -> `200`, per `data-model.md` `UsageEvent` / `Quota` and `api-catalogue.md` `AI runs, usage`): returns `{"events": [...], "next": int | null, "credits_summary": {"credits_included": int | null, "credits_used": int, "credits_remaining": int | null, "overage_used": int, "current_period_start": iso, "current_period_end": iso}}`. Each `"usage"` event includes `{id, type: "usage", date, user_name, drawing_name, version_number, period_usage, credits_included, credits}`; each `"reset"` event includes `{id, type: "reset", date, credits_available}`.
+- Internal response schema (`GET /api/team/ai-usage/?page=` -> `200`, per `data-model.md` `UsageEvent` / `Quota` and `api-catalogue.md` `AI runs, usage`): returns `{"events": [...], "next": int | null, "credits_summary": {"credits_included": int | null, "credits_used": int, "credits_remaining": int | null, "overage_used": int, "current_period_start": iso, "current_period_end": iso}}`. Each `"usage"` event includes `{id, type: "usage", date, user_name, file_name, version_number, period_usage, credits_included, credits}`; each `"reset"` event includes `{id, type: "reset", date, credits_available}`.
 
 ## Detailed requirements
 ### Data (app `usage`)
-`UsageEvent(id, team, type usage|reset, date, user FK null, user_name, drawing_name, version_number, credits int, period_usage int, run FK null, credits_available int null)`.
+`UsageEvent(id, team, type usage|reset, date, user FK null, user_name, file_name, version_number, credits int, period_usage int, run FK null, credits_available int null)`.
 Period: calendar month in UTC [ASSUMED; vendor uses the team creation date anniversary]. A `reset` event is written lazily when the first event of a new month is recorded.
 ### Hook
 `usage.services.record_run(run)`: called by `ai.services.start_review` (US-060) — at creation, as observed (event date ≈ run creation time) — and by US-076 for assistant answers with `credits=0`. `period_usage` = sum of `credits` in the current period after this event.
-If a run fails, write a second `usage` event with negative credits (`-credits_charged`) and `drawing_name` suffixed " (refund)" [ASSUMED; vendor behaviour on failure unknown].
+If a run fails, write a second `usage` event with negative credits (`-credits_charged`) and `file_name` suffixed " (refund)" [ASSUMED; vendor behaviour on failure unknown].
 ### API `GET /api/team/ai-usage/?page=`
 Observed shape; events newest first, 50 per page (`events` + `next` page number) [ASSUMED paging]. `credits_summary`: `credits_used` = period sum; `credits_included` and `credits_remaining` = null when no quota (US-062); `overage_used` = 0. Allowed: admin, member, billing_admin (read). Team-scoped.
 

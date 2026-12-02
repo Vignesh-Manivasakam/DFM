@@ -56,7 +56,7 @@ Workers (Celery, DR-04)
 ## 4. Key data flows
 
 **4.1 Upload a drawing (A)**
-SPA dropzone → `POST /api/drawings/` (multipart: `name`, `file`, optional `folder_id`, `drive_id`) → validate type and size → create `Drawing` + `Version(version_number=1)` → for PDF: count pages synchronously (fast) and set `pdf_status=null`; for DXF: `pdf_status=pending`, enqueue `convert_dxf` → `201` with the drawing payload (shape OBSERVED P3 §2.1, EV drawing detail).
+SPA dropzone → `POST /api/files/` (multipart: `name`, `file`, optional `folder_id`, `drive_id`) → validate type and size → create `ReviewFile` + `Version(version_number=1)` → for PDF: count pages synchronously (fast) and set `pdf_status=null`; for DXF: `pdf_status=pending`, enqueue `convert_dxf` → `201` with the drawing payload (shape OBSERVED P3 §2.1, EV drawing detail).
 
 **4.2 Run a 2D AI review (A)**
 `POST /api/versions/{id}/ai-review/` `{review_profile_id?, custom_instructions?}` → quota check → create `AIReviewRun(status=pending)` + usage event → enqueue `run_drawing_review` → `201` (OBSERVED P3 §2.3). Worker: rasterise pages → build prompt (profile instructions + references) → provider call → validate JSON → create `Comment(source="ai")` per finding + `ReviewDecision(is_ai=True)` → `status=completed`. Client polls `GET /api/ai-review/{id}/status/` every 2 s until completed or failed, then refetches comments and reviews.
@@ -65,7 +65,7 @@ SPA dropzone → `POST /api/drawings/` (multipart: `name`, `file`, optional `fol
 `POST /api/comments/{id}/reply/` with text containing `@ai` → create the human reply, add reaction 👀 by "AI", return `ai_mention_triggered: true` and `ai_questions_remaining` (OBSERVED P3 §2.4, EV reply object) → enqueue `answer_assistant_question` → worker posts the AI reply and removes the 👀 reaction (removal is ASSUMED) → the client refetches comments every 2 s while a question is pending.
 
 **4.4 Upload and view a model (B)**
-`POST /api/drawings/` with `.step/.stp` → `Drawing(kind="model")`, `Version.step_file`, `glb_status=pending` → enqueue `convert_step` → worker: OCP read → tessellate per face → write GLB + `faces.json` (triangle ranges per face) + `model_info` JSON → `glb_status=completed`. The viewer loads the GLB and `faces.json`, maps raycast `faceIndex` to `face-N` (DR-10).
+`POST /api/files/` with `.step/.stp` → `ReviewFile(kind="model")`, `Version.step_file`, `glb_status=pending` → enqueue `convert_step` → worker: OCP read → tessellate per face → write GLB + `faces.json` (triangle ranges per face) + `model_info` JSON → `glb_status=completed`. The viewer loads the GLB and `faces.json`, maps raycast `faceIndex` to `face-N` (DR-10).
 
 **4.5 Run a 3D AI review (B)**
 Same run lifecycle as 4.2, with `run_model_review`: geometry summary (US-102) → provider → findings reference `face-N` IDs → `Comment(source="ai", anchor={face_ids, point?})`.
@@ -93,7 +93,7 @@ Same run lifecycle as 4.2, with `run_model_review`: geometry summary (US-102) �
     package.json  vite.config.ts  tsconfig.json
     src/
       main.tsx  App.tsx  routes.tsx
-      api/                client.ts (fetch + CSRF), types.ts, hooks per resource (useDrawings.ts ...)
+      api/                client.ts (fetch + CSRF), types.ts, hooks per resource (useFiles.ts ...)
       components/         shared UI pieces
       features/           library/, viewer2d/, viewer3d/, comments/, review/, settings/, auth/
       test/               setup.ts, msw handlers

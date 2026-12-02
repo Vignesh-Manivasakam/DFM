@@ -22,7 +22,7 @@ Reference & internal schema (captured vendor JSON omitted):
 ## Detailed requirements
 ### API (app `profiles`)
 - `GET /api/review-onboarding/` → `{"options":{"focus":[...4 observed items...]}}` (we drop `eligible`, `outcome`, `prefill_focus_text` — onboarding-gating not needed) [ASSUMED simplification].
-- `POST /api/review-onboarding/draft/` body `{focus: [keys], focus_text (≤500), rules (≤2000), dont_flag (≤2000), file_kind}` → runs synchronously? No: AI calls run as jobs. Create `AIReviewRun(kind="profile_draft", drawing_version=None)` — make `drawing_version` nullable for this kind — enqueue, return 202 `{"run_id"}`; client polls `GET /api/ai-review/<id>/status/`; `results` = `{"name","instructions","asked_about","source":"llm","drafted_by_ai_model"}`.
+- `POST /api/review-onboarding/draft/` body `{focus: [keys], focus_text (≤500), rules (≤2000), dont_flag (≤2000), file_kind}` → runs synchronously? No: AI calls run as jobs. Create `AIReviewRun(kind="profile_draft", file_version=None)` — make `file_version` nullable for this kind — enqueue, return 202 `{"run_id"}`; client polls `GET /api/ai-review/<id>/status/`; `results` = `{"name","instructions","asked_about","source":"llm","drafted_by_ai_model"}`.
 - If neither focus nor any text is given → 400.
 - Handler `profile_draft`: prompt files `ai/prompts/profile_draft_system.md` / `_user.md` (our text): write concise review instructions starting with "Focus:" then bullet-like lines; include "Rules:" and "Do not flag:" sections only when given; ≤1500 characters; `complete_json` with schema `{name (≤60), instructions (≤5000)}`. `asked_about` = labels of chosen focus + focus_text joined by ", ".
 - `POST /api/review-onboarding/profile/ {name, instructions, file_kind}` → same validation as US-080 create → 201.
@@ -51,7 +51,7 @@ Asking clarifying follow-up questions (vendor `asked_about` suggests it; behavio
 | TC-083-06 | component | full wizard (MSW) | profile POST with edited text |
 
 ## Agent hints
-1. Tests first; make `AIReviewRun.drawing_version` nullable in a migration (only `profile_draft` may be null — enforce in `start_*` services).
+1. Tests first; make `AIReviewRun.file_version` nullable in a migration (only `profile_draft` may be null — enforce in `start_*` services).
 - Files: backend/profiles/onboarding.py (views), backend/ai/handlers.py, backend/ai/prompts/profile_draft_system.md (+ _user.md), frontend/src/features/settings/DraftWizard.tsx.
 - Avoid: vendor focus wording beyond the four observed labels; synchronous AI call in the view.
 - Verify: `cd backend && uv run pytest profiles ai -q`; `cd frontend && npm run test -- src/features/settings`.

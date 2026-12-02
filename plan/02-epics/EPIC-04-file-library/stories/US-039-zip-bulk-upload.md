@@ -9,7 +9,7 @@ As an engineer, I want to upload a ZIP of drawings, so that a whole release land
 ## Evidence
 | Requirement | Source | Basis | Confidence |
 |---|---|---|---|
-| `POST /api/drawings/upload-zip/` multipart file | P2 §2.2 | OBSERVED (bundle path) | Medium |
+| `POST /api/files/upload-zip/` multipart file | P2 §2.2 | OBSERVED (bundle path) | Medium |
 | ZIP unpacked "into discrete drawings or packages" | P1 §2.2 | OBSERVED (docs, vague) | Low |
 | How files are named, foldered, which types are accepted, how errors are reported | — | Unknown | — |
 
@@ -24,7 +24,7 @@ Whether the ZIP creates separate files, a package, or a folder; handling of nest
 5. Repeat with a ZIP containing a PDF that has the same name as an existing file; screenshot what happens.
 
 ## Provisional requirements (do not build until captured)
-- Accept `.zip` up to a configurable size; create one Drawing per supported entry in the current folder; skip others and report them.
+- Accept `.zip` up to a configurable size; create one ReviewFile per supported entry in the current folder; skip others and report them.
 
 ## Acceptance criteria
 To be written after capture.

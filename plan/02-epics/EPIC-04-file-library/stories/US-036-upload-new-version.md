@@ -9,14 +9,14 @@ As an engineer, I want to upload a revised file as a new version, so that review
 ## Evidence
 | Requirement | Source | Basis | Confidence |
 |---|---|---|---|
-| `POST /api/drawings/{id}/upload_version/` (multipart `file`) | P2 §2.2 | OBSERVED (bundle) | Medium |
+| `POST /api/files/{id}/upload_version/` (multipart `file`) | P2 §2.2 | OBSERVED (bundle) | Medium |
 | `version_number` increments; `versions[]` and `latest_version` on detail | EV drawing detail; P3 §2.1 | OBSERVED | High |
 | "Version" menu in the viewer header; `V1` badge | EV viewer screenshot | OBSERVED | High |
 | New version must be the same kind (drawing vs model) | — | ASSUMED | — |
 
 ## Detailed requirements
 ### API
-`POST /api/drawings/<id>/upload_version/` multipart `file` → 201 drawing detail with the new version first in `versions[]` and as `latest_version`.
+`POST /api/files/<id>/upload_version/` multipart `file` → 201 drawing detail with the new version first in `versions[]` and as `latest_version`.
 - Same validation as US-030 (type, size limits from settings). File kind must match: PDF/DXF for `kind=drawing`, STEP for `kind=model`, else 400 `{"detail":"New version must be the same file type family."}`.
 - `version_number = max + 1`, computed inside a transaction with `select_for_update` on the drawing to avoid duplicates.
 - DXF/STEP trigger the same conversion jobs as first uploads (US-037, US-100).
@@ -46,7 +46,7 @@ Carry-over of comments (US-058); compare (US-124).
 
 ## Agent hints
 1. Tests in `files/tests/test_versions.py`.
-2. Extract `services.create_version(drawing, file, user)` from US-030 code if not already shared; add the view action.
+2. Extract `services.create_version(review_file, file, user)` from US-030 code if not already shared; add the view action.
 - Files: files/services.py, files/views.py, files/urls.py, frontend/src/features/library/FileRowMenu.tsx.
 - Verify: `cd backend && uv run pytest files -q`.
 

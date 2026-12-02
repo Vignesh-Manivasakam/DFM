@@ -38,7 +38,7 @@ Reference capture & internal schema (captured vendor JSON omitted):
 - A version in another team → `404` [architecture §3.5].
 - Avoid N+1: `prefetch_related("replies", "reactions", "replies__reactions")`.
 ### Permissions
-Authenticated team members with `can_work_on_drawings` (admin, member). `billing_admin` → 403 [OBSERVED role text EV settings tabs: "BILLING ADMIN ✗ Cannot work on files"].
+Authenticated team members with `can_work_on_files` (admin, member). `billing_admin` → 403 [OBSERVED role text EV settings tabs: "BILLING ADMIN ✗ Cannot work on files"].
 ### UI
 None (the overlay and sidebar consume this in US-042/US-053). Add the hook `useComments(versionId)` and the TypeScript types in `src/api/`.
 
@@ -78,7 +78,7 @@ None (the overlay and sidebar consume this in US-042/US-053). Add the hook `useC
 - Pattern to copy: the `files` app viewset from US-030 (team-scoped queryset).
 - Avoid: paginating this list; exposing `created_by.email` of other teams (impossible anyway with team scoping); adding create endpoints.
 - Verify: `cd backend && uv run pytest comments -q`; `cd frontend && npm run test -- src/api/useComments`; lint commands from CLAUDE.md; `uv run python manage.py makemigrations --check --dry-run`.
-- Stop and log a question if the US-030 Version model lacks a team path (you need `version.drawing.drive.team`).
+- Stop and log a question if the US-030 Version model lacks a team path (you need `version.review_file.drive.team`).
 
 ## Dependencies
 - Stories: US-030 (Version model), US-021 (permissions module, through US-030).

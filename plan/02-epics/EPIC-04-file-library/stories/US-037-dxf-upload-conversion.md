@@ -17,7 +17,7 @@ As an engineer, I want to upload DXF drawings, so that I can review them like PD
 
 ## Detailed requirements
 ### Upload
-`POST /api/drawings/` with `.dxf` (≤ `MAX_UPLOAD_MB_DXF`, default 5): store in `Version.dxf_file`, `file` empty, `pdf_status="pending"`, `page_count=0`; enqueue `files.tasks.convert_dxf(version_id)` on queue `cpu` via `core.jobs.enqueue`. Response 201 as usual.
+`POST /api/files/` with `.dxf` (≤ `MAX_UPLOAD_MB_DXF`, default 5): store in `Version.dxf_file`, `file` empty, `pdf_status="pending"`, `page_count=0`; enqueue `files.tasks.convert_dxf(version_id)` on queue `cpu` via `core.jobs.enqueue`. Response 201 as usual.
 ### Task `convert_dxf`
 1. Set `pdf_status="running"`.
 2. `ezdxf.readfile`; render modelspace with `ezdxf.addons.drawing` (matplotlib backend or the PyMuPDF-free `svg`/`pdf` backend available in the installed ezdxf version) to a single-page PDF sized to the drawing extents, white background, black lines.

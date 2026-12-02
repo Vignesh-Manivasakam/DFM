@@ -1,4 +1,4 @@
-# US-030 Drawing and version models, PDF upload API
+# US-030 ReviewFile and version models, PDF upload API
 Epic: EPIC-04 File library / Product: both / Status: READY
 Suggested model tier: small-ok — standard Django model + DRF view with a clear payload example.
 Size: M
@@ -9,8 +9,8 @@ As a team member, I want to upload a PDF drawing into a drive, so that it is sto
 ## Evidence
 | Requirement | Source | Basis | Confidence |
 |---|---|---|---|
-| `POST /api/drawings/` multipart `name`, `file` → 201 with drawing + versions | P3 §2.1 | OBSERVED | High |
-| Drawing fields `id, name, kind, share_token, link_sharing_enabled, created_by, created_at, updated_at, folder_id, folder_name, location.drive` | EV `authenticated_drawing_detail.json` | OBSERVED | High |
+| `POST /api/files/` multipart `name`, `file` → 201 with drawing + versions | P3 §2.1 | OBSERVED | High |
+| ReviewFile fields `id, name, kind, share_token, link_sharing_enabled, created_by, created_at, updated_at, folder_id, folder_name, location.drive` | EV `authenticated_drawing_detail.json` | OBSERVED | High |
 | Version fields `id, version_number, file, dxf_file, step_file, glb_file, glb_status, glb_error, pdf_status, pdf_error, uploaded_by, uploaded_at, page_count, comment_count, open_comment_count, has_successful_ai_review` | EV drawing detail | OBSERVED | High |
 | `latest_version` on the drawing payload | EV drawing detail | OBSERVED | High |
 | Optional `drive_id`, `folder_id` on upload | P2 §2.2 | OBSERVED (bundle) | Medium |
@@ -20,11 +20,11 @@ As a team member, I want to upload a PDF drawing into a drive, so that it is sto
 
 Reference capture & internal schema (captured vendor JSON omitted):
 - Raw capture: `evidence/authenticated_drawing_detail.json` (and `evidence/authenticated_query_cache_dump.json`, `queryKey: ["drawing", ...]`) for drawing/version and `location.drive` fields
-- Internal schema: `plan/01-architecture/data-model.md` (`Drawing`, `Version`), `plan/01-architecture/api-catalogue.md` (`Files and versions`), and `Payload (DrawingSerializer)` below
+- Internal schema: `plan/01-architecture/data-model.md` (`ReviewFile`, `Version`), `plan/01-architecture/api-catalogue.md` (`Files and versions`), and `Payload (ReviewFileSerializer)` below
 
 ## Detailed requirements
 ### API
-`POST /api/drawings/` (multipart)
+`POST /api/files/` (multipart)
 - Fields: `file` (required), `name` (optional; default = filename without extension), `drive_id` (optional; default = requester's team drive), `folder_id` (optional; must belong to the drive).
 - Accept only `.pdf` in this story (DXF in US-037, STEP in US-100). Check extension (case-insensitive) **and** that the content starts with `%PDF-`.
 - Size > `MAX_UPLOAD_MB_PDF` (default 20) → `413` `{"detail": "File is larger than 20 MB."}`.
@@ -32,9 +32,9 @@ Reference capture & internal schema (captured vendor JSON omitted):
 - Unreadable PDF (pypdfium2 fails to open) → `400` `{"detail": "The PDF could not be read."}`.
 - Success → `201` with the drawing payload (below). `page_count` is counted synchronously with pypdfium2.
 
-`GET /api/drawings/{id}/` → `200` with the same payload.
+`GET /api/files/{id}/` → `200` with the same payload.
 
-Payload (DrawingSerializer):
+Payload (ReviewFileSerializer):
 ```json
 {"id":"uuid","name":"str","kind":"drawing","share_token":"uuid","link_sharing_enabled":false,
  "created_by":{"id":1,"email":"...","first_name":"...","last_name":"..."},
@@ -46,15 +46,15 @@ VERSION: `id, version_number, file, dxf_file, step_file, glb_file, glb_status, g
 
 ### Data
 `files/models.py`:
-- `Drawing`: `id` UUID, `name` (max 255), `kind` choices `drawing|model` default `drawing`, `drive` FK `teams.Drive`, `created_by` FK User, `created_at`, `updated_at`, `share_token` UUID default uuid4, `link_sharing_enabled` bool default False, `deleted_at` datetime null.
-- `Version`: `id` UUID, `drawing` FK (related_name `versions`), `version_number` int, `file` FileField nullable, `dxf_file`, `step_file`, `glb_file` FileFields nullable, `pdf_status`/`glb_status` char nullable (choices pending/running/completed/failed from `core/constants.py`), `pdf_error`/`glb_error` text default "", `uploaded_by` FK, `uploaded_at`, `page_count` int default 0. Unique together (`drawing`, `version_number`).
+- `ReviewFile`: `id` UUID, `name` (max 255), `kind` choices `drawing|model` default `drawing`, `drive` FK `teams.Drive`, `created_by` FK User, `created_at`, `updated_at`, `share_token` UUID default uuid4, `link_sharing_enabled` bool default False, `deleted_at` datetime null.
+- `Version`: `id` UUID, `review_file` FK (related_name `versions`), `version_number` int, `file` FileField nullable, `dxf_file`, `step_file`, `glb_file` FileFields nullable, `pdf_status`/`glb_status` char nullable (choices pending/running/completed/failed from `core/constants.py`), `pdf_error`/`glb_error` text default "", `uploaded_by` FK, `uploaded_at`, `page_count` int default 0. Unique together (`review_file`, `version_number`).
 - No `folder` field yet: US-033 adds the FK with its own migration. Until then the serializer returns `folder_id: null`, `folder_name: null`, and a `folder_id` sent on upload is ignored.
-- Storage path: `drawings/<drawing_id>/v<n>/<original filename>`.
+- Storage path: `files/<file_id>/v<n>/<original filename>`.
 
 ### Permissions
-- Authenticated, role with `can_work_on_drawings` (admin, member). `billing_admin` → 403 [OBSERVED team page: billing admin cannot work on files].
+- Authenticated, role with `can_work_on_files` (admin, member). `billing_admin` → 403 [OBSERVED team page: billing admin cannot work on files].
 - `drive_id` must be the requester's team drive or their own personal drive; otherwise 404.
-- `GET` on a drawing in a drive the user can't see → 404. Drawings with `deleted_at` set → 404 on this endpoint.
+- `GET` on a drawing in a drive the user can't see → 404. ReviewFiles with `deleted_at` set → 404 on this endpoint.
 
 ## Acceptance criteria
 1. Given a member, when they POST a valid 1-page PDF without `name`, then they get 201, `name` equals the filename without extension, `kind` is `drawing`, one version with `version_number` 1 and `page_count` 1.
@@ -84,9 +84,9 @@ VERSION: `id, version_number, file, dxf_file, step_file, glb_file, glb_status, g
 ## Agent hints
 1. Write TC-030-01..10 in `backend/files/tests/test_upload.py` using `APIClient`, factories from `teams` (US-020) and the fixtures folder. Run; they fail (404 route).
 2. Create the `files` app; add models and a migration (`uv run python manage.py makemigrations files`).
-3. Put validation + creation in `files/services.py::create_drawing_from_upload(user, uploaded_file, name, drive_id)`; count pages with `pypdfium2.PdfDocument(path)`.
-4. `files/serializers.py`: `VersionSerializer`, `DrawingSerializer` (nested `versions`, `latest_version`, `location`).
-5. `files/views.py`: a `DrawingViewSet` with `create` and `retrieve` only; register in `files/urls.py`; include under `/api/` in `config/urls.py`.
+3. Put validation + creation in `files/services.py::create_file_from_upload(user, uploaded_file, name, drive_id)`; count pages with `pypdfium2.PdfDocument(path)`.
+4. `files/serializers.py`: `VersionSerializer`, `ReviewFileSerializer` (nested `versions`, `latest_version`, `location`).
+5. `files/views.py`: a `ReviewFileViewSet` with `create` and `retrieve` only; register in `files/urls.py`; include under `/api/` in `config/urls.py`.
 - Files: `backend/files/models.py`, `services.py`, `serializers.py`, `views.py`, `urls.py` (+ migration, tests, `tests/fixtures/sample.pdf`, `sample-3page.pdf` if missing).
 - Pattern to copy: the `accounts` app from US-010; team scoping helpers from `teams/permissions.py` (US-021).
 - Avoid: trusting the browser MIME type; returning S3-style URLs; computing comment counts here; adding list/update/delete actions.
@@ -96,12 +96,12 @@ VERSION: `id, version_number, file, dxf_file, step_file, glb_file, glb_status, g
 - Stop and log a question if `teams.Drive` or the permissions module doesn't exist yet (dependency not done).
 
 ## Dependencies
-- Stories: US-020 (drives, memberships), US-021 if available for permissions (else implement `can_work_on_drawings` check via membership role only).
+- Stories: US-020 (drives, memberships), US-021 if available for permissions (else implement `can_work_on_files` check via membership role only).
 - Data or decisions: OQ-15 (limits, provisional default).
 
 ## Context pack
 - this story file
-- plan/01-architecture/data-model.md (Drawing, Version)
+- plan/01-architecture/data-model.md (ReviewFile, Version)
 - plan/01-architecture/api-catalogue.md (Files and versions)
 - plan/01-architecture/architecture.md §4.1, §6
 - backend/accounts/ (pattern), backend/teams/models.py

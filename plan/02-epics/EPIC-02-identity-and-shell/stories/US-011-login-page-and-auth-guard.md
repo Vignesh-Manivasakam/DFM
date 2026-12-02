@@ -20,13 +20,13 @@ As a user, I want a login page, and to be sent there when my session is missing,
 ### Hooks `frontend/src/api/useAuth.ts`
 `useMe()` (key `["me"]`, `retry: false`), `useLogin()`, `useLogout()` (on success: clear the query cache, go to `/login`). App start calls `GET /api/auth/csrf/` once.
 ### UI
-- Route `/login`: email, password, "Log in" button. Loading: spinner, button disabled. Error: the `detail` text inline. Success: go to `?next=` or `/drawings`.
+- Route `/login`: email, password, "Log in" button. Loading: spinner, button disabled. Error: the `detail` text inline. Success: go to `?next=` or `/files`.
 - `RequireAuth` wrapper: while `useMe` loads, show a centred loader; on 403, redirect to `/login?next=<current path>`.
 - Strings in `features/auth/strings.ts`.
 
 ## Acceptance criteria
-1. Given no session, when I open `/drawings`, then I land on `/login?next=%2Fdrawings`.
-2. Given correct credentials, when I submit, then I am taken to `/drawings`.
+1. Given no session, when I open `/files`, then I land on `/login?next=%2Ffiles`.
+2. Given correct credentials, when I submit, then I am taken to `/files`.
 3. Given wrong credentials, then the server's message shows and the fields keep their values.
 4. Every unsafe request carries `X-CSRFToken` equal to the cookie value.
 5. Logout clears cached data and returns to `/login`.
@@ -41,10 +41,10 @@ Shell layout (US-012), SSO button (US-014), password reset.
 | TC-011-02 | unit | GET request | no CSRF header |
 | TC-011-03 | unit | 400 `{"detail":"x"}` | ApiError(400, "x") |
 | TC-011-04 | unit | 400 `{"email":["bad"]}` | detail "bad" |
-| TC-011-05 | component | MSW me → 403, render `/drawings` | redirected to `/login?next=/drawings` |
+| TC-011-05 | component | MSW me → 403, render `/files` | redirected to `/login?next=/files` |
 | TC-011-06 | component | login success (MSW) | navigates to `next` |
 | TC-011-07 | component | login 400 | error shown |
-| TC-011-08 | e2e | seeded user logs in, then out | lands on /drawings, then /login |
+| TC-011-08 | e2e | seeded user logs in, then out | lands on /files, then /login |
 
 ## Agent hints
 1. Write tests first: `src/api/client.test.ts`, `src/features/auth/LoginPage.test.tsx`.

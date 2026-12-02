@@ -9,10 +9,10 @@ As a file owner, I want to give specific teammates access to a file in my person
 ## Evidence
 | Requirement | Source | Basis | Confidence |
 |---|---|---|---|
-| Drawing has `access_list` (1 entry, the owner) and `past_reviewers` | EV `authenticated_drawing_detail.json` | OBSERVED (field names only) | High for existence, Unknown for shape |
+| ReviewFile has `access_list` (1 entry, the owner) and `past_reviewers` | EV `authenticated_drawing_detail.json` | OBSERVED (field names only) | High for existence, Unknown for shape |
 | Per-user role on a file: `my_role: "owner"` | EV drawings list (draft row), E §2.5 | OBSERVED | Medium |
 | Drives expose `role`, `external`, `externals` | EV query cache `drives` | OBSERVED | Medium |
-| "Shared" entry in the left rail; `shared_with_me` lists for drawings, packages, binders, documents | EV screenshot `authenticated_team_view.png`; EV perf entries `/api/drawings/shared_with_me/` | OBSERVED (empty lists only) | Medium |
+| "Shared" entry in the left rail; `shared_with_me` lists for drawings, packages, binders, documents | EV screenshot `authenticated_team_view.png`; EV perf entries `/api/files/shared_with_me/` | OBSERVED (empty lists only) | Medium |
 | Share dialog options, roles that can be granted, notifications | none | UNKNOWN | — |
 
 ## Detailed requirements
@@ -24,7 +24,7 @@ Not specifiable yet. Known constraints that the final story must keep:
 ## Capture steps (gap G10, from `docs/replica-plan.md` §5.1)
 1. Open `bracket-weldment` in the viewer. Click the "add person" icon next to "Reviewers" (seen in `authenticated_drawing_viewer_detailed.png`). Screenshot every option in the dialog.
 2. Start a HAR (DevTools → Network → Preserve log, Fetch/XHR). Add a person by email if the trial allows it, change their role, remove them. Save the HAR as `G10-share-dialog.har`.
-3. Reload the drawing; copy the full `GET /api/drawings/{id}/` response. Note the shape of `access_list` entries.
+3. Reload the drawing; copy the full `GET /api/files/{id}/` response. Note the shape of `access_list` entries.
 4. Open the left-rail "Shared" item. Screenshot the empty state and save its HAR.
 5. Move a file between "My drive" and the team drive (if possible). Record the request.
 6. Redact cookies and CSRF headers before saving to `evidence/captures/G10/`.
@@ -50,5 +50,5 @@ Link sharing and guests (US-121). Folder-level sharing (unknown; separate story 
 
 ## Context pack
 - this story file
-- plan/01-architecture/data-model.md (Drawing, Drive)
+- plan/01-architecture/data-model.md (ReviewFile, Drive)
 - docs/replica-plan.md §5.0 and §5.1 G10

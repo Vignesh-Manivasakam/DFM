@@ -29,7 +29,7 @@ Form: First name, Last name, Language (select, English only), switch "Email me w
 1. Given I open `/settings/profile`, then the form shows my current values.
 2. When I change my first name and save, then `me` updates and the avatar initial changes.
 3. Given a 151-character last name, then the API returns 400 and the form shows the error.
-4. The nav shows the groups above, and "Back to files" goes to `/drawings`.
+4. The nav shows the groups above, and "Back to files" goes to `/files`.
 5. A PATCH containing `email` returns 400.
 
 ## Out of scope

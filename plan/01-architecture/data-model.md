@@ -10,8 +10,8 @@ All primary keys are UUIDs (O: every captured id is a UUID) except `User.id`, wh
 Team 1─* Membership *─1 User
 Team 1─* Drive (kind: team | personal)       User 1─1 personal Drive
 Drive 1─* Folder (tree via parent)
-Drive/Folder 1─* Drawing (kind: drawing | model)
-Drawing 1─* Version 1─* Comment 1─* Reply
+Drive/Folder 1─* ReviewFile (kind: drawing | model)
+ReviewFile 1─* Version 1─* Comment 1─* Reply
                      │        └─* Reaction (on comment or reply)
                      ├─* AIReviewRun ──* Comment(source=ai)
                      ├─* ReviewDecision
@@ -57,7 +57,7 @@ Constraint: one team per user in v1 (I: `user.team` is a single object, EV; A fo
 | team, user | FK | O |
 | role | enum `admin` \| `member` \| `billing_admin` | O (team page text: ADMIN, MEMBER, BILLING ADMIN with permissions, EV `authenticated_settings_all_tabs.json`) |
 | created_at | datetime | O |
-| can_manage_team, can_manage_billing, can_work_on_drawings | computed from role | O (field names EV; mapping from team page text) |
+| can_manage_team, can_manage_billing, can_work_on_files | computed from role | O (field names EV; mapping from team page text) |
 Rules (O, team page): admin = manage team + billing + work on files; member = work on files only; billing_admin = billing only, **cannot work on files**. A team must keep at least one admin (I from `cannot_leave_reason: "SOLO_USER"`).
 
 ### Invite (A for the internal version)
@@ -76,7 +76,7 @@ Rules (O, team page): admin = manage team + billing + work on files; member = wo
 ### Folder
 `id, drive, parent (nullable), name, created_by, created_at`. Basis: O `folder_id`, `folder_name`, `/api/folders/` query keys (`children`, `detail`, `access`); tree shape I; fields A.
 
-### Drawing (the "file" record; `files`)
+### ReviewFile (the "file" record; `files`)
 | Field | Type | Basis |
 |---|---|---|
 | id | uuid | O |
@@ -95,7 +95,7 @@ Excluded in v1: `slug`, `from_upload_request_*`, `submitted_by`, `binder_*`, `sh
 | Field | Type | Basis |
 |---|---|---|
 | id | uuid | O |
-| drawing | FK | O |
+| review_file | FK | O |
 | version_number | int, unique per drawing, starts at 1 | O |
 | file | original PDF (or PDF converted from DXF) | O |
 | dxf_file, step_file, glb_file | file, nullable | O (EV) |
@@ -113,7 +113,7 @@ Excluded in v1: `slug`, `from_upload_request_*`, `submitted_by`, `binder_*`, `sh
 | Field | Type | Basis |
 |---|---|---|
 | id | uuid | O |
-| drawing_version | FK Version | O |
+| file_version | FK Version | O |
 | page | int ≥1 (null for 3D) | O |
 | x_percent, y_percent | decimal 0–100 (null for 3D) | O |
 | shape | `pin` \| `cloud` | O |
@@ -146,7 +146,7 @@ Constraints: `x_percent`, `y_percent` within [0,100]; cloud needs width/height >
 | Field | Type | Basis |
 |---|---|---|
 | id | uuid | O |
-| drawing_version | FK; nullable only for `kind=profile_draft` (US-083) | O / A |
+| file_version | FK; nullable only for `kind=profile_draft` (US-083) | O / A |
 | kind | `drawing_review` \| `model_review` \| `assistant_reply` \| `profile_draft` | A (needed for the shared run table) |
 | status | pending \| running \| completed \| failed | O |
 | review_profile | FK nullable; `review_profile_name`, `custom_instructions` snapshots | O |
@@ -166,7 +166,7 @@ Finding (inside `results.findings[]`): `page, issue, x_percent, y_percent, comme
 `recommendation`: `approve` \| `request_changes` (O P3 §2.3, §2.6); `comment` A as fallback.
 
 ### ReviewDecision (`reviews`)
-`id, drawing_version, decision (approve|request_changes|comment), comment (text), is_ai, ai_recommendation, ai_review_run, created_by, created_at, replies, reactions`. Basis: O (EV `reviews` query: `decision: "comment"`, `is_ai: true`, `ai_recommendation: "request_changes"`). `approve` and `request_changes` as human decisions: I from `ai_recommendation` values and `review_status` on Version.
+`id, file_version, decision (approve|request_changes|comment), comment (text), is_ai, ai_recommendation, ai_review_run, created_by, created_at, replies, reactions`. Basis: O (EV `reviews` query: `decision: "comment"`, `is_ai: true`, `ai_recommendation: "request_changes"`). `approve` and `request_changes` as human decisions: I from `ai_recommendation` values and `review_status` on Version.
 
 ### ReviewRequest — BLOCKED-BY-DATA
 O: endpoint `GET /api/reviews/requests/?version=` returns `[]` (EV). Fields unknown.
@@ -191,7 +191,7 @@ O: settings page text ("Lists your reviewers tick off on a version. Pick one whe
 | Field | Basis |
 |---|---|
 | id, team, type (`usage` \| `reset`), date | O (P3 §3, EV) |
-| user, drawing name snapshot, version_number | O (`user_name`, `drawing_name`, `version_number`) |
+| user, drawing name snapshot, version_number | O (`user_name`, `file_name`, `version_number`) |
 | credits | O |
 | period_usage | O (meaning partly unclear; we store the running total for the period, I) |
 | run (FK AIReviewRun) | A |

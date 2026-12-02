@@ -2,7 +2,7 @@
 Product: A (header and version switcher shared with B)
 
 ## Goal
-Open a drawing at `/drawing/:id` and see its PDF pages sharply at any zoom, with an overlay layer that places pins and clouds by percentage coordinates.
+Open a drawing at `/files/:id` and see its PDF pages sharply at any zoom, with an overlay layer that places pins and clouds by percentage coordinates.
 
 ## Scope
 In: pdf.js page rendering, page navigation, zoom/fit, viewer header with version switcher, percent overlay component (pins and clouds), title-block readout (blocked).

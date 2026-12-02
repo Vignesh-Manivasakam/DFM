@@ -32,16 +32,16 @@ Conventions (DR-17): JSON, trailing slash, session cookie + `X-CSRFToken` header
 ## Files and versions
 | Method | Path | Purpose | Basis | Story |
 |---|---|---|---|---|
-| GET | `/api/drawings/?drive=&folder=&search=&kind=&status=&sort=last_updated&page=1` | file list (paginated) | O path + `sort`, `page` (EV); `search`, `status`, `folder`, `drive` (P2 §2.2); `kind` A | US-032 |
-| POST | `/api/drawings/` | multipart `name, file, drive_id?, folder_id?` → 201 drawing | O (P3 §2.1) | US-030 |
-| GET | `/api/drawings/{id}/` | drawing with `versions[]`, `latest_version`, `location` | O (EV drawing detail) | US-030 |
-| PATCH | `/api/drawings/{id}/` | `{name?, folder_id?}` | O rename (P1 §2.9 #4); move A | US-035 |
-| DELETE | `/api/drawings/{id}/` | move to trash (204) | I (P2 §2.2 trash exists) | US-035 |
-| GET | `/api/drawings/trash/` | trashed files | O path (P2 §2.2) | US-035 |
-| POST | `/api/drawings/restore/` | `{ids:[...]}` | O (P2 §2.2) | US-035 |
-| POST | `/api/drawings/permanent-delete/` | `{ids:[...]}` | O (P2 §2.2) | US-035 |
-| POST | `/api/drawings/{id}/upload_version/` | multipart `file` → new version | O path (P2 §2.2) | US-036 |
-| POST | `/api/drawings/upload-zip/` | multipart zip | O path (P2 §2.2) | US-039 (BD) |
+| GET | `/api/files/?drive=&folder=&search=&kind=&status=&sort=last_updated&page=1` | file list (paginated) | O path + `sort`, `page` (EV); `search`, `status`, `folder`, `drive` (P2 §2.2); `kind` A | US-032 |
+| POST | `/api/files/` | multipart `name, file, drive_id?, folder_id?` → 201 drawing | O (P3 §2.1) | US-030 |
+| GET | `/api/files/{id}/` | drawing with `versions[]`, `latest_version`, `location` | O (EV drawing detail) | US-030 |
+| PATCH | `/api/files/{id}/` | `{name?, folder_id?}` | O rename (P1 §2.9 #4); move A | US-035 |
+| DELETE | `/api/files/{id}/` | move to trash (204) | I (P2 §2.2 trash exists) | US-035 |
+| GET | `/api/files/trash/` | trashed files | O path (P2 §2.2) | US-035 |
+| POST | `/api/files/restore/` | `{ids:[...]}` | O (P2 §2.2) | US-035 |
+| POST | `/api/files/permanent-delete/` | `{ids:[...]}` | O (P2 §2.2) | US-035 |
+| POST | `/api/files/{id}/upload_version/` | multipart `file` → new version | O path (P2 §2.2) | US-036 |
+| POST | `/api/files/upload-zip/` | multipart zip | O path (P2 §2.2) | US-039 (BD) |
 | GET | `/api/versions/{id}/file/` | viewable PDF (original or converted from DXF) | A (replaces signed S3 URLs, DR-07) | US-038 |
 | GET | `/api/versions/{id}/original/` | original upload (PDF/DXF/STEP) | I (P1 §2.9 #8–9) | US-038 |
 | GET | `/api/versions/{id}/annotated-pdf/` | PDF with numbered pins + comment table | I (P1 §2.9 #10, per drawing there) | US-059 |

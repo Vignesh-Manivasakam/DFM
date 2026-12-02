@@ -11,7 +11,7 @@ As an engineer, I want to group a 3D model with its drawings into one package wi
 |---|---|---|---|
 | `GET /api/packages/` list item fields: `id, name, folder_id, file_count, approved_files, can_approve, revision_number, draft_count, decision, created_by, updated_at` | EV `authenticated_packages_state.json` | OBSERVED | High |
 | File list row shows "1 file · 0/1 approved · 1 draft" with a stack icon | EV `authenticated_team_view.png` | OBSERVED | High |
-| Drawing has `package_id`, `package_name`, `package_role` | EV drawing detail | OBSERVED (null values only) | Medium |
+| ReviewFile has `package_id`, `package_name`, `package_role` | EV drawing detail | OBSERVED (null values only) | Medium |
 | Route `/packages/:id` exists | E §1.2 (router paths) | OBSERVED via report, no raw page capture | Low |
 | A STEP upload produced a package containing the model (the user's 3D model sits in package `bb996a12-...`) | E §1.4 | INFERRED (report narrative) | Low |
 | Create, publish, supplier review payloads | P2 §2.10 | OBSERVED (bundle) but payloads doubtful | Low |

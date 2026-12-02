@@ -12,21 +12,21 @@ As a user, I want to switch between the team drive and my personal drive, so tha
 | Left rail Team / My drive; list title is the drive name ("a") with a dropdown chevron | EV `authenticated_team_view.png` | OBSERVED | High |
 | Drives `team` and `personal` | EV query `drives` | OBSERVED | High |
 | `?drive=<id>` on the dashboard | E §1.2 | INFERRED | Medium |
-| Drawing `location.drive {id, kind, name}` | EV drawing detail | OBSERVED | High |
+| ReviewFile `location.drive {id, kind, name}` | EV drawing detail | OBSERVED | High |
 
 ## Detailed requirements
-- `/drawings?drive=team` and `?drive=personal` resolve to the drive ids from `GET /api/drives/` (US-020); no `drive` param = team drive.
+- `/files?drive=team` and `?drive=personal` resolve to the drive ids from `GET /api/drives/` (US-020); no `drive` param = team drive.
 - The list title shows the drive name ("My drive" for personal).
 - Uploads (US-031) and new folders (US-033) go to the current drive; the upload request sends `drive_id`.
-- `POST /api/drawings/` accepts `drive_id`; it must be one of the user's drives (team drive, or own personal drive) else 404.
-- Drawing detail includes `location: {"drive": {"id","kind","name"}, "folder": null|{"id","name"}}` (OBSERVED shape for drive; folder ASSUMED).
+- `POST /api/files/` accepts `drive_id`; it must be one of the user's drives (team drive, or own personal drive) else 404.
+- ReviewFile detail includes `location: {"drive": {"id","kind","name"}, "folder": null|{"id","name"}}` (OBSERVED shape for drive; folder ASSUMED).
 - Personal drive files are visible only to their owner, also through detail endpoints (404 for others, including admins) [ASSUMED].
 
 ## Acceptance criteria
 1. Clicking "My drive" lists only my personal files and the title reads "My drive".
 2. Uploading while in My drive creates the file in my personal drive.
 3. A teammate (even admin) gets 404 for my personal file detail.
-4. Drawing detail shows `location.drive.kind`.
+4. ReviewFile detail shows `location.drive.kind`.
 
 ## Out of scope
 Moving files between drives; sharing personal files.

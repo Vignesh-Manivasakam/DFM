@@ -5,7 +5,7 @@ Product: B
 View converted models in the browser (orbit, view cube, home), highlight faces on hover and click, create comments anchored to faces, and show 3D pins that fade when hidden behind geometry. Uses the same comments sidebar as 2D.
 
 ## Scope
-In: R3F viewer at `/drawing/:id` for `kind=model`; face picking through `faces.json`; 3D comment creation with `anchor`; pins with occlusion fade; sidebar sync; showing 3D AI findings (blocked).
+In: R3F viewer at `/files/:id` for `kind=model`; face picking through `faces.json`; 3D comment creation with `anchor`; pins with occlusion fade; sidebar sync; showing 3D AI findings (blocked).
 Out: section views, measurements, exploded views, PMI display.
 
 ## Stories (build order)

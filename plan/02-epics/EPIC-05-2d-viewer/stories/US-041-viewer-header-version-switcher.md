@@ -15,7 +15,7 @@ As a reviewer, I want to see where a file lives and switch between its versions,
 
 ## Detailed requirements
 `features/viewer/ViewerHeader.tsx` (shared by 2D and 3D):
-- Left: app icon (link to `/drawings`), breadcrumb `<drive name> / <file name>`, badge `V<n>` of the shown version.
+- Left: app icon (link to `/files`), breadcrumb `<drive name> / <file name>`, badge `V<n>` of the shown version.
 - Menus:
   - File: "Download original" (`/api/versions/<id>/original/`), "Download PDF" (2D only, `/file/`), "Download with comments" (US-059 adds; hidden until then), "Rename" (US-035 dialog).
   - Version: list of versions newest first ("V2 · 7 Nov 2026 · Vera M"), the current one checked; selecting sets `?version=<id>`; "Upload new version" (US-036).
