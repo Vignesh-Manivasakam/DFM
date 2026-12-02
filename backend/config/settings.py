@@ -170,6 +170,11 @@ REST_FRAMEWORK = {
     ],
 }
 
+# Session and CSRF cookie defaults for SPA session auth (US-010)
+SESSION_COOKIE_HTTPONLY = True
+SESSION_COOKIE_SAMESITE = "Lax"
+CSRF_COOKIE_SAMESITE = "Lax"
+
 # Domain & upload limits (in Megabytes)
 MAX_UPLOAD_MB_PDF = env.int("MAX_UPLOAD_MB_PDF", default=20)
 MAX_UPLOAD_MB_DXF = env.int("MAX_UPLOAD_MB_DXF", default=5)

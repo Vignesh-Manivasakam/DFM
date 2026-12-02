@@ -1,5 +1,5 @@
 # US-010 Session login, logout and current user API
-Epic: EPIC-02 Identity and shell / Product: both / Status: READY
+Epic: EPIC-02 Identity and shell / Product: both / Status: DONE (2026-12-02 — session auth API, CSRF, rate limit, and TC-010-01..09 passing)
 Suggested model tier: small-ok — standard Django session auth with DRF views.
 Size: S
 
