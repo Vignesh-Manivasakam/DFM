@@ -30,8 +30,8 @@ Sources: P1 `CLEARHANDOFF_REPLICATION_ARCHITECTURE_REPORT.md`, P2 `AUTHENTICATED
 | A-08 | Edit/delete allowed only for one's own comments and replies | US-056 | capture G2 step 3 with two users (needs 2 accounts) |
 | A-09 | The assistant's 👀 reaction is removed when the answer arrives | US-076 | capture G6 step 2 |
 | A-10 | Assistant question quota counted per user per period, default 20 | US-076 | capture G6 step 4 |
-| A-11 | 3D comment location stored in `anchor` as `{point, normal, face, part, camera}` | US-112 | capture G7 step 3 |
-| A-12 | 3D finding = comment with `anchor.face_ids` | US-103 | capture G7 step 5 |
+| A-11 | 3D comment location stored in `anchor` as `{target: {part_index, face_index}, extra_faces, hit_point, hit_normal, view: {eye, look_at}}` | US-112 | internal schema |
+| A-12 | 3D finding = comment with `anchor.target` and `anchor.extra_faces` | US-103, US-114 | internal schema |
 | A-13 | One mesh per part + face map file (not per-face meshes) | US-101, US-110 | spike US-142 |
 | A-14 | Trash keeps files until permanently deleted | US-035 | OQ-14 |
 | A-15 | Folders: tree per drive, delete only when empty | US-033 | capture G1 (folder kebab menu) |
@@ -48,11 +48,11 @@ Gap IDs refer to `docs/replica-plan.md` §5 (capture steps there and in `plan/03
 | Gap | Missing | Blocks | Priority |
 |---|---|---|---|
 | G7 | Full 3D review status response; 3D finding/comment JSON; main viewer GLB | US-103, US-114 (also confirms US-112) | **P0 for Product B** |
-| G3 | Failed run, light depth, cache hit, version-2 carry-over, readout data | US-043, US-058, US-077, US-124 | P1 |
+| G3 | Failed run, `quick` review mode, cache hit, version-2 carry-over, readout data | US-043, US-058, US-077 (`READY`), US-124 (`DN`) | P1 |
 | G2 | Write requests: create pin/cloud, feedback body, react, dismiss payloads | none blocked, but US-051–US-057, US-074 rely on INFERRED bodies | P1 |
-| G10 | Share dialog, guest view | US-120, US-121 | P1 if sharing is wanted |
-| G11 | Packages, binders, review requests flows | US-091, US-122, US-123 | P2 |
-| G4 | ZIP upload; >10-page split; oversize/wrong-type errors | US-039, US-123 | P2 |
+| G10 | Share dialog, guest view | US-120 (`READY`, D-30), US-121 (`OUT-OF-SCOPE`) | P1 |
+| G11 | Packages, sheet sets, review requests flows | US-091, US-122, US-123 (`READY`) | P2 |
+| G4 | ZIP upload; >10-page split; oversize/wrong-type errors | US-039 (`DN`), US-123 (`READY`) | P2 |
 | G5 | Reference citation display | US-085 | P2 |
 | G13 | Notification emails | US-094 | P2 |
 | G8, G9 | Autodraft and editor operations | EPIC-16 | only if OQ-09 = in scope |

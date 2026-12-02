@@ -18,14 +18,14 @@ As an engineer, I want to start an AI review and follow its progress, so that I 
 
 ## Detailed requirements
 ### Data (app `ai`)
-`AIRun` with the fields in data-model.md: `id, file_version FK, kind (drawing_review|model_review|assistant_reply|profile_draft), status, review_profile FK null, review_profile_name, custom_instructions, depth (default "deep"), reference_document_names [], prior_ai_findings_in_context false, results JSON null, ai_model, model_label, cache_hit false, created_by, created_at, started_at, completed_at, error "", tokens_in, tokens_out, duration_ms, usage_units`.
+`AIRun` with the fields in data-model.md: `id, file_version FK, kind (drawing_review|model_review|assistant_reply|profile_draft), status, review_profile FK null, review_profile_name, custom_instructions, review_mode (default "thorough"), reference_document_names [], prior_ai_findings_in_context false, results JSON null, ai_model, model_label, cache_hit false, created_by, created_at, started_at, completed_at, error "", tokens_in, tokens_out, duration_ms, usage_units`.
 ### Handlers
 `ai/handlers.py`: `HANDLERS: dict[kind, callable(run) -> dict]`. This story registers `drawing_review` with a placeholder handler that calls `get_provider("drawing_review").complete_json(...)` with a fixed prompt and returns `{"summary","recommendation","findings":[]}` from the provider data. US-071 replaces it; US-103 adds `model_review`.
 ### Service `ai/services.py`
-- `start_review(version, user, review_profile_id=None, custom_instructions=None, depth="deep") -> AIRun`: validates (see API), snapshots profile name and instructions, sets `usage_units = settings.AI_USAGE_UNITS[kind][depth]` (default `{"drawing_review":{"deep":10}}`), creates a run (`pending`), calls the usage hook (US-061; no-op until then), enqueues `ai.tasks.execute_run(run_id)` on queue `ai` (or `gpu` if the feature's provider is `local`).
+- `start_review(version, user, review_profile_id=None, custom_instructions=None, review_mode="thorough") -> AIRun`: validates (see API), snapshots profile name and instructions, sets `usage_units = settings.AI_USAGE_UNITS[kind][review_mode]` (default `{"drawing_review":{"thorough":10}}`, starting value chosen by us, tunable), creates a run (`pending`), calls the usage hook (US-061; no-op until then), enqueues `ai.tasks.execute_run(run_id)` on queue `ai` (or `gpu` if the feature's provider is `local`).
 - Task `execute_run`: `running` + `started_at` → handler → on success store `results`, tokens, model, `completed`, `completed_at`; on `AIProviderError` or any exception → `failed`, `error` = safe message (exceptions other than `AIProviderError` → "The review failed. Please try again."). Celery `soft_time_limit=600`. A run already `completed`/`failed` is never re-executed.
 ### API
-- `POST /api/versions/<id>/ai-runs/` body `{review_profile_id?, custom_instructions? (≤5000), depth?}` → 201 with the observed trigger shape (+ `kind`). Errors: version still converting (`pdf_status` or `glb_status` pending/running) → 409; `depth` other than `deep` → 400 until US-077; profile from another team or wrong `file_kind` → 400; another run of the same kind `pending|running` on the version → 409 `{"detail":"A review is already running."}`. billing_admin → 403; other team → 404.
+- `POST /api/versions/<id>/ai-runs/` body `{review_profile_id?, custom_instructions? (≤5000), review_mode?}` → 201 with the trigger shape (+ `kind`). Errors: version still converting (`pdf_status` or `glb_status` pending/running) → 409; `review_mode` other than `"thorough"` → 400 until US-077; profile from another team or wrong `file_kind` → 400; another run of the same kind `pending|running` on the version → 409 `{"detail":"A review is already running."}`. billing_admin → 403; other team → 404.
 - `GET /api/ai-runs/<id>/` → observed status shape; `ai_model` = provider model name, `model_label` = `settings.AI_MODEL_LABEL` (default `"1.0"`), `remaining_units` = null until US-062; `error` included when failed.
 - ReviewFile detail (US-030 serializer) gains `ai_review_runs[]` with the observed summary fields (`findings_count` = `len(results.findings)`), newest first; `has_successful_ai_review` = any completed `drawing_review`/`model_review` run.
 
@@ -48,7 +48,7 @@ Prompt and findings materialisation (US-071, US-072); UI (US-073); usage events 
 | TC-060-03 | integration | handler raises ValueError | failed, generic error |
 | TC-060-04 | integration | second POST while pending | 409 |
 | TC-060-05 | integration | converting version | 409 |
-| TC-060-06 | integration | `depth: "light"` | 400 |
+| TC-060-06 | integration | `review_mode: "quick"` | 400 |
 | TC-060-07 | integration | profile of another team | 400 |
 | TC-060-08 | integration | other team / billing_admin | 404 / 403 |
 | TC-060-09 | unit | `execute_run` on completed run | no-op |

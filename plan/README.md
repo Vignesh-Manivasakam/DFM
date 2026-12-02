@@ -26,7 +26,7 @@ Planning output of Phase 2 (2026-11-07). Foundation (`EPIC-01`, `US-001..007`) i
 ```
 
 ## Status at a glance
-- 16 epics, 97 stories: **7 DONE**, **76 READY**, **10 BLOCKED-BY-DATA**, **3 DECISION-NEEDED**, **1 OUT-OF-SCOPE**.
+- 16 epics, 97 stories: **7 DONE**, **86 READY**, **0 BLOCKED-BY-DATA**, **3 DECISION-NEEDED**, **1 OUT-OF-SCOPE**.
 - First milestones: M1 login and shell (US-013) → M2 view a PDF (US-040) → M3 manual 2D review (US-055) → M4 AI review end to end (US-073) → M5 3D view and face comments (US-113).
 
 ## How to pick up a story

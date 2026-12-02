@@ -88,8 +88,9 @@ Rules (O, team page): admin = manage team + billing + work on files; member = wo
 | share_token | uuid | O (sharing itself is blocked, EPIC-13) |
 | link_sharing_enabled | bool, default false | O |
 | deleted_at | datetime null (trash) | I (P2 §2.2 trash/restore endpoints) |
-| package (nullable) | FK | O field `package_id` (EV); entity blocked |
-Excluded in v1: `slug`, `from_upload_request_*`, `submitted_by`, `binder_*`, `sheet_number`, `model_review_quotes`, `is_example`, `source_document_id`, `has_staged` (O, but their features are out of v1 or blocked).
+| package (nullable) | FK ReleasePackage | O field `package_id` (EV); US-122 |
+| sheet_set (nullable), sheet_number | FK SheetSet, int nullable | US-123 |
+Excluded in v1: `slug`, `from_upload_request_*`, `submitted_by`, `model_review_quotes`, `is_example`, `source_document_id`, `has_staged` (O, but their features are out of v1 or blocked).
 
 ### Version
 | Field | Type | Basis |
@@ -118,7 +119,7 @@ Excluded in v1: `slug`, `from_upload_request_*`, `submitted_by`, `binder_*`, `sh
 | x_percent, y_percent | decimal 0–100 (null for 3D) | O |
 | shape | `pin` \| `cloud` | O |
 | width_percent, height_percent | decimal, nullable (cloud only) | O |
-| anchor | JSONB, nullable — 3D: `{point:[x,y,z], normal:[x,y,z], face:"face-N", part, camera:{position,target}}` | O field exists (null in 2D, EV); content I from P1 §3.7 (Medium) |
+| anchor | JSONB, nullable — 3D: `{target:{part_index, face_index}, extra_faces:[{part_index, face_index}], hit_point:[x,y,z], hit_normal:[nx,ny,nz], view:{eye, look_at}\|null}` | O field exists (null in 2D, EV); schema A (US-112, US-103) |
 | text | str | O |
 | status | `open` \| `resolved` \| `dismissed` | O enum (P1 §2.9); `open`/`resolved` seen live (EV) |
 | source | `user` \| `ai` | O (P1 §2.9; EV `source: "ai"`) |
@@ -150,7 +151,7 @@ Constraints: `x_percent`, `y_percent` within [0,100]; cloud needs width/height >
 | kind | `drawing_review` \| `model_review` \| `assistant_reply` \| `profile_draft` | A (needed for the shared run table) |
 | status | pending \| running \| completed \| failed | O |
 | review_profile | FK nullable; `review_profile_name`, `custom_instructions` snapshots | O |
-| depth | `deep` (only value in v1) \| `light` | O (`light` blocked, US-077) |
+| review_mode | `thorough` (default) \| `quick` | A (internal rename; `quick` specified in US-077) |
 | reference_document_names | JSON list | O |
 | prior_ai_findings_in_context | bool | O field (EV); meaning I: earlier AI findings were given to the model |
 | results | JSONB `{summary, recommendation, findings[]}` | O (P3 §2.3) |
@@ -162,14 +163,14 @@ Constraints: `x_percent`, `y_percent` within [0,100]; cloud needs width/height >
 | tokens_in, tokens_out, duration_ms | int | A (cost tracking) |
 | usage_units | int | O |
 
-Finding (inside `results.findings[]`): `page, issue, x_percent, y_percent, comment_id, confidence (High|Medium|Low), suggested_fix, from_analyzers[]` (O P3 §2.3). For 3D: `face_ids[]` instead of page/x/y (A, blocked on capture G7).
+Finding (inside `results.findings[]`): `page, issue, x_percent, y_percent, comment_id, confidence (High|Medium|Low), suggested_fix, from_analyzers[], citation?` (O P3 §2.3; optional `citation` US-085). Optional `results.title_block[]` (`{key, label, value, page, bbox_percent}`, US-043). For 3D: `{issue, suggested_fix, confidence, check_type, measured_mm?, threshold_mm?, face_ids[]}` (`US-103`).
 `recommendation`: `approve` \| `request_changes` (O P3 §2.3, §2.6); `comment` A as fallback.
 
 ### ReviewDecision (`reviews`)
 `id, file_version, decision (approve|request_changes|comment), comment (text), is_ai, ai_recommendation, ai_review_run, created_by, created_at, replies, reactions`. Basis: O (EV `reviews` query: `decision: "comment"`, `is_ai: true`, `ai_recommendation: "request_changes"`). `approve` and `request_changes` as human decisions: I from `ai_recommendation` values and `review_status` on Version.
 
-### ReviewRequest — BLOCKED-BY-DATA
-O: endpoint `GET /api/reviews/requests/?version=` returns `[]` (EV). Fields unknown.
+### ReviewRequest (`reviews`, US-091)
+`id, file_version (FK Version), requested_by (FK User), reviewer (FK User), checklist (FK Checklist, nullable), status (pending|completed|cancelled), created_at, completed_at (nullable)`. Unique active `(file_version, reviewer)` for `pending` requests. Basis: O `GET /api/reviews/requests/?version=`; fields A.
 
 ### ReviewProfile (`profiles`)
 | Field | Basis |
@@ -181,8 +182,13 @@ O: endpoint `GET /api/reviews/requests/?version=` returns `[]` (EV). Fields unkn
 | created_by, updated_by, created_at, updated_at | O |
 Constraint: max 100 profiles per team (O `max_profiles: 100`).
 
-### ReferenceDocument
-`id, team, name, file (PDF ≤50 MB), uploaded_by, created_at, page_count, index_status`. Basis: O endpoint `/api/reference-documents/` and the 50 MB limit on screen (EV settings tabs); fields A. The "max 200 files" claim (E §1.2) has no raw evidence: treat it as A.
+### ReferenceDocument & ReferenceChunk (`profiles`, US-084, US-085)
+`ReferenceDocument(id, team, name, file (PDF ≤50 MB), uploaded_by, created_at, page_count, index_status: pending|running|completed|failed)`. `ReferenceChunk(id, document, page, chunk_index, content, embedding vector/JSONB)` (pgvector per `D-29`). Basis: O endpoint `/api/reference-documents/` and the 50 MB limit on screen (EV settings tabs); chunk schema A (`D-29`). The "max 200 files" claim (E §1.2) has no raw evidence: treat it as A.
+
+### Sharing & Containers (`files`, US-120, US-122, US-123)
+- `FileAccess(id, file FK ReviewFile, user FK User, role: commenter|editor, granted_by, created_at)`, unique `(file, user)` (same-team only per `D-30`).
+- `ReleasePackage(id, team, drive, folder nullable, name, revision_number, created_by, created_at, updated_at)` and `PackageItem(id, package, file FK ReviewFile, role: primary_model|drawing|supporting, pinned_model_version_id nullable, position)`.
+- `SheetSet(id, team, drive, folder nullable, name, original_file, created_by, created_at)` linking single-page `ReviewFile(sheet_set, sheet_number)` sheets when uploaded PDFs exceed `SHEET_SET_PAGE_THRESHOLD` (`10`, starting value chosen by us, tunable).
 
 ### Checklist, ChecklistItem, VersionChecklist, ChecklistItemState
 O: settings page text ("Lists your reviewers tick off on a version. Pick one when you ask for a review.", tabs Drawings / 3D CAD), endpoints `/api/checklists/`, `/api/versions/{id}/checklist/`, `/ticks/` (P2 §2.11, EV). Fields A: `Checklist(id, team, name, file_kind, items)`, `ChecklistItem(id, checklist, text, position)`, `ChecklistItemState(version, item, state: checked|unchecked|not_applicable, user, at)`.
@@ -200,4 +206,4 @@ O: settings page text ("Lists your reviewers tick off on a version. Pick one whe
 `team, period_start, period_end, monthly_limit_units (nullable = unlimited)`. Mirrors O `credits_summary` fields (`credits_included`, `credits_used`, `credits_remaining`, `current_period_start/end`).
 
 ## 3. Out of v1 (entities seen but not modelled)
-Package, Binder, BinderRevision, UploadRequest, DrawingDocument (editor), AutodraftProfile, MatingCheck, ApiKey, Subscription/Stripe objects. See `plan/00-overview/scope-and-goals.md`.
+SheetSetRevision (automatic sheet re-matching), UploadRequest, DrawingDocument (gated by `US-145` / `D-31`), AutodraftProfile, MatingCheck, ApiKey, Subscription/Stripe objects. See `plan/00-overview/scope-and-goals.md`.

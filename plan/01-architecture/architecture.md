@@ -68,7 +68,7 @@ SPA dropzone → `POST /api/files/` (multipart: `name`, `file`, optional `folder
 `POST /api/files/` with `.step/.stp` → `ReviewFile(kind="model")`, `Version.step_file`, `glb_status=pending` → enqueue `convert_step` → worker: OCP read → tessellate per face → write GLB + `faces.json` (triangle ranges per face) + `model_info` JSON → `glb_status=completed`. The viewer loads the GLB and `faces.json`, maps raycast `faceIndex` to `face-N` (DR-10).
 
 **4.5 Run a 3D AI review (B)**
-Same run lifecycle as 4.2, with `run_model_review`: geometry summary (US-102) → provider → findings reference `face-N` IDs → `Comment(source="ai", anchor={face_ids, point?})`.
+Same run lifecycle as 4.2, with `run_model_review`: geometry summary (US-102) → provider → findings map to valid face indices → `Comment(source="ai", anchor={target, extra_faces, hit_point, hit_normal, view})`.
 
 ## 5. Repository layout (target)
 

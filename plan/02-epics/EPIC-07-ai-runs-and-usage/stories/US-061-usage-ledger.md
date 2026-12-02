@@ -30,7 +30,7 @@ If a run fails, write a second `usage` event with negative credits (`-usage_unit
 Observed shape; events newest first, 50 per page (`events` + `next` page number) [ASSUMED paging]. `usage_summary`: `used_units` = period sum; `monthly_limit_units` and `remaining_units` = null when no quota (US-062); `overage_used` = 0. Allowed: admin, member, billing_admin (read). Team-scoped.
 
 ## Acceptance criteria
-1. Starting a deep review writes one usage event with `units: 10` and the file's name and version.
+1. Starting a thorough review writes one usage event with `units: 10` and the file's name and version.
 2. A failed run writes a refund event with `-10`.
 3. The first event in a new month is preceded by a reset event.
 4. `usage_summary.used_units` equals the sum of the current period.

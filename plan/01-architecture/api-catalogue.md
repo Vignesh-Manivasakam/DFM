@@ -40,7 +40,14 @@ Conventions (DR-17): JSON, trailing slash, session cookie + `X-CSRFToken` header
 | GET | `/api/files/trash/` | trashed files | O path (P2 §2.2) | US-035 |
 | POST | `/api/files/restore/` | `{ids:[...]}` | O (P2 §2.2) | US-035 |
 | POST | `/api/files/purge/` | `{ids:[...]}` | O (P2 §2.2) | US-035 |
-| POST | `/api/files/{id}/revisions/` | multipart `file` → new version | O path (P2 §2.2) | US-036 |
+| POST | `/api/files/{id}/revisions/` | multipart `file`, optional `resolved_comment_ids[]` → new version + comment carry-over | O path (P2 §2.2) + US-058 | US-036, US-058 |
+| POST | `/api/versions/{id}/triage/` | `{resolved_comment_ids[]}` resolve carried comments on prior version | A | US-058 |
+| POST | `/api/files/{id}/access/` | `{email, role: "commenter"\|"editor"}` grant personal-drive teammate access | A (`D-30`) | US-120 |
+| DELETE | `/api/files/{id}/access/{access_id}/` | revoke personal-drive teammate access | A (`D-30`) | US-120 |
+| GET | `/api/files/shared-with-me/` | paginated files shared with current user | O path | US-120 |
+| GET/POST | `/api/packages/` | list packages / create package (`{name, file_ids[], drive_id, folder_id?}`) | O list fields (EV) / A create | US-122 |
+| GET/PATCH | `/api/packages/{id}/` | package detail (`stale_model_warning`) / update items or bump revision | A | US-122 |
+| GET | `/api/sheet-sets/`, `/api/sheet-sets/{id}/`, `/api/sheet-sets/{id}/export/` | multi-sheet set list, detail (`approved_sheets`), combined PDF export | O prefix (P2 §2.9) / A internal routes & shapes | US-123 |
 | POST | `/api/files/bulk-upload/` | multipart zip | O path (P2 §2.2) | US-039 (BD) |
 | GET | `/api/versions/{id}/file/` | viewable PDF (original or converted from DXF) | A (replaces signed S3 URLs, DR-07) | US-038 |
 | GET | `/api/versions/{id}/original/` | original upload (PDF/DXF/STEP) | I (P1 §2.9 #8–9) | US-038 |
@@ -53,7 +60,7 @@ Conventions (DR-17): JSON, trailing slash, session cookie + `X-CSRFToken` header
 | Method | Path | Purpose | Basis | Story |
 |---|---|---|---|---|
 | GET | `/api/comments/?version={id}` | comments with nested `replies[]` and reactions | O (EV comment list) | US-050 |
-| POST | `/api/comments/` | `{version, page, x_percent, y_percent, shape, width_percent?, height_percent?, text}` or `{version, anchor, text}` for 3D | O fields (P2 §2.8, P1 §2.9); `anchor` I | US-051, US-052, US-112 |
+| POST | `/api/comments/` | `{version, page, x_percent, y_percent, shape, width_percent?, height_percent?, text}` or `{version, anchor: {target, extra_faces?, hit_point, hit_normal, view?}, text}` for 3D | O fields (P2 §2.8, P1 §2.9); `anchor` A | US-051, US-052, US-112 |
 | PATCH | `/api/comments/{id}/` | `{text?, x_percent?, y_percent?}` | O (P2 §2.8) + Study Delta pin drag | US-051, US-056 |
 | DELETE | `/api/comments/{id}/` | 204 | O (P2 §2.8) | US-056 |
 | POST | `/api/comments/{id}/resolve/` | → `status: resolved` | O (P3 §2.5) | US-055 |
@@ -68,7 +75,7 @@ Conventions (DR-17): JSON, trailing slash, session cookie + `X-CSRFToken` header
 ## AI runs, usage
 | Method | Path | Purpose | Basis | Story |
 |---|---|---|---|---|
-| POST | `/api/versions/{id}/ai-runs/` | `{review_profile_id?, custom_instructions?, depth?}` → 201 run | O (P3 §2.3; P2 §2.3) | US-060, US-073 |
+| POST | `/api/versions/{id}/ai-runs/` | `{review_profile_id?, custom_instructions?, review_mode?: "quick"\|"thorough", extract_title_block?}` → 201 run | O (P3 §2.3; P2 §2.3); `review_mode` A | US-060, US-073, US-043, US-077 |
 | GET | `/api/ai-runs/{id}/` | run with `status`, `results`, `usage_units` | O (P3 §2.3) | US-060 |
 | GET | `/api/team/usage/` | `{events[], usage_summary}` | O (P3 §3, EV) | US-061 |
 | GET/PUT | `/api/team/quota/` | `{monthly_limit_units}` per period | A | US-062 |
@@ -78,7 +85,8 @@ Conventions (DR-17): JSON, trailing slash, session cookie + `X-CSRFToken` header
 |---|---|---|---|---|
 | GET | `/api/reviews/?version={id}` | review decisions | O (EV query `reviews`) | US-072, US-090 |
 | POST | `/api/reviews/` | `{version, decision, comment}` | I (decision object shape, EV) | US-090 |
-| GET | `/api/reviews/requests/?version={id}` | review requests | O (returns `[]`, EV) | US-091 (BD) |
+| GET/POST | `/api/reviews/requests/` | `?version={id}` or `?assigned_to=me&status=pending` / `{version, reviewer_ids[], checklist_id?}` | O GET (`[]`, EV) / A POST | US-091 |
+| POST | `/api/reviews/requests/{id}/cancel/` | mark request `cancelled` | A | US-091 |
 | GET/POST | `/api/checklists/?file_kind=` | templates | O (P2 §2.11, EV) | US-092 |
 | PUT/DELETE | `/api/checklists/{id}/` | update / delete | O (P2 §2.11) | US-092 |
 | GET/PUT/DELETE | `/api/versions/{id}/checklist/` | attached checklist `{checklist_id}` | O (P2 §2.11) | US-093 |
@@ -108,4 +116,4 @@ Conventions (DR-17): JSON, trailing slash, session cookie + `X-CSRFToken` header
 | GET | `/api/drawing-documents/{id}/export-dxf/` *(also `export-svg/`, `export-pdf/`)* | export generated document | O paths (P2 §2.5) | US-163 |
 
 ## Not in v1 (paths observed, no story builds them)
-Public `/api/v1/*` with API keys; `/api/api-keys/`; `/api/subscription/*` (Stripe); `/api/binders/*`, `/api/packages/*` (BD stories only); `/api/mating-checks/*`; `/api/autodraft-profiles/`; `/api/upload-requests/`; `/api/analytics/pageview/`; internal eval endpoints.
+Public `/api/v1/*` with API keys; `/api/api-keys/`; `/api/subscription/*` (Stripe); `/api/mating-checks/*`; `/api/autodraft-profiles/`; `/api/upload-requests/`; `/api/analytics/pageview/`; internal eval endpoints.

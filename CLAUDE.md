@@ -93,6 +93,7 @@ Add to `plan/04-open-questions/open-questions.md` with the next `OQ-xx` number: 
 - Never put API keys, passwords or tokens in files. Use environment variables.
 - Don't access the live reference products. Live exploration is done by the human only.
 - Don't copy the vendor's names, logos, colours or prompt texts.
+- When implementing a story, choose field, route and UI names from the story's own requirement; do not read `evidence\` or the root reports to pick names.
 - Agents and CI must never open, read, list, search, or commit `evidence/auth_state.json` or `browser_profile/` (live session state).
 - Agents and CI must never run anything that makes network calls to `clearhandoff.com`, and must never run scripts under `research/`.
 

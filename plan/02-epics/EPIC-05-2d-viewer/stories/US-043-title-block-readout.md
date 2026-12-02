@@ -1,47 +1,43 @@
-# US-043 Title-block readout with hover highlight
-Epic: EPIC-05 2D viewer / Product: A / Status: BLOCKED-BY-DATA (G3)
-Suggested model tier: frontier-recommended — depends on AI extraction quality.
+# US-043 Title-block metadata extraction & hover highlight
+Epic: EPIC-05 2D viewer / Product: A / Status: READY
+Suggested model tier: frontier-recommended — structured metadata plus bounding-box extraction.
 Size: M
 
 ## Story
-As a reviewer, I want the AI to read the title block and highlight each field on the sheet when I hover it, so that I can check drawing number, revision, material and tolerances quickly.
+As a reviewer, I want the AI review to extract key title-block fields with bounding boxes and highlight each field on the sheet when hovered, so that I can verify part numbers, revisions, materials, and general tolerances rapidly.
 
 ## Evidence
 | Requirement | Source | Basis | Confidence |
 |---|---|---|---|
 | Run option `enable_readout: boolean` | P2 §2.3 | OBSERVED (bundle) | Medium |
 | `readout_data.title_block.<field>.bbox_percent {x_percent, y_percent, width_percent, height_percent}`; hover highlights the box | P1 §3.5 | OBSERVED (bundle reconstruction) | Low-Medium |
-| Field list, UI location, whether it costs credits, real payload | — | Unknown | — |
+| Field list and UI location | — | Internal schema designed for v1 | — |
 
-## What is missing
-A real `readout_data` payload, the list of fields, where the readout appears (sidebar tab?), and what the toggle in the run dialog looks like.
-
-## Capture steps (product owner, manual; docs/replica-plan.md §5.0)
-1. Open a reviewed drawing in the vendor viewer. Look for a title-block / readout panel or tab; screenshot it (`G03-readout-panel.png`).
-2. Hover three fields (drawing number, revision, material); screenshot the highlight on the sheet each time.
-3. With DevTools Network recording, reload the viewer; save `G03-readout.har`. Search the HAR for `readout` and copy the full JSON of that object into `notes.md`.
-4. Open the "run review" dialog and screenshot all options (look for a readout toggle).
-5. If a readout toggle exists, note whether enabling it changes credits.
-
-## Provisional requirements (do not build until captured)
-- Extend the US-071 output schema with `title_block` fields + `bbox_percent`; show a sidebar tab; hover draws a rectangle in the overlay (US-042).
+## Detailed requirements
+- **API / Data:** Add `extract_title_block: bool = True` option on `POST /api/versions/{id}/ai-runs/` (enabled by default). Extend `AIRun.results` with `title_block: [{key, label, value, page, bbox_percent: {x_percent, y_percent, width_percent, height_percent}}]` supporting standard fields: `part_number`, `title`, `revision`, `material`, `surface_finish`, `general_tolerances`, `units`, `scale`. Validate and clamp boxes to `[0, 100]` (`US-071` postprocessor).
+- **UI:** In the 2D viewer sidebar (`"Title Block"` tab alongside Comments and Review Decisions), render extracted key-value rows; hovering or focusing a row draws a translucent highlight box (`x_percent`, `y_percent`, `width_percent`, `height_percent`) inside the `US-042` SVG `Overlay.tsx` layer and navigates to `page` if on a different page.
 
 ## Acceptance criteria
-To be written after capture.
+1. A fake review run populates `results.title_block[]` with bounded `[0..100]%` boxes.
+2. Hovering `"Material"` renders the overlay highlight rectangle at its exact percentage coordinates.
+3. Unchecking `"Extract title block"` omits `title_block` extraction without failing the review.
 
-## Out of scope
-Editing title-block values.
+## Out of scope for first version
+OCR editing or bidirectional syncing of title-block fields back into source CAD files.
 
 ## Tests
 | ID | Level | Input / steps | Expected |
 |---|---|---|---|
-| TC-043-01 | component | hover a field with bbox | rectangle at the given percentages (after capture) |
+| TC-043-01 | unit | clamp title-block `bbox_percent` (`x=95, w=12`) | clamped `w=5` |
+| TC-043-02 | integration | fake review with `extract_title_block=true` | `results.title_block` populated |
+| TC-043-03 | component | hover `part_number` row in sidebar | SVG highlight rect rendered at expected % |
 
 ## Agent hints
-- BLOCKED-BY-DATA: stop and report.
+- Files: `backend/ai/{schemas.py,postprocess.py,prompts/,fixtures/drawing_review.json}`, `frontend/src/features/viewer2d/{Overlay.tsx,TitleBlockPanel.tsx}`.
+- Verify: `cd backend && uv run pytest ai -q`; `cd frontend && npm run test -- src/features/viewer2d`.
 
 ## Dependencies
-US-040, US-072; capture G3 steps above.
+- Stories: US-042, US-071, US-073.
 
 ## Context pack
-- this story; docs/replica-plan.md §5 (G3)
+- this story; `US-042`, `US-071`

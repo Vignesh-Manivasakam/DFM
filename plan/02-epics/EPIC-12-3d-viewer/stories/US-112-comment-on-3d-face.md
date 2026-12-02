@@ -15,8 +15,8 @@ As an engineer, I want to click a face and write a comment, so that my remark is
 
 ## Detailed requirements
 ### API (extends `POST /api/comments/`)
-Body for models: `{"version": "<uuid>", "text": "...", "anchor": {"face": "face-6", "part": 0, "node": "plate", "point": [x,y,z], "normal": [nx,ny,nz], "camera": {"position": [...], "target": [...]}}}`.
-Validation when the version's file is `kind=model`: `anchor` required; `page`, `x_percent`, `y_percent` must be absent/null (400 otherwise); `face` must exist in the version's `faces.json` (400 "Unknown face."); `point`, `normal`, camera vectors are 3 finite numbers; `normal` re-normalised server-side; `shape` stored as `"pin"`. For `kind=drawing`, `anchor` must be absent (400).
+Body for models: `{"version": "<uuid>", "text": "...", "anchor": {"target": {"part_index": 0, "face_index": 6}, "extra_faces": [], "hit_point": [x,y,z], "hit_normal": [nx,ny,nz], "view": {"eye": [...], "look_at": [...]}}}`.
+Validation when the version's file is `kind=model`: `anchor` required; `page`, `x_percent`, `y_percent` must be absent/null (400 otherwise); `target.face_index` (and any `extra_faces[].face_index`) must map to a valid `face-<face_index>` entry in the version's `faces.json` for `target.part_index` (400 `"Unknown face."`); `hit_point`, `hit_normal`, and `view.eye`/`view.look_at` (when `view` is provided) are 3 finite numbers; `hit_normal` re-normalised server-side; `shape` stored as `"pin"`. For `kind=drawing`, `anchor` must be absent (400).
 Response: the standard comment object with `anchor`.
 ### UI
 - Toolbar (shared toolbar row) for models: Select and Comment tools (no cloud).
@@ -24,7 +24,7 @@ Response: the standard comment object with `anchor`.
 - After posting: comments refetch; the new pin appears (US-113).
 
 ## Acceptance criteria
-1. Clicking a face in Comment mode and posting stores a comment with `anchor.face` equal to the picked face and `page` null.
+1. Clicking a face in Comment mode and posting stores a comment with `anchor.target` (`part_index`, `face_index`) equal to the picked face and `page` null.
 2. A 3D comment with an unknown face id returns 400.
 3. Sending `x_percent` for a model version returns 400; sending `anchor` for a drawing returns 400.
 4. billing_admin 403; other team 404.
@@ -35,10 +35,10 @@ Pin rendering (US-113); cloud shapes in 3D.
 ## Tests
 | ID | Level | Input / steps | Expected |
 |---|---|---|---|
-| TC-112-01 | integration | valid 3D comment on fixture model | 201, anchor stored, normal unit length |
-| TC-112-02 | integration | face "face-99" | 400 |
+| TC-112-01 | integration | valid 3D comment on fixture model | 201, anchor (`target`, `extra_faces`, `hit_point`, `hit_normal`, `view`) stored, `hit_normal` unit length |
+| TC-112-02 | integration | `target.face_index: 99` | 400 |
 | TC-112-03 | integration | model + x_percent / drawing + anchor | 400 / 400 |
-| TC-112-04 | integration | normal [0,0,2] | stored [0,0,1] |
+| TC-112-04 | integration | `hit_normal: [0,0,2]` | stored `[0,0,1]` |
 | TC-112-05 | integration | billing_admin / other team | 403 / 404 |
 | TC-112-06 | component | pick + post (MSW) | POST body with anchor |
 

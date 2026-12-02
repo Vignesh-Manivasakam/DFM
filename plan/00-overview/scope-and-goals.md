@@ -39,7 +39,7 @@ The reference products are the 2D and 3D lines of one vendor (confirmed by the p
 
 ## 4. In scope but waiting (stories exist, status BLOCKED-BY-DATA or DECISION-NEEDED)
 
-ZIP upload, title-block readout, comment carry-over to new versions, light review depth, reference citations, review requests, email notifications, 3D AI review and 3D findings display, sharing, link/guest access, packages, binders, revision compare, SSO, quotas, starter profiles, Autodraft and the drawing editor. See the backlog for the blocking capture or open question.
+ZIP upload, title-block readout, comment carry-over to new versions, quick review mode, reference citations, review requests, email notifications, 3D AI review and 3D findings display, sharing, link/guest access, packages, sheet sets, revision compare, SSO, quotas, starter profiles, Autodraft and the drawing editor. See the backlog for story statuses and open questions (`US-039`, `US-094`, `US-124`).
 
 ## 5. Out of scope (with reason)
 

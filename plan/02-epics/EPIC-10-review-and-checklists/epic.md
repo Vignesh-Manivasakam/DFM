@@ -13,8 +13,8 @@ Let people record a review decision on a version (approve, request changes, comm
 - Attaching one checklist to a version and ticking items (US-093).
 
 **Out (or blocked)**
-- Review requests to teammates: BLOCKED-BY-DATA, capture G11 (US-091).
-- Email notification on a new review: BLOCKED-BY-DATA, capture G13 (US-094).
+- Review requests to teammates: READY (US-091).
+- Email notification on a new review: DECISION-NEEDED, OQ-20 (US-094).
 - Replies and reactions on review decisions: the fields exist (O), but there is no story yet. Logged as a suggested open question.
 - Linking comments to checklist items (`Comment.checklist_item`, O field, meaning unknown).
 
@@ -24,8 +24,8 @@ Let people record a review decision on a version (approve, request changes, comm
 | US-090 | Human review decision on a version | READY | M | US-072 |
 | US-092 | Checklist templates and settings page | READY | M | US-021, US-013 |
 | US-093 | Checklist on a version with ticks | READY | M | US-092, US-040 |
-| US-091 | Review requests to teammates | BLOCKED-BY-DATA (G11) | M | US-090 |
-| US-094 | Email notification on new review | BLOCKED-BY-DATA (G13) | S | US-090 |
+| US-091 | Review requests to teammates | READY | M | US-090, US-093 |
+| US-094 | Email notification on new review | DECISION-NEEDED (OQ-20) | S | US-090 |
 
 US-092 can start in parallel with US-090: it depends only on EPIC-02/03.
 

@@ -20,7 +20,7 @@ As an engineer, I want faces to highlight when I hover and click them, so that I
 - Pointer events on each part mesh (R3F `onPointerMove`, `onClick`): `event.faceIndex` is the triangle index → face id. Ignore clicks that were drags (pointer moved > 4 px between down and up).
 - Highlight: for the hovered face and the selected face, render an overlay mesh that shares the part's geometry but draws only that range (`geometry.clone()` is not needed: create a `BufferGeometry` sharing attributes with `setIndex` sliced to the range, or use `geometry.addGroup` with two materials). Colours: hover light blue at 50 % opacity, selected blue; `polygonOffset` to avoid z-fighting.
 - Cursor `pointer` over the model; tooltip optional (no).
-- Click result object `FacePick = {face, part, node, point:[x,y,z], normal:[x,y,z] (world space, normalised), camera:{position:[...], target:[...]}}` emitted via `onFacePick` prop and kept as `selectedFace` state; `Esc` clears the selection.
+- Click result object `FacePick = {target: {part_index, face_index}, face, node, hit_point:[x,y,z], hit_normal:[x,y,z] (world space, normalised), view:{eye:[...], look_at:[...]}}` emitted via `onFacePick` prop and kept as `selectedFace` state; `Esc` clears the selection.
 - Viewer API: `highlightFaces(faceIds: string[], color?)` and `clearHighlight()` for US-113/US-114.
 
 ## Acceptance criteria

@@ -14,12 +14,12 @@ As an engineer, I want numbered pins on the model that fade when hidden and link
 | Shared comments sidebar | US-053 | plan decision | — |
 
 ## Detailed requirements
-- For each comment with `anchor`, render a pin with drei `<Html position={anchor.point + normal × offset}>` (offset = 0.5 % of the model bounding radius), numbered like the 2D sidebar (US-053 numbering), same colours as US-042.
+- For each comment with `anchor`, render a pin with drei `<Html position={anchor.hit_point + anchor.hit_normal × offset}>` (offset = 0.5 % of the model bounding radius), numbered like the 2D sidebar (US-053 numbering), same colours as US-042.
 - Occlusion, evaluated at most 10 times per second (throttled in `useFrame`), not every frame:
-  1. Backface: if `dot(normalize(pin − cameraPos), normal) > 0.05` → occluded.
+  1. Backface: if `dot(normalize(pin − cameraPos), anchor.hit_normal) > 0.05` → occluded.
   2. Raycast from the camera to the pin against part meshes (`raycaster.far = distance`); a hit closer than `distance − ε` (ε = 0.1 % of radius) → occluded.
   Occluded pins: `opacity 0.25`, still clickable.
-- Selecting a pin (or the comment in the sidebar) highlights the anchor face (`highlightFaces([anchor.face])`), smoothly tweens the camera over `0.45 s` to `anchor.camera` if present (else frames the point via `focusPoint`), and dims all non-selected part meshes to `15%` opacity (`opacity: 0.15`, `transparent: true`) — both `0.45 s` tween duration and `15%` dimming opacity are starting values chosen by us, tunable after usability testing. Deselecting or resetting Home restores full `1.0` opacity on all parts.
+- Selecting a pin (or the comment in the sidebar) highlights the anchor faces (`highlightFaces([anchor.target, ...(anchor.extra_faces ?? [])])`), smoothly tweens the camera over `0.45 s` to `anchor.view` (`eye`, `look_at`) if present (else frames `anchor.hit_point` via `focusPoint`), and dims all non-selected part meshes to `15%` opacity (`opacity: 0.15`, `transparent: true`) — both `0.45 s` tween duration and `15%` dimming opacity are starting values chosen by us, tunable after usability testing. Deselecting or resetting Home restores full `1.0` opacity on all parts.
 - Sidebar cards for 3D comments show "Face <n>" instead of "Page <n>".
 - Resolved/dismissed pins grey.
 
@@ -38,7 +38,7 @@ Clustering of many pins; 3D clouds.
 | ID | Level | Input / steps | Expected |
 |---|---|---|---|
 | TC-113-01 | unit | `isBackfacing(pin, normal, cam)` cases | true/false as expected |
-| TC-113-02 | unit | `pinOffset(point, normal, radius)` | point + normal × 0.005r |
+| TC-113-02 | unit | `pinOffset(hit_point, hit_normal, radius)` | `hit_point + hit_normal × 0.005r` |
 | TC-113-03 | unit | throttle helper (10 Hz) | max 10 calls per simulated second |
 | TC-113-04 | component | comments with anchors (mocked Canvas) | pins rendered with numbers |
 | TC-113-05 | component | click sidebar card | `highlightFaces` and camera move called |

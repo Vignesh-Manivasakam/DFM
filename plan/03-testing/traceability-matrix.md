@@ -26,7 +26,7 @@ Two parts:
 | 16 | PDF upload | US-030, US-031 | |
 | 17 | Presigned direct upload | Out of scope | single PC, LAN upload (DR-07) |
 | 18 | DXF upload + conversion | US-037 | |
-| 19 | ZIP upload | US-039 (BD, G4) | |
+| 19 | ZIP upload | US-039 (DN, OQ-19) | |
 | 20 | File size limits | US-030, US-031, US-037, US-084, US-100, US-103 | settings (OQ-15) |
 | 21 | Unsupported formats rejected | US-031, US-030 | |
 | 22 | New version upload | US-036 | |
@@ -35,16 +35,16 @@ Two parts:
 | 25 | Trash, restore, permanent delete | US-035 | |
 | 26 | Download original | US-038 | |
 | 27 | Annotated PDF export | US-059 | |
-| 28 | Revision comparison | US-124 (BD, G3) | |
+| 28 | Revision comparison | US-124 (DN, OQ-21) | |
 | 29 | Approvals / sign-off | US-090, US-072 | |
 | 30 | PDF render with layers | US-040 | text layer deferred |
 | 31 | Percent pins | US-042, US-051 | |
 | 32 | Revision clouds | US-052 | |
 | 33 | Pin colours by category | US-042 (colour by source/status) | category colours out: no `type` field in live data |
-| 34 | Title-block readout | US-043 (BD, G3) | |
+| 34 | Title-block readout | US-043 (R) | |
 | 35 | Zoom / pan | US-040 | |
 | 36 | Trigger review with profile | US-060, US-073, US-086 | |
-| 37 | Depth light/deep; readout flag | US-077 (BD), US-043 (BD) | |
+| 37 | Review mode quick/thorough; readout flag | US-077 (R), US-043 (R) | |
 | 38 | Status polling | US-060, US-073 | |
 | 39 | failed/running states | US-060, US-075 | |
 | 40 | Finding payload | US-071 | |
@@ -54,7 +54,7 @@ Two parts:
 | 44 | Built-in profiles | US-082 (R, D-32) | |
 | 45 | Profile drafting wizard | US-083 | |
 | 46 | Profile CRUD, reorder | US-080, US-081 | |
-| 47 | Reference documents | US-084, US-085 (BD) | |
+| 47 | Reference documents | US-084, US-085 (R, D-29) | |
 | 48 | Custom instructions per run | US-060, US-073 | |
 | 49 | Batch review | Out of scope | public API only |
 | 50 | Server-side coordinate generation | US-071, US-141 | our method, measured by spike |
@@ -76,8 +76,8 @@ Two parts:
 | 66 | Face click → comment | US-111, US-112 | |
 | 67 | Pin occlusion fade | US-113 | |
 | 68 | Face identity mechanism | US-101, US-142 | DR-10 provisional |
-| 69 | 3D AI review | US-103 (BD, G7), US-143 | |
-| 70 | 3D finding payload | US-103, US-114 (BD, G7) | |
+| 69 | 3D AI review | US-103 (R), US-143 | |
+| 70 | 3D finding payload | US-103, US-114 (R) | |
 | 71 | 3D credits by size | US-103 | |
 | 72 | Replace model file | US-036 (new version) | separate replace action out |
 | 73 | Assembly tree | US-101, US-104 | |
@@ -86,11 +86,11 @@ Two parts:
 | 76–88 | Autodraft, datums, assumptions, drafts, sync, presence, editor, exports | US-145, US-160–US-163 (R, D-31) | |
 | 89 | Text-to-drawing | Out of scope | no evidence |
 | 90 | JSON-to-drawing | Out of scope | no evidence |
-| 91 | Share link / guests | US-120 (BD), US-121 (Out of scope, D-30) | |
-| 92 | Binders | US-123 (BD) | |
-| 93 | Packages | US-122 (BD) | |
+| 91 | Share link / guests | US-120 (R, D-30), US-121 (Out of scope, D-30) | |
+| 92 | Sheet sets | US-123 (R) | |
+| 93 | Packages | US-122 (R) | |
 | 94 | Checklists | US-092, US-093 | |
-| 95 | Notifications | US-094 (BD, G13) | |
+| 95 | Notifications | US-094 (DN, OQ-20) | |
 | 96 | Plans | Out of scope | billing |
 | 97 | Credit costs per action | US-060, US-061, US-103 | recorded, not billed |
 | 98 | Stripe checkout etc. | Out of scope | billing |
@@ -103,8 +103,8 @@ Two parts:
 | 105 | Hosting, retention, no-training policy | US-131, US-132; OQ-04, OQ-14 | |
 | 106 | Navigation shell, dashboard, empty states | US-012, US-032 (+ empty states in every UI story) | onboarding tour out |
 | E-1 | Human/AI review decisions object | US-072, US-090 | found in EV after Phase 1 |
-| E-2 | Review requests | US-091 (BD, G11) | |
-| E-3 | Comment carry-over fields | US-058 (BD, G3) | |
+| E-2 | Review requests | US-091 (R) | |
+| E-3 | Comment carry-over fields | US-058 (R) | |
 | E-4 | Upload requests (`/api/upload-requests/`) | Out of v1 | purpose unknown; no evidence beyond an empty list |
 | E-5 | Autodraft profiles settings | EPIC-16 (R, D-31) | |
 | E-6 | Settings routes and navigation | US-013 | |
@@ -146,7 +146,7 @@ Result: `—` = not run yet. Set to `pass YYYY-MM-DD` when the story is DONE.
 | US-040 | READY | TC-040-01..06 | — |
 | US-041 | READY | TC-041-01..04 | — |
 | US-042 | READY | TC-042-01..06 | — |
-| US-043 | BLOCKED-BY-DATA | TC-043-01 | — |
+| US-043 | READY | TC-043-01..03 | — |
 | US-050 | READY | TC-050-01..10 | — |
 | US-051 | READY | TC-051-01..11 | — |
 | US-052 | READY | TC-052-01..10 | — |
@@ -155,7 +155,7 @@ Result: `—` = not run yet. Set to `pass YYYY-MM-DD` when the story is DONE.
 | US-055 | READY | TC-055-01..07 | — |
 | US-056 | READY | TC-056-01..07 | — |
 | US-057 | READY | TC-057-01..07 | — |
-| US-058 | BLOCKED-BY-DATA | TC-058-01 | — |
+| US-058 | READY | TC-058-01..05 | — |
 | US-059 | READY | TC-059-01..07 | — |
 | US-060 | READY | TC-060-01..10 | — |
 | US-061 | READY | TC-061-01..06 | — |
@@ -168,34 +168,34 @@ Result: `—` = not run yet. Set to `pass YYYY-MM-DD` when the story is DONE.
 | US-074 | READY | TC-074-01..07 | — |
 | US-075 | READY | TC-075-01..04 | — |
 | US-076 | READY | TC-076-01..07 | — |
-| US-077 | BLOCKED-BY-DATA | TC-077-01 | — |
+| US-077 | READY | TC-077-01..04 | — |
 | US-078 | READY | TC-078-01..05 | — |
 | US-080 | READY | TC-080-01..08 | — |
 | US-081 | READY | TC-081-01..06 | — |
 | US-082 | READY | TC-082-01..02 | — |
 | US-083 | READY | TC-083-01..06 | — |
 | US-084 | READY | TC-084-01..06 | — |
-| US-085 | BLOCKED-BY-DATA | TC-085-01 | — |
+| US-085 | READY | TC-085-01..05 | — |
 | US-086 | READY | TC-086-01..04 | — |
 | US-090 | READY | TC-090-01..12 | — |
-| US-091 | BLOCKED-BY-DATA | TC-091-01 | — |
+| US-091 | READY | TC-091-01..05 | — |
 | US-092 | READY | TC-092-01..06 | — |
 | US-093 | READY | TC-093-01..07 | — |
 | US-094 | DECISION-NEEDED | TC-094-01 | — |
 | US-100 | READY | TC-100-01..05 | — |
 | US-101 | READY | TC-101-01..07 | — |
 | US-102 | READY | TC-102-01..04 | — |
-| US-103 | BLOCKED-BY-DATA | TC-103-01..02 | — |
+| US-103 | READY | TC-103-01..04 | — |
 | US-104 | READY | TC-104-01..03 | — |
 | US-110 | READY | TC-110-01..04 | — |
 | US-111 | READY | TC-111-01..06 | — |
 | US-112 | READY | TC-112-01..06 | — |
 | US-113 | READY | TC-113-01..06 | — |
-| US-114 | BLOCKED-BY-DATA | TC-114-01 | — |
-| US-120 | BLOCKED-BY-DATA | TC-120-01..02 | — |
+| US-114 | READY | TC-114-01..03 | — |
+| US-120 | READY | TC-120-01..05 | — |
 | US-121 | OUT-OF-SCOPE | TC-121-01 | — |
-| US-122 | BLOCKED-BY-DATA | TC-122-01 | — |
-| US-123 | BLOCKED-BY-DATA | TC-123-01..02 | — |
+| US-122 | READY | TC-122-01..05 | — |
+| US-123 | READY | TC-123-01..04 | — |
 | US-124 | DECISION-NEEDED | TC-124-01 | — |
 | US-130 | READY | TC-130-01..04 | — |
 | US-131 | READY | TC-131-01..03 | — |

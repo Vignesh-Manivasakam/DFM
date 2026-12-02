@@ -15,7 +15,7 @@ Out: assemblies with external references; PMI rendering beyond listing; Autodraf
 | US-101 | STEP to GLB with face map and model info | READY (face packaging PROVISIONAL, DR-10 / US-142) |
 | US-102 | Geometry summary for AI review | READY |
 | US-104 | Model info panel | READY (needs US-110) |
-| US-103 | 3D AI review with face-referenced findings | BLOCKED-BY-DATA (G7) |
+| US-103 | 3D AI review with face-referenced findings | READY |
 
 ## Exit criteria
 - The generated fixture plate (80×60×5 mm, 4 × Ø4.2 holes) converts to a GLB whose face map has 10 faces, and `model_info.parts[0].faces == 10` (matches the observed count for a similar part, P3 §2.6).

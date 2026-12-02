@@ -15,7 +15,7 @@ Out: section views, measurements, exploded views, PMI display.
 | US-111 | Face hover and click highlight | READY |
 | US-112 | Create a comment on a 3D face | READY |
 | US-113 | 3D pins with occlusion fade and sidebar sync | READY |
-| US-114 | Show 3D AI findings on faces | BLOCKED-BY-DATA (G7) |
+| US-114 | Show 3D AI findings on faces | READY |
 
 ## Exit criteria
 - E2E: open the fixture plate, click a hole face, post a comment; the pin appears; rotating the part so the pin is behind it makes it faded; selecting the comment in the sidebar highlights the face.

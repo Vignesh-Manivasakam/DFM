@@ -6,7 +6,7 @@ Users can upload drawings (PDF, DXF) into their team or personal drive, see them
 
 ## Scope
 **In:** `ReviewFile` and `Version` models; PDF upload; DXF upload with background conversion to PDF; the file list (search, type filter, status filter, sort, paging); folders and breadcrumbs; team vs personal drive switching; rename, trash, restore, permanent delete; new versions; authenticated downloads.
-**Out:** STEP upload (EPIC-11, US-100); sharing and access lists (EPIC-13); packages and binders (EPIC-13); presigned direct upload (DR-07); ZIP upload until data is captured (US-039, BLOCKED-BY-DATA); the "Shared" left-rail item shows an empty placeholder until US-120.
+**Out:** STEP upload (EPIC-11, US-100); sharing and access lists (EPIC-13); packages and sheet sets (EPIC-13); presigned direct upload (DR-07); ZIP upload pending product decision (US-039, DECISION-NEEDED OQ-19); the "Shared" left-rail item is built in US-120.
 
 ## Stories in build order
 | # | ID | Title | Status | Size |
@@ -20,7 +20,7 @@ Users can upload drawings (PDF, DXF) into their team or personal drive, see them
 | 7 | US-035 | Rename, trash, restore, permanent delete | READY | M |
 | 8 | US-036 | Upload a new version | READY | S |
 | 9 | US-037 | DXF upload with background conversion to PDF | READY | M |
-| 10 | US-039 | ZIP bulk upload | BLOCKED-BY-DATA (G4) | M |
+| 10 | US-039 | ZIP bulk upload | DECISION-NEEDED (OQ-19) | M |
 
 ## Runnable milestone
 After US-032: log in, upload a PDF from the library page, and see it listed with owner, updated date, version badge and comment count.

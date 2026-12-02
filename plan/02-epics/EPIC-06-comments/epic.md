@@ -7,7 +7,7 @@ Reviewers can pin comments and revision clouds on a drawing, discuss them in thr
 
 ## Scope
 **In:** Comment and Reply models; the list API; pin and cloud creation; comments sidebar; replies; resolve/reopen; edit/delete own; reactions; annotated PDF export.
-**Out:** AI findings creation (US-072), feedback and dismiss (US-074), `@ai` (US-076), 3D anchors UI (US-112), carrying comments to new versions (US-058, blocked), sharing with guests (EPIC-13).
+**Out:** AI findings creation (US-072), feedback and dismiss (US-074), `@ai` (US-076), 3D anchors UI (US-112), sharing with guests (EPIC-13).
 
 ## Stories in build order
 | ID | Title | Status | Size | Depends on |
@@ -20,7 +20,7 @@ Reviewers can pin comments and revision clouds on a drawing, discuss them in thr
 | US-055 | Resolve and reopen comments | READY | S | US-053 |
 | US-056 | Edit and delete own comments and replies | READY | S | US-053 |
 | US-057 | Emoji reactions on comments and replies | READY | S | US-054 |
-| US-058 | Carry open comments to a new version | BLOCKED-BY-DATA (G3 step 5) | M | US-036, US-053 |
+| US-058 | Carry open comments to a new version | READY | M | US-036, US-053 |
 | US-059 | Annotated PDF export | READY | M | US-053, US-038 |
 
 US-042 (overlay) is in EPIC-05 and must be done before US-051 and US-053.
