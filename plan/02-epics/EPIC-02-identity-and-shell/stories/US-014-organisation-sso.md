@@ -43,12 +43,12 @@ SCIM provisioning; mapping IdP groups to roles.
 | TC-014-04 | manual | real IdP test tenant | login works end to end |
 
 ## Agent hints
-- Don't start until OQ-02 is answered in `decisions-log.md`; then implement the matching row only.
+- Implement the Microsoft Entra ID (OIDC) SSO row per `D-24` (local accounts remain available in dev).
 - Never commit client secrets; mock the token endpoint in tests.
 - Verify: `cd backend && uv run pytest accounts/tests/test_sso.py -q`.
 
 ## Dependencies
-US-010; decision OQ-02.
+US-010; decision D-24.
 
 ## Context pack
 - this story; plan/04-open-questions/open-questions.md (OQ-02); backend/accounts/

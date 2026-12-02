@@ -16,7 +16,7 @@ Out: vendor starter texts until OQ-10; reference citations until G5 is captured;
 | US-082 | Starter profile library | DECISION-NEEDED (OQ-10) |
 | US-083 | Profile drafting wizard | READY |
 | US-084 | Reference library: upload, list, delete PDFs | READY |
-| US-085 | Use reference documents in reviews with citations | BLOCKED-BY-DATA (G5) |
+| US-085 | Use reference documents in reviews with citations | READY (D-29) |
 | US-086 | Profile picker in the run dialog | READY |
 
 ## Exit criteria

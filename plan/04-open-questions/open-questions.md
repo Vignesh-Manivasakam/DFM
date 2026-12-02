@@ -48,7 +48,7 @@ Priority: **P0** = answer before the build starts, **P1** = before the affected 
 - **Stories:** US-062 (READY via D-27).
 - **Cost to change later:** low.
 
-### OQ-06 One team for the whole organisation, or many teams? (P1) — ANSWERED → see decisions-log D-28
+### OQ-06 One team for the whole organisation, or many teams? (P1) — ANSWERED → see decisions-log D-28, D-40
 - **Decision:** Single team scope for now (department/team level); design data model cleanly so it can scale to multiple teams / organisation-wide later.
 - **Options:** (a) one team per user, with many teams in the system (department-level); (b) one organisation-wide team; (c) users in several teams.
 - **Recommendation (provisional):** (a), matching the observed model (one `team` object per user, EV).
@@ -134,3 +134,37 @@ Priority: **P0** = answer before the build starts, **P1** = before the affected 
 - **Recommendation (provisional):** (a), plus our own evaluation set (US-140). Comparing AI output needs vendor credits and raises terms-of-service questions.
 - **Stories:** US-140, US-141.
 - **Cost to change later:** none.
+
+### OQ-18 Should the generation editor's SPA route `/drawings/<id>/edit` become `/files/<id>/edit`?
+- **Question:** Since generated drafts are listed in the `/files` library (with `type: "draft"`) and review viewers use `/files/:id`, should the EPIC-16 editor route `/drawings/<id>/edit` become `/files/<id>/edit`?
+- **Options:** (a) rename the SPA route to `/files/<id>/edit` while keeping backend `/api/drawing-documents/` as is; (b) keep both `/drawings/<id>/edit` and `/api/drawing-documents/` separate from `/files`.
+- **Recommendation (suggested):** (a) — yes for the SPA route (`/files/<id>/edit`) so library and viewer/editor URLs match; keep `/api/drawing-documents/` as is.
+- **Stories:** EPIC-16 (`US-162`, `US-161`, `US-163`), `plan/01-architecture/api-catalogue.md`.
+- **Cost to change later:** low (if settled before implementing EPIC-16).
+
+### OQ-19 ZIP bulk upload behaviour (`US-039`, `G4`)
+- **Question:** How should bulk ZIP uploads behave for folder structure, container creation, partial failures, and total archive size limits?
+- **Decisions needed from PO:**
+  1. *Flat vs. tree:* Should directories inside a `.zip` recreate nested `Folder` records in the target drive, or flatten all valid entries into the current folder?
+  2. *Container vs. discrete files:* Should a mixed `.zip` (e.g. 1 STEP + N PDFs) import as discrete `ReviewFile` records, or automatically create a Release Package (`US-122`)?
+  3. *Duplicates & partial failure:* When a filename already exists or one entry inside the `.zip` is unsupported/oversize, should we upload as a new revision (`v+1`), skip with a per-entry error summary, or reject the whole archive? What total archive size limit (`MAX_UPLOAD_MB_ZIP`)?
+- **Stories:** `US-039`.
+- **Cost to change later:** medium (affects API response shape and folder import logic).
+
+### OQ-20 Email notification triggers and transport (`US-094`, `G13`)
+- **Question:** Which events should trigger email notifications, who should receive them, and what SMTP transport will be used in production?
+- **Decisions needed from PO:**
+  1. *Triggers:* Which events send email — (a) human review decision only, (b) completed AI review run, (c) assigned `ReviewRequest` (`US-091`), and/or (d) `@ai`/teammate reply mention?
+  2. *Recipients:* Only `file.created_by`, all thread participants, or explicitly requested reviewers?
+  3. *Mail transport:* Which internal SMTP host (`EMAIL_HOST`, `DEFAULT_FROM_EMAIL`) is available for Docker production deployment?
+- **Stories:** `US-094`.
+- **Cost to change later:** low (notifications sit behind a service hook).
+
+### OQ-21 Revision comparison scope and UX (`US-124`)
+- **Question:** What visual comparison modes and file kinds should revision compare support in the first version?
+- **Decisions needed from PO:**
+  1. *2D compare UX:* Side-by-side synchronized pan/zoom between v1 and v2, pixel red/green overlay diff, or both?
+  2. *Scope (`2D` vs `3D`):* Should v1 cover **2D PDF visual diff only**, or also include 3D STEP geometry/mesh overlay diff?
+  3. *Metadata/comment diff:* Should compare include a side-by-side list diff of comments resolved vs carried forward (`US-058`) and review status changes?
+- **Stories:** `US-124`.
+- **Cost to change later:** high for 3D diff; medium for 2D visual diff.

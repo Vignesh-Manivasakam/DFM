@@ -9,23 +9,23 @@ As a team member, I want to rename files, move them to trash and restore them, s
 ## Evidence
 | Requirement | Source | Basis | Confidence |
 |---|---|---|---|
-| Rename via `PATCH /drawings/{id}/` | P1 §2.9 #4 | OBSERVED (public API) | Medium |
-| `GET /api/drawings/trash/`, `POST /api/drawings/restore/ {ids}`, `POST /api/drawings/permanent-delete/ {ids}` | P2 §2.2 | OBSERVED (bundle) | Medium |
-| Route `/drawings/trash`; Trash in the left rail | E §1.2; EV screenshot | OBSERVED | High |
+| Rename via `PATCH /files/{id}/` | P1 §2.9 #4 | OBSERVED (public API) | Medium |
+| `GET /api/files/trash/`, `POST /api/files/restore/ {ids}`, `POST /api/files/permanent-delete/ {ids}` | P2 §2.2 | OBSERVED (bundle) | Medium |
+| Route `/files/trash`; Trash in the left rail | E §1.2; EV screenshot | OBSERVED | High |
 | Retention: keep until permanently deleted | OQ-14 | ASSUMED (A-14) | — |
 
 ## Detailed requirements
 ### API
-- `PATCH /api/drawings/<id>/ {name}` (1–200 chars) → 200.
-- `DELETE /api/drawings/<id>/` → sets `deleted_at=now`, 204.
-- `GET /api/drawings/trash/` → paginated trashed files of the current drive scope (same item shape as US-032, plus `deleted_at`).
-- `POST /api/drawings/restore/ {"ids":[...]}` → 200 `{"restored": n}`; restores into the original folder, or root if that folder no longer exists.
-- `POST /api/drawings/permanent-delete/ {"ids":[...]}` → 200 `{"deleted": n}`; only trashed files; deletes versions, comments, runs and stored files (files removed after DB commit via `transaction.on_commit`). **Admin or the file's creator only** [ASSUMED]; others' ids are skipped and counted in `{"skipped": m}`.
+- `PATCH /api/files/<id>/ {name}` (1–200 chars) → 200.
+- `DELETE /api/files/<id>/` → sets `deleted_at=now`, 204.
+- `GET /api/files/trash/` → paginated trashed files of the current drive scope (same item shape as US-032, plus `deleted_at`).
+- `POST /api/files/restore/ {"ids":[...]}` → 200 `{"restored": n}`; restores into the original folder, or root if that folder no longer exists.
+- `POST /api/files/purge/ {"ids":[...]}` → 200 `{"deleted": n}`; only trashed files; deletes versions, comments, runs and stored files (files removed after DB commit via `transaction.on_commit`). **Admin or the file's creator only** [ASSUMED]; others' ids are skipped and counted in `{"skipped": m}`.
 - Trashed files: detail/viewer endpoints return 404; listing excludes them.
 - Ids from other teams are ignored (count as skipped) — never 403.
 ### UI
 - Row kebab menu: Rename (inline dialog), Move to… (US-033), Move to trash (confirm).
-- `/drawings/trash`: list with checkboxes, "Restore" and "Delete forever" buttons (confirm dialog: "This can't be undone."). Empty state "Trash is empty".
+- `/files/trash`: list with checkboxes, "Restore" and "Delete forever" buttons (confirm dialog: "This can't be undone."). Empty state "Trash is empty".
 
 ## Acceptance criteria
 1. Renaming updates the name in the list.
@@ -60,4 +60,4 @@ Automatic purge (OQ-14); folder trash.
 US-032.
 
 ## Context pack
-- this story; backend/files/services.py; plan/01-architecture/data-model.md (Drawing)
+- this story; backend/files/services.py; plan/01-architecture/data-model.md (ReviewFile)

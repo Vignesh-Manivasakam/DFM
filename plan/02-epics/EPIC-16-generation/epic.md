@@ -11,7 +11,7 @@ Generate a dimensioned 2D drawing from a STEP part, edit it in a browser drawing
 - Versioned sync: `POST /api/drawing-documents/{id}/sync/ {base_version, changes:[{path, value}]}` → `{version, updated_at}`; `GET .../state/?since=<v>` → `{version, presence}`; editor polls state (P3 §2.7; EV perf entries).
 - Editor route `/drawings/<draft_id>/edit`; drafts appear in the file list as `type: "draft"` with a DRAFT badge; `my_role: owner` (EV).
 - Exports DXF/SVG/PDF endpoints (P2 §2.5, bundle only).
-- Autodraft profiles settings page ("How Pen dimensions your team's drawings from 3D models…") (EV settings text).
+- Autodraft profiles settings page ("How the assistant dimensions your team's drawings from 3D models…") (EV settings text).
 
 ## What is missing (captures G8, G9)
 Full set of editor operations and their payloads; conflict behaviour on stale `base_version`; presence entries; exports; how assumptions are edited and regenerated; Autodraft profiles content.

@@ -13,19 +13,19 @@ As an engineer, I want to start an AI review from the viewer and see progress un
 | Deep review took ~34 s | P3 §2.3 timestamps | OBSERVED | High |
 | "Reviewers" button in the viewer header | EV viewer screenshot | OBSERVED | High |
 | AI summary card in the right panel ("AI Review — Complete — Issues found") | EV home screenshot (marketing demo) | OBSERVED (demo) | Medium |
-| "Did I catch what matters?" feedback prompt | E §G3; EV query key `penFeedback` | OBSERVED (key) | Low |
+| "Did I catch what matters?" feedback prompt | E §G3; EV `evidence/authenticated_query_cache_dump.json` (a feedback cache key seen in the reference capture) | OBSERVED (key) | Low |
 
 ## Detailed requirements
 ### UI
-- Header button "AI review" (replaces the US-041 placeholder) opens a dialog: profile select (filled in US-086; until then shows only "General analysis"), optional "Extra instructions for this run" textarea (≤5000), credit note "Uses 10 credits" (from settings via `/api/auth/me/`-independent constant in `strings.ts`), "Start review" button.
-- On start: `POST /api/versions/<id>/ai-review/`; the dialog closes; the comments sidebar shows a progress card "AI review running… (elapsed m:ss)".
-- Hook `useAiRun(runId)`: `GET /api/ai-review/<id>/status/` with `refetchInterval` 2000 ms while `pending|running`, stops otherwise.
-- On `completed`: invalidate `["comments", versionId]`, `["reviews", versionId]`, `["drawing", id]`; the progress card becomes a summary card with the AI decision text (from reviews) and "N findings".
+- Header button "AI review" (replaces the US-041 placeholder) opens a dialog: profile select (filled in US-086; until then shows only "Standard Review"), optional "Extra instructions for this run" textarea (≤5000), credit note "Uses 10 credits" (from settings via `/api/auth/me/`-independent constant in `strings.ts`), "Start review" button.
+- On start: `POST /api/versions/<id>/ai-runs/`; the dialog closes; the comments sidebar shows a progress card "AI review running… (elapsed m:ss)".
+- Hook `useAiRun(runId)`: `GET /api/ai-runs/<id>/` with `refetchInterval` 2000 ms while `pending|running`, stops otherwise.
+- On `completed`: invalidate `["comments", versionId]`, `["reviews", versionId]`, `["file", id]`; the progress card becomes a summary card with the AI decision text (from reviews) and "N findings".
 - On `failed`: card shows the `error` text (US-075 adds retry).
-- On page reload during a run: the latest run in `drawing.latest_version.ai_review_runs` with no `completed_at`… use status endpoint for runs from the detail where status is pending/running (add `status` to the run summary serializer in US-060 if missing — it's listed there as `ai_review_runs[]` fields; add `status` [ASSUMED field]).
+- On page reload during a run: the latest run in `file.latest_version.ai_review_runs` with no `completed_at`… use status endpoint for runs from the detail where status is pending/running (add `status` to the run summary serializer in US-060 if missing — it's listed there as `ai_review_runs[]` fields; add `status` [ASSUMED field]).
 - 409 responses show their `detail` in the dialog.
 ### Feedback prompt
-Out of scope here (penFeedback shape unknown).
+Out of scope here (payload shape for the feedback cache key seen in `evidence/authenticated_query_cache_dump.json` is unknown).
 
 ## Acceptance criteria
 1. Starting a review shows the running card within 1 s; with the fake provider and eager jobs, the card turns into a summary and pins appear without reload.

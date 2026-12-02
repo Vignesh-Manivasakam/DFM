@@ -15,7 +15,7 @@ As a team admin, I want a page to manage review profiles for drawings and 3D mod
 Route `/settings/review-profiles`.
 - Header text (our words): "Review profiles — tell the AI what to focus on for your team's drawings and 3D models."
 - Tabs "Drawings (n)" and "3D CAD (n)" (counts from the list).
-- First card (not editable): "General analysis" with "Default" badge and the explanation "Checks the drawing with the default criteria, without custom instructions."
+- First card (not editable): "Standard Review" with "Default" badge and the explanation "Reviews uploaded files against baseline manufacturing dimensions, tolerances, materials, surface finishes, and completeness rules."
 - Profile cards in `position` order: name, instructions (first 6 lines, "Show more"), "Last updated by <name> on <date time>", menu: Edit, Move up, Move down, Delete (confirm).
 - "Create profile" button opens an editor drawer: Name, Instructions textarea with live counter "n / 5000", Save/Cancel; errors inline. A secondary button "Draft with AI" opens the wizard (US-083) — hidden until US-083 is done.
 - Link "Browse starter profiles" only when US-082 exists.

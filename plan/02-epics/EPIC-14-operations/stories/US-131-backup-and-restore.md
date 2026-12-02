@@ -17,7 +17,7 @@ As an operator, I want scripted backups of the database and stored files and a t
 - Retention: delete backup folders older than `BACKUP_KEEP_DAYS` (default 14).
 - Target folder from `BACKUP_DIR` env (should be another disk or a network share).
 - `ops/restore.ps1` / `.sh`: stop app and worker, `pg_restore --clean --if-exists`, copy media back, run `manage.py migrate`, then `manage.py backup_counts` and compare with the manifest (fail loudly on mismatch).
-- `manage.py backup_counts` prints JSON counts for User, Team, Drawing, Version, Comment, AIReviewRun, UsageEvent.
+- `manage.py backup_counts` prints JSON counts for User, Team, ReviewFile, Version, Comment, AIRun, UsageEvent.
 - Runbook `ops/README.md`: schedule via Windows Task Scheduler (daily 02:00), how to restore, how to test a restore monthly.
 - No secrets in scripts; read env from `.env`.
 
@@ -33,7 +33,7 @@ Off-site encryption; point-in-time recovery.
 | ID | Level | Input / steps | Expected |
 |---|---|---|---|
 | TC-131-01 | unit | `backup_counts` command | JSON with the listed keys |
-| TC-131-02 | manual | backup → drop DB volume → restore | counts match manifest; a drawing opens in the viewer |
+| TC-131-02 | manual | backup → drop DB volume → restore | counts match manifest; a file opens in the viewer |
 | TC-131-03 | manual | retention with fake old folders | old folders removed |
 
 ## Agent hints

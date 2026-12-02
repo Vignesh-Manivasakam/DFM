@@ -18,8 +18,8 @@ Internal version (A-16): no email invitations. The admin adds an existing user, 
 ### API `POST /api/team/members/`
 Body `{"email": "...", "role": "member"}` (role default `member`). Admin only.
 - Email normalised to lowercase; must match `ALLOWED_EMAIL_DOMAINS` env list if set (e.g. `example.com`) → else 400.
-- User exists and has **no** team, or is alone in an auto-created team with no files → move them: delete the empty auto team, create membership. [ASSUMED]
-- User exists in another team with members or files → 400 `{"detail": "This user already belongs to another team."}`.
+- User exists and has **no** `Membership` → attach to `team` with `role` and ensure their personal drive exists (`D-40`).
+- User exists in another team → 400 `{"detail": "This user already belongs to another team."}`.
 - User doesn't exist → create inactive-password user (`set_unusable_password`), membership, personal drive. They log in via SSO (US-014) or an admin sets a password in the operator admin (US-130).
 - Already a member → 400.
 - Response 201 member object.
@@ -39,8 +39,8 @@ Sending emails; invite acceptance links; seat limits.
 | ID | Level | Input / steps | Expected |
 |---|---|---|---|
 | TC-023-01 | integration | new email | 201, user created with unusable password |
-| TC-023-02 | integration | existing user in empty auto team | moved; old team deleted |
-| TC-023-03 | integration | user in a team with files | 400 |
+| TC-023-02 | integration | existing user with no membership | attached to default team; personal drive created |
+| TC-023-03 | integration | user already in another team | 400 |
 | TC-023-04 | integration | duplicate member | 400 |
 | TC-023-05 | integration | disallowed domain | 400 |
 | TC-023-06 | integration | member role calls | 403 |
@@ -51,7 +51,7 @@ Sending emails; invite acceptance links; seat limits.
 1. Tests in `teams/tests/test_add_member.py`; component test `features/settings/AddMemberDialog.test.tsx`.
 2. Implement `services.add_member(team, email, role)`; view calls it; dialog uses `useAddMember()`.
 - Files: teams/services.py, teams/views.py, teams/urls.py, frontend/src/features/settings/AddMemberDialog.tsx, src/api/useTeam.ts.
-- Stop if: "has files" check needs the Drawing model and EPIC-04 isn't done — then treat "has files" as false and add a TODO test marked xfail referencing US-030.
+- Stop if: `teams.Membership` or `teams.Drive` from US-020 does not exist yet.
 - Verify: `cd backend && uv run pytest teams -q`.
 
 ## Dependencies

@@ -9,7 +9,7 @@ As a team member reviewing a drawing or model, I want to record my decision (app
 ## Evidence
 | Requirement | Source | Basis | Confidence |
 |---|---|---|---|
-| Review decision object fields: `id, drawing_version, decision, comment, is_ai, ai_recommendation, pen_version, ai_review_profile_name, ai_review_run, created_by, created_at, replies, reply_count, addressed_in_version_number, reactions, user_reactions, reaction_users` | EV `authenticated_query_cache_dump.json` query `["reviews", <version>]` | OBSERVED | High |
+| Review decision object fields: `id, file_version, decision, comment, is_ai, ai_recommendation, model_label (an observed model/version label field), ai_review_profile_name, ai_review_run, created_by, created_at, replies, reply_count, addressed_in_version_number, reactions, user_reactions, reaction_users` | EV `authenticated_query_cache_dump.json` query `["reviews", <version>]` | OBSERVED | High |
 | `decision: "comment"` on the AI decision | same | OBSERVED | High |
 | Human decision values `approve`, `request_changes` | `ai_recommendation` values (P3 §2.3, §2.6) and `Version.review_status` field (EV) | INFERRED | Medium |
 | `GET /api/reviews/?version=` | EV query key `reviews` | OBSERVED | High |
@@ -18,15 +18,9 @@ As a team member reviewing a drawing or model, I want to record my decision (app
 | `review_status` follows the latest human decision | — | INFERRED (field names) | Medium |
 | UI layout of the decision panel | — | ASSUMED | — |
 
-Observed AI decision (created by US-072):
-```json
-{"id":"bb7755e7-...","drawing_version":"6af21c56-...","decision":"comment",
- "comment":"The drawing is not ready for release: ...\n\nThe AI suggests requesting changes.",
- "is_ai":true,"ai_recommendation":"request_changes","pen_version":"2.2",
- "ai_review_profile_name":"a","ai_review_run":"ad0eb86b-...","created_by":null,
- "created_at":"2026-11-06T10:52:37.689399Z","replies":[],"reply_count":0,
- "addressed_in_version_number":null,"reactions":{},"user_reactions":[],"reaction_users":{}}
-```
+Reference capture & internal schema (captured vendor JSON omitted):
+- Raw capture: `evidence/authenticated_query_cache_dump.json` (`queryKey: ["reviews", ...]`)
+- Internal schema: `plan/01-architecture/data-model.md` (`ReviewDecision`, `Version`) and `plan/01-architecture/api-catalogue.md` (`Reviews, checklists` -> `GET /api/reviews/?version={id}`)
 
 ## Detailed requirements
 ### API
@@ -34,7 +28,7 @@ Observed AI decision (created by US-072):
 - `POST /api/reviews/` body `{"version":"<uuid>","decision":"approve"|"request_changes"|"comment","comment":"<text, optional, max 5000>"}` → `201` with the created object (`is_ai: false`, `ai_recommendation: null`, `ai_review_run: null`, `created_by` = user summary `{id, first_name, last_name, email}`).
   - Invalid `decision` → `400 {"detail":"Invalid decision."}`.
   - `decision: "comment"` with empty `comment` → `400 {"detail":"A comment is required."}` [ASSUMED].
-- `GET /api/drawings/{id}/` version objects now return `review_status` (`approve` | `request_changes` | `comment` | null), `reviewed_by` (user summary or null), `reviewed_at`.
+- `GET /api/files/{id}/` version objects now return `review_status` (`approve` | `request_changes` | `comment` | null), `reviewed_by` (user summary or null), `reviewed_at`.
 ### Data
 - Reuse the `ReviewDecision` model from US-072 (`reviews/models.py`). If US-072 put it elsewhere, use that location; don't create a second model.
 - In `reviews/services.py`, `create_human_decision(user, version, decision, comment)` creates the row, then sets `version.review_status = decision`, `reviewed_by = user`, `reviewed_at = now` [INFERRED]. AI decisions never touch these fields.
@@ -45,17 +39,17 @@ Observed AI decision (created by US-072):
   - Buttons "Approve", "Request changes", "Comment" open a small form with a textarea and Submit/Cancel.
   - Empty state: "No review decisions yet."
   - Loading state: skeleton lines. Error state: "Couldn't load review decisions." + Retry.
-  - After submit: invalidate the `["reviews", versionId]` and `["drawing", drawingId]` queries.
+  - After submit: invalidate the `["reviews", versionId]` and `["file", fileId]` queries.
 - The version badge in the header (US-041) shows a small status chip when `review_status` is set: "Approved" (green) or "Changes requested" (orange) [ASSUMED].
 ### Permissions
-- Roles `admin` and `member` (`can_work_on_drawings`) may list and create. `billing_admin` → 403.
+- Roles `admin` and `member` (`can_work_on_files`) may list and create. `billing_admin` → 403.
 - Version of another team → 404.
 
 ## Acceptance criteria
 1. Given a version with an AI decision, when I GET `/api/reviews/?version=<id>`, then I get the AI decision with `is_ai: true`.
 2. Given I'm a member, when I POST `{decision:"approve"}`, then I get 201, and the version's `review_status` is `approve` with me as `reviewed_by`.
-3. Given two human decisions, when I fetch the drawing, then `review_status` equals the newer one.
-4. Given an AI decision is created after a human one, when I fetch the drawing, then `review_status` is unchanged.
+3. Given two human decisions, when I fetch the file, then `review_status` equals the newer one.
+4. Given an AI decision is created after a human one, when I fetch the file, then `review_status` is unchanged.
 5. Given I'm a billing admin, when I POST, then I get 403.
 6. Given a version of another team, when I GET or POST, then I get 404.
 7. Given the viewer, when I click "Request changes", enter text and submit, then the decision appears in the list without a page reload.

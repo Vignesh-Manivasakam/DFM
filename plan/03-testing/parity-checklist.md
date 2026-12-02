@@ -30,14 +30,14 @@ Test files: `sample-1page.pdf`, `sample-3page.pdf`, `sample.dxf`, `plate-4holes.
 - [ ] P-24 Annotated PDF: numbered pins + comment table (compare layout and included comments).
 
 ## After EPIC-07/08/09 (AI review)
-- [ ] P-30 Run dialog options (profile, extra instructions, depth) — record vendor options.
+- [ ] P-30 Run dialog options (profile, extra instructions, `review_mode`) — record options.
 - [ ] P-31 Progress shown while running; findings appear without reload. Compare duration (vendor ~34 s for 1 page).
 - [ ] P-32 Each finding: text, confidence, suggested fix; pin near the right feature (count how many of N land on the right feature in each product).
 - [ ] P-33 AI summary and recommendation shown as a review entry.
 - [ ] P-34 Thumbs up/down and dismiss behave the same.
 - [ ] P-35 Assistant question in a thread: 👀 while answering, answer in thread, questions-left counter.
-- [ ] P-36 Review profiles page: tabs Drawings / 3D CAD, default "General analysis", create/edit/delete/reorder.
-- [ ] P-37 Drafting wizard: same four focus options; draft starts with "Focus:".
+- [ ] P-36 Review profiles page: tabs Drawings / 3D CAD, default "Standard Review", create/edit/delete/reorder.
+- [ ] P-37 Drafting wizard: same four focus options; draft starts with "## Review Scope".
 - [ ] P-38 Reference library: upload limit text, list.
 - [ ] P-39 Usage history: one row per review, assistant questions at 0.
 
@@ -62,10 +62,10 @@ Test files: `sample-1page.pdf`, `sample-3page.pdf`, `sample.dxf`, `plate-4holes.
 | Gap | Unblocks | Where the steps are |
 |---|---|---|
 | G7 3D review + finding JSON | US-103, US-114 | US-103 story |
-| G3 failed/light/readout/new version | US-043, US-058, US-077, US-124 | those stories |
+| G3 failed/quick/readout/new version | US-043, US-058, US-077, US-124 | those stories |
 | G2 write payloads (pin, cloud, feedback body, react) | confirms US-051–US-057, US-074 | `docs/replica-plan.md` §5 G2 |
 | G10 sharing and guest view | US-120, US-121 | US-120 story |
-| G11 packages, binders, review requests | US-091, US-122, US-123 | those stories |
+| G11 packages, sheet sets, review requests | US-091, US-122, US-123 | those stories |
 | G4 ZIP, >10 pages | US-039, US-123 | those stories |
 | G5 reference citation | US-085 | US-085 story |
 | G13 emails | US-094 | US-094 story |

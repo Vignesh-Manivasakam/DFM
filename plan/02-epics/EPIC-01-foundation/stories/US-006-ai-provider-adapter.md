@@ -37,12 +37,12 @@ class AIProvider(Protocol):
 ```
 - `complete_json` validates the parsed output against `schema` with `jsonschema`; on parse/validation failure it retries once with the error appended, then raises `AIProviderError("The AI response could not be read.")`.
 ### Selection (`backend/ai/providers/__init__.py`)
-`get_provider(feature: str) -> AIProvider`: reads `AI_FEATURE_<FEATURE_UPPER>_PROVIDER`, else `LLM_PROVIDER`; values `fake | frontier | local`; unknown value → `ImproperlyConfigured`. Feature names used by later stories: `drawing_review`, `model_review`, `pen_answer`, `profile_draft`, `reference_embed`.
+`get_provider(feature: str) -> AIProvider`: reads `AI_FEATURE_<FEATURE_UPPER>_PROVIDER`, else `LLM_PROVIDER`; values `fake | frontier | local`; unknown value → `ImproperlyConfigured`. Feature names used by later stories: `drawing_review`, `model_review`, `assistant_reply`, `profile_draft`, `reference_embed`.
 ### Fake (`fake.py`)
 - Loads `backend/ai/fixtures/<feature>.json`; for `complete_json` returns `data` = file content; for `complete_text` returns the file's `"text"` key; `embed` returns deterministic vectors (length 8, from a hash of the text).
 - Missing fixture → `AIProviderError("No fake fixture for feature <name>")`.
 - tokens_in = len(prompt)//4, tokens_out = len(text)//4, duration_ms = 0, model = `"fake"`.
-- Ship fixtures: `drawing_review.json`, `pen_answer.json`, `profile_draft.json`, `model_review.json` (shapes are defined in their stories; for now each is a minimal valid example, e.g. `drawing_review.json` = `{"summary":"Fake summary.","recommendation":"request_changes","findings":[{"page":1,"issue":"Fake issue","x_percent":50.0,"y_percent":40.0,"confidence":"High","suggested_fix":"Fake fix","analyzer":"general"}]}`).
+- Ship fixtures: `drawing_review.json`, `assistant_reply.json`, `profile_draft.json`, `model_review.json` (shapes are defined in their stories; for now each is a minimal valid example, e.g. `drawing_review.json` = `{"summary":"Fake summary.","recommendation":"request_changes","findings":[{"page":1,"issue":"Fake issue","x_percent":50.0,"y_percent":40.0,"confidence":"High","suggested_fix":"Fake fix","analyzer":"general"}]}`).
 ### Frontier (`frontier.py`)
 - Env: `LLM_FRONTIER_BASE_URL`, `LLM_FRONTIER_API_KEY`, `LLM_FRONTIER_MODEL`, `LLM_FRONTIER_VISION_MODEL`, `LLM_FRONTIER_API_STYLE` (`openai` | `anthropic`, default `openai`; ASSUMED, OQ-04).
 - Uses `httpx` directly (no vendor SDK required); timeout 180 s; images sent base64 PNG in the style's message format; the vision model is used when `images` is non-empty.

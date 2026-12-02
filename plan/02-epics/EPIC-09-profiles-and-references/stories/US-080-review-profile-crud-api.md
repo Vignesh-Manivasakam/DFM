@@ -15,23 +15,19 @@ As a team admin, I want to store review instructions as named profiles, so that 
 | Create/update/delete endpoints | E §4.2 | INFERRED (standard REST) | Medium |
 | Who may edit profiles | — | ASSUMED: admins and members ("work on files") | — |
 
-Observed list excerpt:
-```json
-{"review_profiles":[{"id":"<uuid>","name":"a","instructions":"Focus:\nWelds.","library_key":null,"file_kind":"drawing",
-   "is_starter":false,"position":0,"reference_document_ids":[],"created_at":"...","updated_at":"...",
-   "created_by":{"id":6173,"email":"...","first_name":"V","last_name":"M"},"updated_by":{"id":6173,"email":"...","first_name":"V","last_name":"M"}}],
- "max_length":5000,"max_profiles":100,"feature_available":true}
-```
+Reference capture & internal schema (captured vendor JSON omitted):
+- Raw capture: `evidence/authenticated_query_cache_dump.json` (`queryKey: ["aiReviewProfiles"]`)
+- Internal schema: `plan/01-architecture/data-model.md` (`ReviewProfile`) and `plan/01-architecture/api-catalogue.md` (`Profiles, references` -> `GET /api/review-profiles/`)
 
 ## Detailed requirements
 ### Data (app `profiles`)
 `ReviewProfile` per data-model.md. `position` int, ordering by `(file_kind, position, created_at)`. `reference_documents` M2M to `ReferenceDocument` (model created in US-084; until then keep the M2M out and return `reference_document_ids: []`) — add the M2M in US-084.
 ### API
-- `GET /api/ai-review-profiles/?file_kind=drawing|cad` (no param = all) → observed wrapper shape.
-- `POST /api/ai-review-profiles/ {name (1–100), instructions (1–5000), file_kind}` → 201 profile; `position` = last + 1. 101st profile in the team → 400 `{"detail":"Your team has reached the limit of 100 profiles."}`.
-- `PATCH /api/ai-review-profiles/<id>/ {name?, instructions?}` → 200; sets `updated_by`. `file_kind` can't change (400).
-- `DELETE /api/ai-review-profiles/<id>/` → 204. Runs keep their snapshots (`review_profile_name`, `custom_instructions`), FK set null.
-- `POST /api/ai-review-profiles/reorder/ {"file_kind","ids":[...]}` → 200; ids must be exactly the team's profiles of that kind, else 400.
+- `GET /api/review-profiles/?file_kind=drawing|cad` (no param = all) → observed wrapper shape.
+- `POST /api/review-profiles/ {name (1–100), instructions (1–5000), file_kind}` → 201 profile; `position` = last + 1. 101st profile in the team → 400 `{"detail":"Your team has reached the limit of 100 profiles."}`.
+- `PATCH /api/review-profiles/<id>/ {name?, instructions?}` → 200; sets `updated_by`. `file_kind` can't change (400).
+- `DELETE /api/review-profiles/<id>/` → 204. Runs keep their snapshots (`review_profile_name`, `custom_instructions`), FK set null.
+- `POST /api/review-profiles/reorder/ {"file_kind","ids":[...]}` → 200; ids must be exactly the team's profiles of that kind, else 400.
 - Permissions: admin and member; billing_admin 403; other team 404.
 
 ## Acceptance criteria

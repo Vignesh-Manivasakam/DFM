@@ -3,20 +3,20 @@
 Product: both (US-123 is A only)
 
 ## Goal
-Let users share files with teammates, and group files into packages (a 3D model with its drawings) and binders (multi-sheet drawing sets). Add revision compare. All five stories wait for live captures or a decision. This epic only records what is known and what must be captured.
+Let users share files with teammates, and group files into packages (a 3D model with its drawings) and sheet sets (multi-sheet drawing sets). Add revision compare.
 
 ## Scope
-**In (once unblocked):** per-file access for teammates; link sharing (only if OQ-08 allows it); packages with approval counts; binders that split PDFs of more than 10 pages into sheets; side-by-side or overlay compare of two versions.
+**In:** per-file access for teammates (`US-120`); packages with approval counts (`US-122`); sheet sets that split PDFs of more than `SHEET_SET_PAGE_THRESHOLD` pages into individual sheets (`US-123`); side-by-side or overlay compare of two versions (`US-124`, `DECISION-NEEDED`). Link sharing / guest access (`US-121`) is out of scope per `D-30`.
 **Out:** external supplier portals, RFQ/quote workflows (P2 §2.10 payloads are doubtful, see `docs/replica-plan.md` §1.1), upload requests (`/api/upload-requests/`), public API.
 
 ## Stories in build order
 | ID | Title | Status | Unblocked by |
 |---|---|---|---|
-| US-120 | Share a file with teammates | BLOCKED-BY-DATA | capture G10 |
+| US-120 | Share a file with teammates | READY (D-30) | same-team access list |
 | US-121 | Link sharing and guest view | DECISION-NEEDED | OQ-08, then capture G10 |
-| US-122 | Packages (model + drawings) | BLOCKED-BY-DATA | capture G11 (packages) |
-| US-123 | Binders (multi-sheet sets) | BLOCKED-BY-DATA | captures G4 step 4, G11 (binders) |
-| US-124 | Revision compare | BLOCKED-BY-DATA | capture G3 step 5 / G11 step 7 |
+| US-122 | Packages (model + drawings) | READY | model + drawings release package |
+| US-123 | Sheet sets (multi-sheet sets) | READY | multi-page PDF split into sheets |
+| US-124 | Revision compare | DECISION-NEEDED | OQ-21 |
 
 ## Exit criteria
 1. Each story has been moved to READY (with the captured payloads inlined) or explicitly descoped in `plan/04-open-questions/decisions-log.md`.

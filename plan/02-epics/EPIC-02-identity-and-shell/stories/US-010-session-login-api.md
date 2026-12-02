@@ -15,13 +15,9 @@ As a user, I want to log in with email and password and stay logged in, so that 
 | `GET /api/auth/csrf/` sets the cookie | — | ASSUMED (an SPA needs it) | — |
 | Rate limit on failed logins | — | ASSUMED | — |
 
-Observed `me` excerpt. We drop `phone`, `marketing_opt_in`, the impersonation fields and `organization`; `google_linked` becomes `sso_linked`:
-```json
-{"id": 6173, "username": "user@example.com", "email": "user@example.com", "first_name": "V", "last_name": "M",
- "language": "en", "is_superuser": false, "has_usable_password": false, "google_linked": true,
- "team": {"id": "<uuid>", "name": "a", "plan": "free"}, "role": "admin",
- "email_on_new_review": true, "avatar": "", "onboarding_completed": true}
-```
+Reference capture & internal schema (captured vendor JSON omitted; we drop `phone`, `marketing_opt_in`, impersonation fields, and `organization`, and rename `google_linked` to `sso_linked`):
+- Raw capture: `evidence/authenticated_query_cache_dump.json` (`queryKey: ["me"]`)
+- Internal schema: `plan/01-architecture/data-model.md` (`User`) and `plan/01-architecture/api-catalogue.md` (`Platform` -> `GET /api/auth/me/`)
 
 ## Detailed requirements
 ### API (app `accounts`)

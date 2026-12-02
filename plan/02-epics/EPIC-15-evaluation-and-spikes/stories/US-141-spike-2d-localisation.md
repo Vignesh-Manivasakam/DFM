@@ -14,11 +14,11 @@ As the product owner, I want to know how accurately AI findings land on the righ
 | Candidate methods (CV/OCR catalogue, vector text) | P1 §4.3 (design options) | ASSUMED as hypotheses | — |
 
 ## Question
-Which approach gives the best localisation hit rate on our evaluation set at acceptable cost: (A) model outputs x/y directly on full pages (US-071 baseline); (B) higher resolution via 2×2 page tiles with tile-relative coordinates mapped back; (C) baseline + snapping to the nearest text box extracted from the PDF (pypdfium2 text with positions; OCR via PaddleOCR only for scanned pages) that matches numbers/words quoted in the finding.
+Which approach gives the best localisation hit rate on our evaluation set at acceptable cost: (A) model outputs x/y directly on full pages (US-071 baseline); (B) higher resolution via 2×2 page tiles with tile-relative coordinates mapped back; (C) baseline + normalized PDF text spans & percent bounding boxes extracted via `pypdfium2` alongside page PNGs (with OCR via PaddleOCR only for scanned pages) to snap coordinates to the nearest matching text box.
 
 ## Method
 1. Use US-140 with the drawings set (≥20 drawings, labelled).
-2. Run A, B, C with the same frontier vision model and prompt family (B and C need small prompt variants kept in `spikes/localisation/`).
+2. Run A, B, C with the same frontier vision model and prompt family (using the `pypdfium2` text-span payload from US-071 alongside page PNGs for C; B and C prompt variants kept in `spikes/localisation/`).
 3. Record: localisation hit rate, recall, precision, tokens, latency, cost per page.
 4. Also run A with two image sizes (`AI_PAGE_MAX_PX` 2048 vs 3072).
 
@@ -42,6 +42,7 @@ Training custom detection models (P1 §4 design) — only mention if all methods
 | TC-141-01 | unit | tile → page coordinate mapping (tile (1,0) of 2×2, point 50/50) | page (75, 25) |
 | TC-141-02 | unit | snapping picks the text box containing the quoted value | expected box centre |
 | TC-141-03 | manual | report reviewed by PO | accepted / rejected in decisions log |
+| TC-141-04 | unit | normalized `pypdfium2` text-span + bbox extraction helper | text spans carry valid `[0, 100]` top-left percent bounding boxes matching page PNGs |
 
 ## Agent hints
 - Files: spikes/localisation/run_variants.py, tiles.py, snap.py, tests, eval/results/spike-141-localisation.md.

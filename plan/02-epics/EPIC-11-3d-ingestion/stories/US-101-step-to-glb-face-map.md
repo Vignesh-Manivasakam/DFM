@@ -15,12 +15,9 @@ As an engineer, I want my STEP model converted into a web mesh that knows which 
 | One mesh per part + face map (option B) | DR-10 | PROVISIONAL (spike US-142) | — |
 | Draco compression | P1 §3.6 | OBSERVED (vendor) — not needed for v1 | — |
 
-Observed model-info (P3 §2.6):
-```json
-{"pmi":[],"tree":[{"id":"n0","name":"mounting-bracket","part":0}],"unit":"mm",
- "parts":[{"name":"Open CASCADE STEP translator 7.9 1","faces":10}],"stats":{"parts":1,"triangles":444},"format":1,"pmi_unit":"mm"}
-```
-Note: the observed `parts[0].name` is the STEP translator string, not a real part name. We use the STEP product name (or the file name if empty).
+Reference & internal schema (captured vendor JSON omitted):
+- Reference report: `LIVE_TRANSACTIONS_ORCHESTRATION_REPORT.md` §2.6 (3D STEP conversion `model-info` shape)
+- Internal schema (`GET /api/versions/{id}/model-info/` -> `200`, per `data-model.md` `Version.model_info` and `api-catalogue.md` `Files and versions`): `{"pmi": [], "tree": [{"id": str, "name": str, "part": int}], "unit": "mm", "parts": [{"name": str, "faces": int}], "stats": {"parts": int, "triangles": int}, "format": 1, "pmi_unit": "mm"}`. Populate `parts[].name` from the STEP product name (falling back to the uploaded file name if empty).
 
 ## Detailed requirements
 ### Pipeline `cad/pipeline.py::step_to_web(version)`
@@ -30,7 +27,7 @@ Note: the observed `parts[0].name` is the STEP translator string, not a real par
 4. Write one glTF mesh per part (single primitive with POSITION, NORMAL, indices) using `trimesh` or `pygltflib`, node name = part name; save `glb_file`.
 5. Write `faces.json`: `{"version":1,"parts":[{"part":0,"node":"<name>","faces":[{"id":"face-0","start":0,"count":24,"type":"plane","area_mm2":4800.0,"center":[x,y,z],"normal":[nx,ny,nz]|null,"radius_mm":null}]}]}` where `start`/`count` are triangle ranges in that part's index buffer; `type` from `BRepAdaptor_Surface.GetType()` (plane, cylinder, cone, sphere, torus, bspline, other); `normal` only for planes, `radius_mm` only for cylinders/cones(ref radius)/spheres. Store as `faces_file`.
 6. `model_info` JSON in the observed shape: `tree` from XCAF labels (`n0`, `n1`…), `parts[{name, faces}]`, `stats{parts, triangles}`, `unit:"mm"`, `pmi:[]` (PMI out of v1), `format:1`, `pmi_unit:"mm"`.
-7. `glb_status="completed"`; on exception `failed` + short `glb_error` (e.g. "The STEP file could not be read.").
+7. `glb_status="completed"` (`glb_error_code=null`); on failure set `glb_status="failed"`, short human-readable `glb_error`, and structured `glb_error_code` (`unreadable_file` for corrupt/invalid STEP, `external_references` for unresolved external assembly references, `too_complex` when triangle/face ceiling is exceeded, `conversion_timeout` on soft time limit).
 ### API
 `GET /api/versions/<id>/glb/` (model/gltf-binary), `/faces/` (JSON), `/model-info/` (JSON) — team-scoped, 404 while not completed.
 
@@ -39,7 +36,7 @@ Note: the observed `parts[0].name` is the STEP translator string, not a real par
 2. The triangle ranges in `faces.json` exactly partition the index buffer (no gaps, no overlaps).
 3. Face ids are stable: converting the same file twice gives identical `faces.json`.
 4. The GLB loads in `trimesh.load` with the same triangle count as `stats.triangles`.
-5. A corrupt STEP fails with a readable `glb_error`.
+5. A corrupt or failing STEP sets `glb_status="failed"` with a readable `glb_error` and matching `glb_error_code`.
 
 ## Out of scope
 Draco/meshopt compression; PMI; cross-revision face matching (P1 §6.2 signature idea is a design, not evidence).
@@ -54,6 +51,7 @@ Draco/meshopt compression; PMI; cross-revision face matching (P1 §6.2 signature
 | TC-101-05 | pipeline | truncated STEP | failed, glb_error set |
 | TC-101-06 | integration | GET glb / faces / model-info after eager conversion | 200 with right content types |
 | TC-101-07 | integration | other team | 404 |
+| TC-101-08 | unit / integration | unreadable STEP / unresolved external refs / complexity cap / soft timeout | populates `glb_error_code` (`unreadable_file`, `external_references`, `too_complex`, `conversion_timeout`) + `glb_error` |
 
 ## Agent hints
 1. Write the pipeline tests first using the US-100 fixture generator.

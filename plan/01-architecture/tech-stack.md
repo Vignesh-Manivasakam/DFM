@@ -49,7 +49,7 @@ Options: PostgreSQL · SQLite · SQL Server. PostgreSQL: ++ JSONB for review res
 | Dramatiq + Redis | + | + | + | + |
 | Postgres-backed queue (Procrastinate) | + | ++ | + | 0 |
 
-**Why:** the jobs (DXF→PDF, STEP→GLB, AI review, Pen answer) need time limits, retries and per-queue concurrency (one GPU queue). Celery is the most documented choice. Every job goes through one wrapper (US-013), so swapping the runner later touches one module.
+**Why:** the jobs (DXF→PDF, STEP→GLB, AI review, Assistant reply) need time limits, retries and per-queue concurrency (one GPU queue). Celery is the most documented choice. Every job goes through one wrapper (US-013), so swapping the runner later touches one module.
 **Would change if:** hosting must be native Windows without Docker. Then use `django-tasks` or Procrastinate; cost is low thanks to the wrapper.
 
 ## DR-05 Real-time updates — **HTTP polling, no WebSockets**
@@ -132,7 +132,7 @@ Options: uv · poetry · pip + venv; npm · pnpm. uv is fast, gives one lockfile
 
 ## DR-17 API style — **REST under `/api/`, trailing slashes, DRF conventions; errors as `{"detail": "..."}` with optional `"code"`**
 
-Observed: the web app uses `/api/...` with session auth (E §1, EV perf entries), and 404s return `{"detail": "No Drawing matches the given query."}` (EV `authenticated_draft_detail.json`). DRF produces this shape by default. Resource names follow the observed paths where we have them (e.g. `/api/comments/{id}/resolve/`), so the parity checklist stays meaningful. A separate public `/api/v1/` with API keys is out of v1 (scope doc).
+Observed: the web app uses `/api/...` with session auth (E §1, EV perf entries), and 404s return `{"detail": "No ReviewFile matches the given query."}` (EV `authenticated_draft_detail.json`). DRF produces this shape by default. Resource names follow the observed paths where we have them (e.g. `/api/comments/{id}/resolve/`), so the parity checklist stays meaningful. A separate public `/api/v1/` with API keys is out of v1 (scope doc).
 
 ## DR-18 Billing — **no payment integration; an internal usage ledger with optional team quotas** (quota policy PROVISIONAL, OQ-05)
 

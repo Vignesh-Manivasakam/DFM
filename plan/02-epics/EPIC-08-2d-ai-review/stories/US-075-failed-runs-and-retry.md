@@ -16,7 +16,7 @@ As an engineer, I want a clear message when a review fails and a way to retry, s
 
 ## Detailed requirements
 ### Backend
-- Retry = a normal new run: `POST /api/versions/<id>/ai-review/` with the same profile and instructions (the client sends them from the failed run's `review_profile_id`/`custom_instructions`). The failed run was refunded (US-061).
+- Retry = a normal new run: `POST /api/versions/<id>/ai-runs/` with the same profile and instructions (the client sends them from the failed run's `review_profile_id`/`custom_instructions`). The failed run was refunded (US-061).
 - Stale-run sweep: management command `uv run python manage.py fail_stale_runs` and a Celery beat-free approach: `start_review` and the status endpoint both call `ai.services.fail_if_stale(run)` which marks `pending|running` runs older than `AI_RUN_STALE_MINUTES` (default 15) as failed with error "The review timed out." (and refunds). The 409 "already running" check ignores stale runs after marking them.
 - Error texts users may see (from `AIProviderError`): "AI provider is not configured.", "The AI response could not be read.", "The review timed out.", "Drawings with more than 10 pages are not supported yet.", generic "The review failed. Please try again."
 ### UI

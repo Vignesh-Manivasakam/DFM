@@ -10,23 +10,18 @@ As an engineer, I want each AI finding to appear as a pinned comment and the AI'
 | Requirement | Source | Basis | Confidence |
 |---|---|---|---|
 | Findings materialised as comments; `comment_id` in each finding | P3 §2.3; P1 §2.9 (V1Finding `comment_id`) | OBSERVED | High |
-| AI comment fields `source:"ai", ai_confidence, ai_suggested_fix, ai_dismissed:false, pen_version, ai_review_profile_name, ai_review_run, shape:"pin"` | EV comments query | OBSERVED | High |
-| AI review decision `{decision:"comment", comment:"<summary>\n\nThe AI suggests requesting changes.", is_ai:true, ai_recommendation:"request_changes", pen_version, ai_review_profile_name, ai_review_run}` | EV reviews query | OBSERVED | High |
+| AI comment fields `source:"ai", ai_confidence, ai_suggested_fix, ai_dismissed:false, model_label (an observed model/version label field), ai_review_profile_name, ai_review_run, shape:"pin"` | EV comments query | OBSERVED | High |
+| AI review decision `{decision:"comment", comment:"<summary>\n\nThe AI suggests requesting changes.", is_ai:true, ai_recommendation:"request_changes", model_label, ai_review_profile_name, ai_review_run}` | EV reviews query | OBSERVED | High |
 | `GET /api/reviews/?version=` | EV query key `reviews` | OBSERVED | High |
 
-Observed AI review object:
-```json
-{"id":"<uuid>","drawing_version":"<uuid>","decision":"comment",
- "comment":"The drawing is not ready for release: ... \n\nThe AI suggests requesting changes.",
- "is_ai":true,"ai_recommendation":"request_changes","pen_version":"2.2","ai_review_profile_name":"a",
- "ai_review_run":"<uuid>","created_by":null,"replies":[],"reply_count":0,"addressed_in_version_number":null,
- "reactions":{},"user_reactions":[],"reaction_users":{}}
-```
+Reference capture & internal schema (captured vendor JSON omitted):
+- Raw capture: `evidence/authenticated_query_cache_dump.json` (`queryKey: ["reviews", ...]`)
+- Internal schema: `plan/01-architecture/data-model.md` (`ReviewDecision`) and `plan/01-architecture/api-catalogue.md` (`Reviews, checklists` -> `GET /api/reviews/?version={id}`)
 
 ## Detailed requirements
 ### Service `ai/materialise.py::materialise_drawing_review(run)` — called by `execute_run` after the handler succeeds, inside one transaction
-1. For each finding: create `Comment(drawing_version, page, x_percent, y_percent, shape="pin", text=issue, status="open", source="ai", ai_confidence, ai_suggested_fix, ai_dismissed=False, from_analyzers, pen_version=settings.AI_MODEL_LABEL, ai_review_profile_name=run.review_profile_name, ai_review_run=run, created_by=None)`; write the new `comment_id` back into `run.results.findings[i]`.
-2. Create `ReviewDecision(decision="comment", comment=summary + suffix, is_ai=True, ai_recommendation=recommendation, ai_review_run=run, created_by=None)`. Suffix: `"\n\nThe AI suggests requesting changes."` for request_changes; `"\n\nThe AI suggests approving."` for approve [second text ASSUMED].
+1. For each finding: create `Comment(file_version, page, x_percent, y_percent, shape="pin", text=issue, status="open", source="ai", ai_confidence, ai_suggested_fix, ai_dismissed=False, from_analyzers, model_label=settings.AI_MODEL_LABEL, ai_review_profile_name=run.review_profile_name, ai_review_run=run, created_by=None)`; write the new `comment_id` back into `run.results.findings[i]`.
+2. Create `ReviewDecision(decision="comment", comment=summary + suffix, is_ai=True, ai_recommendation=recommendation, ai_review_run=run, created_by=None)`. Suffix: `"\n\nAutomated Verdict: Request Changes"` for request_changes; `"\n\nAutomated Verdict: Approve"` for approve.
 3. AI decisions never change `Version.review_status` (that's for human decisions, US-090).
 4. If materialisation fails, the run is marked failed and nothing is half-created (transaction).
 ### Data
@@ -51,7 +46,7 @@ UI (US-073); feedback/dismiss (US-074); human decisions (US-090).
 | TC-072-02 | integration | decision created | `is_ai`, suffix text by recommendation |
 | TC-072-03 | integration | force exception on 2nd comment | 0 comments, run failed |
 | TC-072-04 | integration | GET reviews other team | 404 for version |
-| TC-072-05 | unit | approve suffix | "The AI suggests approving." |
+| TC-072-05 | unit | approve suffix | "Automated Verdict: Approve" |
 | TC-072-06 | integration | review_status before/after | unchanged |
 
 ## Agent hints

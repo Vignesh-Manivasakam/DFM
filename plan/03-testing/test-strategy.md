@@ -21,8 +21,8 @@
 
 ## 3. Test data
 - **Fixture files** (committed, small, our own): `sample-1page.pdf`, `sample-3page.pdf` (generated with reportlab by a fixture helper), `sample.dxf` (generated with ezdxf), `plate-4holes.step` (generated with OCP in a helper: 80×60×5 mm with 4 × Ø4.2 holes → 10 faces), `not-a-pdf.pdf` (text bytes), `oversize` files created on the fly with sparse writes.
-- **Factories:** `UserFactory`, `TeamFactory`, `MembershipFactory(role=...)`, `DrawingFactory`, `VersionFactory`, `CommentFactory`, `AIReviewRunFactory`.
-- **Fake AI fixtures:** `backend/ai/fixtures/<feature>/<name>.json`, e.g. `drawing_review/two_findings.json`, `drawing_review/invalid_json.txt`, `pen_answer/simple.json`.
+- **Factories:** `UserFactory`, `TeamFactory`, `MembershipFactory(role=...)`, `ReviewFileFactory`, `VersionFactory`, `CommentFactory`, `AIRunFactory`.
+- **Fake AI fixtures:** `backend/ai/fixtures/<feature>/<name>.json`, e.g. `drawing_review/two_findings.json`, `drawing_review/invalid_json.txt`, `assistant_reply/simple.json`.
 - **E2E seed:** `uv run python manage.py seed_dev` creates `test@example.com` (password from `DEV_SEED_PASSWORD`), a second user in another team for isolation tests, and one uploaded sample drawing.
 - **Evaluation set:** internal drawings and STEP files with labelled defects, kept outside git if confidential (`EVAL_DATA_DIR`). Format defined in US-140.
 - No company drawings in fixtures or e2e.

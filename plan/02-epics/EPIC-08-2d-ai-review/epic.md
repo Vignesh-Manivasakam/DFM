@@ -7,7 +7,7 @@ A user runs an AI review on a drawing version. The worker sends the page images 
 
 ## Scope
 **In:** page rasterisation; our own review prompt and JSON schema; validation; findings → comments; AI review decision; run dialog with polling; feedback and dismiss; failure and retry; assistant mentions in replies with a per-user question quota; multi-page finding navigation.
-**Out:** light depth (US-077, blocked); profile picker (US-086, EPIC-09); reference documents (US-085); 3D reviews (EPIC-11/12); title-block readout (US-043); result caching (`cache_hit` is always false in v1); custom instructions per run in the UI.
+**Out:** profile picker (US-086, EPIC-09); reference documents (US-085); 3D reviews (EPIC-11/12); title-block readout (US-043); result caching (`cache_hit` is always false in v1); custom instructions per run in the UI.
 
 ## Stories in build order
 | Order | ID | Title | Status | Size |
@@ -20,7 +20,7 @@ A user runs an AI review on a drawing version. The worker sends the page images 
 | 6 | US-075 | Failed runs and retry | READY | S |
 | 7 | US-076 | Ask the assistant with @ai in a reply | READY | M |
 | 8 | US-078 | Multi-page findings navigation | READY | S |
-| — | US-077 | Light review depth | BLOCKED-BY-DATA | S |
+| — | US-077 | Quick screening review mode (`quick`) | READY | S |
 
 ## Runnable milestone (M4)
 After US-073: with `LLM_PROVIDER=fake`, upload a PDF, click **Run AI review**, watch the status move from `pending` to `completed`, and see the AI pins plus the summary in the sidebar. With frontier keys set (eval environment), the same flow runs on a real model.
@@ -30,4 +30,4 @@ After US-073: with `LLM_PROVIDER=fake`, upload a PDF, click **Run AI review**, w
 2. The Playwright spec `frontend/e2e/ai-review.spec.ts` covers: run review, then findings visible, then thumbs up, dismiss, resolve, then `@ai` question answered.
 3. A failed provider call ends in `failed`, with a readable message and a working retry.
 4. One manual run on 5 drawings from the evaluation set (US-140) with the frontier provider gives valid JSON every time (or the retry recovers it).
-5. No vendor names ("Pen", "@pen") and no vendor prompt text appear in code or UI.
+5. No vendor assistant names or mention handles and no vendor prompt text appear in code or UI.

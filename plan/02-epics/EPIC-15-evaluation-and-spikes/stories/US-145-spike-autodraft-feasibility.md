@@ -44,11 +44,11 @@ Editor, exports, threads detection.
 | TC-145-02 | manual | engineer rating | recorded |
 
 ## Agent hints
-- Don't start until OQ-09 says (b) or (c).
+- Approved for v1 feasibility spike under `D-31`; gates `EPIC-16`.
 - Files: spikes/autodraft/*.py, eval/results/spike-145-autodraft.md.
 
 ## Dependencies
-US-101, US-140; decision OQ-09.
+US-101, US-140; decision D-31.
 
 ## Context pack
 - this story; evidence/autodraft_generated_sample.json (structure reference only)

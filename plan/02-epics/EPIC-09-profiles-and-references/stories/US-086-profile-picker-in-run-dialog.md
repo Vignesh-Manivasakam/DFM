@@ -10,20 +10,20 @@ As an engineer, I want to pick a review profile when I start a review, so that t
 | Requirement | Source | Basis | Confidence |
 |---|---|---|---|
 | Run request `{review_profile_id}` | P3 §2.3 | OBSERVED | High |
-| Last chosen profile remembered in the browser | EV localStorage key `clearhandoff_selected_instruction_set` = profile id | INFERRED | Medium |
+| Last chosen profile remembered in the browser | EV `evidence/authenticated_query_cache_dump.json` / browser state (an observed localStorage selection key) | INFERRED | Medium |
 | "General analysis" default option | EV settings text | OBSERVED | High |
 
 ## Detailed requirements
-- In the run dialog (US-073): a select "Review profile" listing "General analysis (default)" then the team's profiles for the file's kind (`drawing` for PDF/DXF, `cad` for models), in `position` order. Below it, a read-only preview of the selected profile's instructions (first 5 lines).
+- In the run dialog (US-073): a select "Review profile" listing "Standard Review (default)" then the team's profiles for the file's kind (`drawing` for PDF/DXF, `cad` for models), in `position` order. Below it, a read-only preview of the selected profile's instructions (first 5 lines).
 - Remember the last selection per file kind in localStorage under our own key `reviewhub.selectedProfile.<file_kind>`; ignore it if the profile no longer exists.
-- Start sends `review_profile_id` (omitted for General analysis).
+- Start sends `review_profile_id` (omitted for Standard Review).
 - Link "Manage profiles" → `/settings/review-profiles`.
 
 ## Acceptance criteria
-1. The select lists General analysis plus the team's profiles of the right kind.
+1. The select lists Standard Review plus the team's profiles of the right kind.
 2. Choosing a profile and starting sends its id; the run's `review_profile_name` matches.
 3. Reopening the dialog preselects the last choice.
-4. A remembered profile that was deleted falls back to General analysis.
+4. A remembered profile that was deleted falls back to Standard Review.
 
 ## Out of scope
 Multiple profiles per run.
@@ -33,7 +33,7 @@ Multiple profiles per run.
 |---|---|---|---|
 | TC-086-01 | component | MSW profiles (2 drawing, 1 cad), drawing file | 3 options |
 | TC-086-02 | component | select + start | POST body has `review_profile_id` |
-| TC-086-03 | component | localStorage holds deleted id | General analysis selected |
+| TC-086-03 | component | localStorage holds deleted id | Standard Review selected |
 | TC-086-04 | e2e | create profile, run review | run summary shows profile name |
 
 ## Agent hints

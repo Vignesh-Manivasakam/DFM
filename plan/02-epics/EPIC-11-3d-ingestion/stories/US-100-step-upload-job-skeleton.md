@@ -18,19 +18,19 @@ As an engineer, I want to upload a STEP model into the library, so that it can b
 ### Upload branch (in `files/services.py`)
 - Extension `.step`/`.stp` and content starting with `ISO-10303-21;` (after optional whitespace/BOM) → else 400 "Not a valid STEP file."
 - Size ≤ `MAX_UPLOAD_MB_STEP` (default 500) → else 400.
-- Create `Drawing(kind="model")`, `Version(step_file=..., file empty, page_count=0, glb_status="pending")`, enqueue `cad.tasks.convert_step(version_id)` on queue `cpu`.
+- Create `ReviewFile(kind="model")`, `Version(step_file=..., file empty, page_count=0, glb_status="pending", glb_error_code=null)`, enqueue `cad.tasks.convert_step(version_id)` on queue `cpu`.
 - Uploads must stream to disk (Django `FILE_UPLOAD_MAX_MEMORY_SIZE` default keeps big files on disk; set `DATA_UPLOAD_MAX_MEMORY_SIZE` appropriately) — no full-file reads in memory except the header check.
 ### Task skeleton (app `cad`)
-`convert_step(version_id)`: set `running`; call `cad.pipeline.step_to_web(version)` (US-101 implements; here a stub raising `NotImplementedError` is caught → `failed` with `glb_error="Conversion not available yet."`). Soft time limit `STEP_CONVERT_TIMEOUT_S` (default 900).
+`convert_step(version_id)`: set `running`; call `cad.pipeline.step_to_web(version)` (US-101 implements; here a stub raising `NotImplementedError` is caught → `failed` with `glb_error="Conversion not available yet."` and nullable structured `glb_error_code`: `unreadable_file | external_references | too_complex | conversion_timeout`). Soft time limit `STEP_CONVERT_TIMEOUT_S` (default 900; soft timeout sets `conversion_timeout`).
 ### UI
 - Upload dropzone accepts `.step,.stp` and shows the 500 MB limit.
 - List rows for models show a cube icon and "Converting…" while `glb_status` is pending/running (poll the list every 3 s while any row is converting).
-- The viewer (US-040 placeholder for models) shows "Converting model…", polling every 3 s, and the `glb_error` on failure.
+- The viewer (US-040 placeholder for models) shows "Converting model…", polling every 3 s, and renders a friendly localized failure message keyed by `glb_error_code` (falling back to `glb_error`).
 
 ## Acceptance criteria
 1. Uploading `plate-4holes.step` creates a model with `glb_status="pending"` and enqueues the job.
 2. A `.step` file not starting with `ISO-10303-21;` returns 400.
-3. With the stub pipeline, the job ends `failed` with the message.
+3. With the stub pipeline, the job ends `failed` with `glb_error` (and structured `glb_error_code` when mapped).
 4. The list shows the converting state and then the final state without reload.
 
 ## Out of scope

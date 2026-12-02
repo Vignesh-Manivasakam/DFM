@@ -4,7 +4,7 @@ Suggested model tier: small-ok — standard Django models, serializer and filter
 Size: M
 
 ## Story
-As a team member, I want to fetch every comment and its replies for a drawing version, so that the viewer and sidebar can show them.
+As a team member, I want to fetch every comment and its replies for a file version, so that the viewer and sidebar can show them.
 
 ## Evidence
 | Requirement | Source | Basis | Confidence |
@@ -18,30 +18,9 @@ As a team member, I want to fetch every comment and its replies for a drawing ve
 | Reaction output shape | EV reply object | OBSERVED | High |
 | Reaction storage table | data-model.md | ASSUMED | — |
 
-Observed comment object (EV, trimmed):
-```json
-{
-  "id": "054ebc0b-...", "drawing_version": "6af21c56-...", "page": 1,
-  "x_percent": 50.2, "y_percent": 26.4, "shape": "pin",
-  "width_percent": null, "height_percent": null,
-  "text": "Weld metal is shown on both sides ...", "checklist_item": "",
-  "status": "resolved", "source": "ai", "ai_confidence": "High",
-  "ai_suggested_fix": "Add a weld specification ...", "ai_dismissed": false,
-  "reference_citation": null, "pen_version": "2.2", "ai_review_profile_name": "a",
-  "ai_review_run": "ad0eb86b-...", "anchor": null, "carried_from": null,
-  "is_unpinned": false, "carried_from_version": null, "resolved_in_version_number": null,
-  "created_by": null, "created_at": "2026-11-06T10:52:37.682887Z", "updated_at": "...",
-  "user_feedback": "up",
-  "replies": [
-    { "id": "b3b82732-...", "text": "@pen should this be a fillet weld?", "source": "human",
-      "created_by": { "id": 6173, "first_name": "Vignesh", "last_name": "M" },
-      "created_at": "...", "reference_citation": null,
-      "reactions": {"👀": 1}, "user_reactions": [], "reaction_users": {"👀": ["AI"]} },
-    { "id": "d4901a2a-...", "text": "Yes, a fillet weld ...", "source": "ai",
-      "created_by": null, "reactions": {}, "user_reactions": [], "reaction_users": {} }
-  ]
-}
-```
+Reference capture & internal schema (captured vendor JSON omitted):
+- Raw capture: `evidence/authenticated_query_cache_dump.json` (`queryKey: ["comments", ...]`)
+- Internal schema: `plan/01-architecture/data-model.md` (`Comment`, `Reply`, `Reaction`) and `plan/01-architecture/api-catalogue.md` (`Comments` -> `GET /api/comments/?version={id}`)
 
 ## Detailed requirements
 ### Data (`backend/comments/models.py`)
@@ -59,7 +38,7 @@ Observed comment object (EV, trimmed):
 - A version in another team → `404` [architecture §3.5].
 - Avoid N+1: `prefetch_related("replies", "reactions", "replies__reactions")`.
 ### Permissions
-Authenticated team members with `can_work_on_drawings` (admin, member). `billing_admin` → 403 [OBSERVED role text EV settings tabs: "BILLING ADMIN ✗ Cannot work on files"].
+Authenticated team members with `can_work_on_files` (admin, member). `billing_admin` → 403 [OBSERVED role text EV settings tabs: "BILLING ADMIN ✗ Cannot work on files"].
 ### UI
 None (the overlay and sidebar consume this in US-042/US-053). Add the hook `useComments(versionId)` and the TypeScript types in `src/api/`.
 
@@ -99,7 +78,7 @@ None (the overlay and sidebar consume this in US-042/US-053). Add the hook `useC
 - Pattern to copy: the `files` app viewset from US-030 (team-scoped queryset).
 - Avoid: paginating this list; exposing `created_by.email` of other teams (impossible anyway with team scoping); adding create endpoints.
 - Verify: `cd backend && uv run pytest comments -q`; `cd frontend && npm run test -- src/api/useComments`; lint commands from CLAUDE.md; `uv run python manage.py makemigrations --check --dry-run`.
-- Stop and log a question if the US-030 Version model lacks a team path (you need `version.drawing.drive.team`).
+- Stop and log a question if the US-030 Version model lacks a team path (you need `version.review_file.drive.team`).
 
 ## Dependencies
 - Stories: US-030 (Version model), US-021 (permissions module, through US-030).

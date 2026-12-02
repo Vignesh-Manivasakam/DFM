@@ -34,10 +34,10 @@ Import of DXF into drawing documents.
 | TC-163-01 | pipeline | export observed-shaped sample document to DXF | file opens with ezdxf (after decision) |
 
 ## Agent hints
-- DECISION-NEEDED: stop and report.
+- Approved to try in v1 per `D-31`, gated on spike `US-145` passing feasibility.
 
 ## Dependencies
-US-161; OQ-09; capture G9.
+US-161, US-145; decision D-31; capture G9.
 
 ## Context pack
 - this story; EPIC-16 epic.md

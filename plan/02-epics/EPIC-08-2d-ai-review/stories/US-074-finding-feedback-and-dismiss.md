@@ -17,7 +17,7 @@ As an engineer, I want to rate AI findings and dismiss false positives, so that 
 ## Detailed requirements
 ### API
 - `POST /api/comments/<id>/feedback/ {"feedback": "up"|"down"|null}` → 200 comment. Only for `source="ai"` comments (else 400). Feedback is per comment, last writer wins [ASSUMED; vendor stores a single value]. `null` clears it.
-- `POST /api/comments/<id>/dismiss_ai/` → 200 comment with `status="dismissed"`, `ai_dismissed=true`. Only AI comments (else 400). Reopen (US-055) undoes it.
+- `POST /api/comments/<id>/dismiss/` → 200 comment with `status="dismissed"`, `ai_dismissed=true`. Only AI comments (else 400). Reopen (US-055) undoes it.
 - Team members who can work on files; other team 404; billing_admin 403.
 - Feedback values are exported in the eval harness (US-140 reads `user_feedback` counts per run).
 ### UI
@@ -30,7 +30,7 @@ On AI comment cards: 👍 / 👎 toggle buttons (active state from `user_feedbac
 4. Reopen restores the dismissed finding to open.
 
 ## Out of scope
-Free-text feedback; the "Did I catch what matters?" prompt (shape unknown).
+Free-text feedback and post-run feedback prompts.
 
 ## Tests
 | ID | Level | Input / steps | Expected |

@@ -21,7 +21,7 @@ As a developer, I want a seeded test user and an end-to-end smoke test, so that 
 - If the `teams` app exists (after US-020), team creation happens through the normal first-login path, not here.
 ### Playwright
 - `frontend/playwright.config.ts`: `baseURL` from `E2E_BASE_URL` (default `http://localhost:5173`), Chromium only, `webServer` not used (servers are started by the developer/CI), `retries: 0` locally.
-- `frontend/e2e/helpers.ts`: `login(page)` fills the login form (US-011) with `test@example.com` and `process.env.DEV_SEED_PASSWORD`, then waits for URL `/drawings` or the app shell.
+- `frontend/e2e/helpers.ts`: `login(page)` fills the login form (US-011) with `test@example.com` and `process.env.DEV_SEED_PASSWORD`, then waits for URL `/files` or the app shell.
 - `frontend/e2e/smoke.spec.ts`: login → shell visible → logout → back on `/login`.
 - `package.json` script `e2e`: `playwright test`.
 - CI file (from US-004): add a job that starts Postgres, Redis, `runserver`, `npm run dev`, runs `seed_dev`, then `npx playwright test e2e/smoke.spec.ts`. Secret `DEV_SEED_PASSWORD` comes from the CI secret store.

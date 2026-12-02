@@ -20,7 +20,7 @@ As a team member, I want to leave a team, so that I no longer see its files; but
 - Otherwise: delete the membership → 204. On next login `ensure_team_for` creates a new team for the user.
 - `/api/team/` exposes the same reasons (`can_leave_team`, `cannot_leave_reason`), computed by one shared function `leave_block_reason(user)`.
 ### UI
-On `/settings/team`, a "Leave team" button at the bottom. Disabled with a tooltip showing the reason when `can_leave_team` is false. Confirm dialog; on success, log out the client cache and navigate to `/drawings` (the next `/me` call returns the new team).
+On `/settings/team`, a "Leave team" button at the bottom. Disabled with a tooltip showing the reason when `can_leave_team` is false. Confirm dialog; on success, log out the client cache and navigate to `/files` (the next `/me` call returns the new team).
 
 ## Acceptance criteria
 1. Given a solo user, the button is disabled and the API returns 400 SOLO_USER.

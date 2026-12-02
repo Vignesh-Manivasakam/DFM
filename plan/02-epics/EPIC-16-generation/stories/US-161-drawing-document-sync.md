@@ -37,10 +37,10 @@ Multi-user live cursors; offline editing.
 | TC-161-01 | unit | apply observed change to the observed document | titleBlock.name updated, version 1 |
 
 ## Agent hints
-- DECISION-NEEDED: stop and report.
+- Approved to try in v1 per `D-31`, gated on spike `US-145` passing feasibility.
 
 ## Dependencies
-US-030; OQ-09; capture G9.
+US-030, US-145; decision D-31; capture G9.
 
 ## Context pack
 - this story; EPIC-16 epic.md

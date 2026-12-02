@@ -20,7 +20,7 @@ As a team admin, I want to define checklists that reviewers tick off, so that hu
 ### API
 - `GET /api/checklists/?file_kind=` → `[{"id","name","file_kind","items":[{"id","text","position"}],"updated_at"}]`.
 - `POST /api/checklists/ {name, file_kind, items:[{"text"}...]}` → 201.
-- `PUT /api/checklists/<id>/ {name, items:[{"id"?,"text"}...]}` → 200; items without id are created, missing ids deleted, order = list order. Deleting an item keeps old ticks via `ChecklistTick.item` set null? — Simpler: ticks reference items with `on_delete=CASCADE` [ASSUMED; history loss accepted in v1].
+- `PUT /api/checklists/<id>/ {name, items:[{"id"?,"text"}...]}` → 200; items without id are created, missing ids deleted, order = list order. Deleting an item keeps old ticks via `ChecklistItemState.item` set null? — Simpler: ticks reference items with `on_delete=CASCADE` [ASSUMED; history loss accepted in v1].
 - `DELETE /api/checklists/<id>/` → 204; detaches it from versions.
 - We do not implement `standard` (doubtful field) [ASSUMED].
 - Admin and member may edit; billing_admin 403; other team 404.
