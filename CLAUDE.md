@@ -94,7 +94,7 @@ Add to `plan/04-open-questions/open-questions.md` with the next `OQ-xx` number: 
 - Don't access the live reference products. Live exploration is done by the human only.
 - Don't copy the vendor's names, logos, colours or prompt texts.
 - Agents and CI must never open, read, list, search, or commit `evidence/auth_state.json` or `browser_profile/` (live session state).
-- Agents and CI must never run anything that makes network calls to `clearhandoff.com`, and must never run scripts under `verification_tests/` or `research/`.
+- Agents and CI must never run anything that makes network calls to `clearhandoff.com`, and must never run scripts under `research/`.
 
 ## 10. Definition of done
 Full list: `plan/05-agent-guides/definition-of-done.md`. In short: acceptance criteria checked one by one; story tests and full suites pass; lint and types clean; no changes outside scope; status and traceability updated; assumptions logged.
