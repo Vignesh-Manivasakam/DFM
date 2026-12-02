@@ -124,7 +124,7 @@ class TestFrontierPreRequestKeyGuard:
             provider.complete_text(
                 system="sys",
                 prompt="prompt",
-                feature="pen_answer",
+                feature="assistant_reply",
             )
 
         assert route.call_count == 0
@@ -299,7 +299,7 @@ class TestImageVisionModelSwitching:
             system="System",
             prompt="Prompt without images",
             images=[],
-            feature="pen_answer",
+            feature="assistant_reply",
         )
 
         req_body = json.loads(respx.calls.last.request.content.decode("utf-8"))
@@ -580,7 +580,7 @@ class TestNetworkFailureAndSecurityResilience:
 
         provider = FrontierProvider()
         with pytest.raises(AIProviderError) as exc_info:
-            provider.complete_text(system="", prompt="test", feature="pen_answer")
+            provider.complete_text(system="", prompt="test", feature="assistant_reply")
 
         err_msg = str(exc_info.value)
         assert "timed out" in err_msg.lower()
@@ -600,7 +600,7 @@ class TestNetworkFailureAndSecurityResilience:
 
         provider = FrontierProvider()
         with pytest.raises(AIProviderError) as exc_info:
-            provider.complete_text(system="", prompt="test", feature="pen_answer")
+            provider.complete_text(system="", prompt="test", feature="assistant_reply")
 
         err_msg = str(exc_info.value)
         assert "status 500" in err_msg
@@ -620,7 +620,7 @@ class TestNetworkFailureAndSecurityResilience:
 
         provider = FrontierProvider()
         with pytest.raises(AIProviderError) as exc_info:
-            provider.complete_text(system="", prompt="test", feature="pen_answer")
+            provider.complete_text(system="", prompt="test", feature="assistant_reply")
 
         err_msg = str(exc_info.value)
         assert "status 429" in err_msg
@@ -640,7 +640,7 @@ class TestNetworkFailureAndSecurityResilience:
 
         provider = FrontierProvider()
         with pytest.raises(AIProviderError) as exc_info:
-            provider.complete_text(system="", prompt="test", feature="pen_answer")
+            provider.complete_text(system="", prompt="test", feature="assistant_reply")
 
         err_msg = str(exc_info.value)
         assert "temporarily unavailable" in err_msg.lower()
@@ -671,7 +671,7 @@ class TestIteration2DefectRemediation:
         route = respx.post("https://api.openai.com/v1/chat/completions").respond(200)
         provider = FrontierProvider()
         with pytest.raises(AIProviderError, match="^AI provider is not configured.$"):
-            provider.complete_text(system="", prompt="test", feature="pen_answer")
+            provider.complete_text(system="", prompt="test", feature="assistant_reply")
 
         assert route.call_count == 0
 
@@ -711,7 +711,7 @@ class TestIteration2DefectRemediation:
                 200, json={"choices": [{"message": None}], "usage": None}
             )
             provider = FrontierProvider()
-            result = provider.complete_text(system="", prompt="hi", feature="pen_answer")
+            result = provider.complete_text(system="", prompt="hi", feature="assistant_reply")
             assert result.text == ""
             assert result.tokens_in == 0
             assert result.tokens_out == 0
@@ -737,7 +737,7 @@ class TestIteration2DefectRemediation:
         )
 
         provider = FrontierProvider()
-        result = provider.complete_text(system="", prompt="test", feature="pen_answer")
+        result = provider.complete_text(system="", prompt="test", feature="assistant_reply")
         assert result.text == "Valid answer."
         assert result.tokens_in == 0
         assert result.tokens_out == 0

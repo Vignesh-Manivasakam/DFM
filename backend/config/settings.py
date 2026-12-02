@@ -29,6 +29,7 @@ env = environ.Env(
     LLM_FRONTIER_API_KEY=(str, ""),
     LLM_FRONTIER_MODEL=(str, "gpt-4o"),
     LLM_FRONTIER_VISION_MODEL=(str, "gpt-4o"),
+    LLM_FRONTIER_EMBED_MODEL=(str, "text-embedding-3-large"),
     LLM_FRONTIER_API_STYLE=(str, "openai"),
     LLM_LOCAL_BASE_URL=(str, "http://localhost:11434/v1"),
     LLM_LOCAL_MODEL=(str, "llama3.1:8b"),
@@ -188,6 +189,7 @@ LLM_FRONTIER_BASE_URL = env("LLM_FRONTIER_BASE_URL", default="https://api.openai
 LLM_FRONTIER_API_KEY = env("LLM_FRONTIER_API_KEY", default="").strip()
 LLM_FRONTIER_MODEL = env("LLM_FRONTIER_MODEL", default="gpt-4o").strip()
 LLM_FRONTIER_VISION_MODEL = env("LLM_FRONTIER_VISION_MODEL", default="gpt-4o").strip()
+LLM_FRONTIER_EMBED_MODEL = env("LLM_FRONTIER_EMBED_MODEL", default="text-embedding-3-large").strip()
 LLM_FRONTIER_API_STYLE = env("LLM_FRONTIER_API_STYLE", default="openai").strip().lower()
 
 # Local LLM configuration (Ollama OpenAI-compatible endpoint)
@@ -204,7 +206,7 @@ AI_LOG_PROMPTS = env.bool("AI_LOG_PROMPTS", default=False)
 # Per-feature provider overrides
 AI_FEATURE_DRAWING_REVIEW_PROVIDER = env("AI_FEATURE_DRAWING_REVIEW_PROVIDER", default=None)
 AI_FEATURE_MODEL_REVIEW_PROVIDER = env("AI_FEATURE_MODEL_REVIEW_PROVIDER", default=None)
-AI_FEATURE_PEN_ANSWER_PROVIDER = env("AI_FEATURE_PEN_ANSWER_PROVIDER", default=None)
+AI_FEATURE_ASSISTANT_REPLY_PROVIDER = env("AI_FEATURE_ASSISTANT_REPLY_PROVIDER", default=None)
 AI_FEATURE_PROFILE_DRAFT_PROVIDER = env("AI_FEATURE_PROFILE_DRAFT_PROVIDER", default=None)
 AI_FEATURE_REFERENCE_EMBED_PROVIDER = env("AI_FEATURE_REFERENCE_EMBED_PROVIDER", default=None)
 
