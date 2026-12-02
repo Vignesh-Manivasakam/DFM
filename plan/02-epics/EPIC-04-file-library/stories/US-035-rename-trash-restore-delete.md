@@ -20,7 +20,7 @@ As a team member, I want to rename files, move them to trash and restore them, s
 - `DELETE /api/files/<id>/` → sets `deleted_at=now`, 204.
 - `GET /api/files/trash/` → paginated trashed files of the current drive scope (same item shape as US-032, plus `deleted_at`).
 - `POST /api/files/restore/ {"ids":[...]}` → 200 `{"restored": n}`; restores into the original folder, or root if that folder no longer exists.
-- `POST /api/files/permanent-delete/ {"ids":[...]}` → 200 `{"deleted": n}`; only trashed files; deletes versions, comments, runs and stored files (files removed after DB commit via `transaction.on_commit`). **Admin or the file's creator only** [ASSUMED]; others' ids are skipped and counted in `{"skipped": m}`.
+- `POST /api/files/purge/ {"ids":[...]}` → 200 `{"deleted": n}`; only trashed files; deletes versions, comments, runs and stored files (files removed after DB commit via `transaction.on_commit`). **Admin or the file's creator only** [ASSUMED]; others' ids are skipped and counted in `{"skipped": m}`.
 - Trashed files: detail/viewer endpoints return 404; listing excludes them.
 - Ids from other teams are ignored (count as skipped) — never 403.
 ### UI

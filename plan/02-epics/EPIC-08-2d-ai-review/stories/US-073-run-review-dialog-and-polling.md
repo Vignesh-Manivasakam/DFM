@@ -18,8 +18,8 @@ As an engineer, I want to start an AI review from the viewer and see progress un
 ## Detailed requirements
 ### UI
 - Header button "AI review" (replaces the US-041 placeholder) opens a dialog: profile select (filled in US-086; until then shows only "Standard Review"), optional "Extra instructions for this run" textarea (≤5000), credit note "Uses 10 credits" (from settings via `/api/auth/me/`-independent constant in `strings.ts`), "Start review" button.
-- On start: `POST /api/versions/<id>/ai-review/`; the dialog closes; the comments sidebar shows a progress card "AI review running… (elapsed m:ss)".
-- Hook `useAiRun(runId)`: `GET /api/ai-review/<id>/status/` with `refetchInterval` 2000 ms while `pending|running`, stops otherwise.
+- On start: `POST /api/versions/<id>/ai-runs/`; the dialog closes; the comments sidebar shows a progress card "AI review running… (elapsed m:ss)".
+- Hook `useAiRun(runId)`: `GET /api/ai-runs/<id>/` with `refetchInterval` 2000 ms while `pending|running`, stops otherwise.
 - On `completed`: invalidate `["comments", versionId]`, `["reviews", versionId]`, `["file", id]`; the progress card becomes a summary card with the AI decision text (from reviews) and "N findings".
 - On `failed`: card shows the `error` text (US-075 adds retry).
 - On page reload during a run: the latest run in `file.latest_version.ai_review_runs` with no `completed_at`… use status endpoint for runs from the detail where status is pending/running (add `status` to the run summary serializer in US-060 if missing — it's listed there as `ai_review_runs[]` fields; add `status` [ASSUMED field]).

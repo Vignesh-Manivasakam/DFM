@@ -17,7 +17,7 @@ As a team admin, I want a record of every AI run and its cost, so that I can see
 
 Reference & internal schema (captured vendor JSON omitted):
 - Reference report: `LIVE_TRANSACTIONS_ORCHESTRATION_REPORT.md` §3 (AI usage ledger)
-- Internal response schema (`GET /api/team/ai-usage/?page=` -> `200`, per `data-model.md` `UsageEvent` / `Quota` and `api-catalogue.md` `AI runs, usage`): returns `{"events": [...], "next": int | null, "usage_summary": {"monthly_limit_units": int | null, "used_units": int, "remaining_units": int | null, "overage_used": int, "current_period_start": iso, "current_period_end": iso}}`. Each `"usage"` event includes `{id, type: "usage", date, user_name, file_name, version_number, period_usage, monthly_limit_units, units}`; each `"reset"` event includes `{id, type: "reset", date, available_units}`.
+- Internal response schema (`GET /api/team/usage/?page=` -> `200`, per `data-model.md` `UsageEvent` / `Quota` and `api-catalogue.md` `AI runs, usage`): returns `{"events": [...], "next": int | null, "usage_summary": {"monthly_limit_units": int | null, "used_units": int, "remaining_units": int | null, "overage_used": int, "current_period_start": iso, "current_period_end": iso}}`. Each `"usage"` event includes `{id, type: "usage", date, user_name, file_name, version_number, period_usage, monthly_limit_units, units}`; each `"reset"` event includes `{id, type: "reset", date, available_units}`.
 
 ## Detailed requirements
 ### Data (app `usage`)
@@ -26,7 +26,7 @@ Period: calendar month in UTC [ASSUMED; vendor uses the team creation date anniv
 ### Hook
 `usage.services.record_run(run)`: called by `ai.services.start_review` (US-060) — at creation, as observed (event date ≈ run creation time) — and by US-076 for assistant answers with `units=0`. `period_usage` = sum of `units` in the current period after this event.
 If a run fails, write a second `usage` event with negative credits (`-usage_units`) and `file_name` suffixed " (refund)" [ASSUMED; vendor behaviour on failure unknown].
-### API `GET /api/team/ai-usage/?page=`
+### API `GET /api/team/usage/?page=`
 Observed shape; events newest first, 50 per page (`events` + `next` page number) [ASSUMED paging]. `usage_summary`: `used_units` = period sum; `monthly_limit_units` and `remaining_units` = null when no quota (US-062); `overage_used` = 0. Allowed: admin, member, billing_admin (read). Team-scoped.
 
 ## Acceptance criteria

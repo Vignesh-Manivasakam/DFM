@@ -20,7 +20,7 @@ As a reviewer, I want to attach a checklist to a version and tick items as I che
 - `GET /api/versions/<id>/checklist/` → `{"checklist": {"id","name","items":[{"id","text","position","checked","checked_by":{"first_name","last_name"}|null,"checked_at"}]}}` or `{"checklist": null}`.
 - `PUT /api/versions/<id>/checklist/ {checklist_id}` → 200 same shape; the checklist's `file_kind` must match the version's kind (drawing → `drawing`, model → `cad`) else 400. Replacing a checklist deletes previous ticks.
 - `DELETE /api/versions/<id>/checklist/` → 204.
-- `POST /api/versions/<id>/checklist/ticks/ {item_id, state: true|false}` → 200 item state; item must belong to the attached checklist (400 otherwise); no checklist attached → 400.
+- `POST /api/versions/<id>/checklist-items/ {item_id, state: true|false}` → 200 item state; item must belong to the attached checklist (400 otherwise); no checklist attached → 400.
 - Admin and member; billing_admin 403; other team 404.
 ### UI
 Viewer side panel tab "Checklist" (next to Comments): if none, a select "Attach checklist" (team checklists of the right kind) + Attach; otherwise items with checkboxes, "checked by X on date" tooltip, progress "3 / 5 checked", menu "Change checklist" (confirm: "Ticks will be cleared") and "Remove".

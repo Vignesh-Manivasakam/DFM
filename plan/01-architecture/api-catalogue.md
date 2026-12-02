@@ -39,9 +39,9 @@ Conventions (DR-17): JSON, trailing slash, session cookie + `X-CSRFToken` header
 | DELETE | `/api/files/{id}/` | move to trash (204) | I (P2 §2.2 trash exists) | US-035 |
 | GET | `/api/files/trash/` | trashed files | O path (P2 §2.2) | US-035 |
 | POST | `/api/files/restore/` | `{ids:[...]}` | O (P2 §2.2) | US-035 |
-| POST | `/api/files/permanent-delete/` | `{ids:[...]}` | O (P2 §2.2) | US-035 |
+| POST | `/api/files/purge/` | `{ids:[...]}` | O (P2 §2.2) | US-035 |
 | POST | `/api/files/{id}/revisions/` | multipart `file` → new version | O path (P2 §2.2) | US-036 |
-| POST | `/api/files/upload-zip/` | multipart zip | O path (P2 §2.2) | US-039 (BD) |
+| POST | `/api/files/bulk-upload/` | multipart zip | O path (P2 §2.2) | US-039 (BD) |
 | GET | `/api/versions/{id}/file/` | viewable PDF (original or converted from DXF) | A (replaces signed S3 URLs, DR-07) | US-038 |
 | GET | `/api/versions/{id}/original/` | original upload (PDF/DXF/STEP) | I (P1 §2.9 #8–9) | US-038 |
 | GET | `/api/versions/{id}/annotated-pdf/` | PDF with numbered pins + comment table | I (P1 §2.9 #10, per drawing there) | US-059 |
@@ -68,9 +68,9 @@ Conventions (DR-17): JSON, trailing slash, session cookie + `X-CSRFToken` header
 ## AI runs, usage
 | Method | Path | Purpose | Basis | Story |
 |---|---|---|---|---|
-| POST | `/api/versions/{id}/ai-review/` | `{review_profile_id?, custom_instructions?, depth?}` → 201 run | O (P3 §2.3; P2 §2.3) | US-060, US-073 |
-| GET | `/api/ai-review/{id}/status/` | run with `status`, `results`, `usage_units` | O (P3 §2.3) | US-060 |
-| GET | `/api/team/ai-usage/` | `{events[], usage_summary}` | O (P3 §3, EV) | US-061 |
+| POST | `/api/versions/{id}/ai-runs/` | `{review_profile_id?, custom_instructions?, depth?}` → 201 run | O (P3 §2.3; P2 §2.3) | US-060, US-073 |
+| GET | `/api/ai-runs/{id}/` | run with `status`, `results`, `usage_units` | O (P3 §2.3) | US-060 |
+| GET | `/api/team/usage/` | `{events[], usage_summary}` | O (P3 §3, EV) | US-061 |
 | GET/PUT | `/api/team/quota/` | `{monthly_limit_units}` per period | A | US-062 (DN) |
 
 ## Reviews, checklists
@@ -82,7 +82,7 @@ Conventions (DR-17): JSON, trailing slash, session cookie + `X-CSRFToken` header
 | GET/POST | `/api/checklists/?file_kind=` | templates | O (P2 §2.11, EV) | US-092 |
 | PUT/DELETE | `/api/checklists/{id}/` | update / delete | O (P2 §2.11) | US-092 |
 | GET/PUT/DELETE | `/api/versions/{id}/checklist/` | attached checklist `{checklist_id}` | O (P2 §2.11) | US-093 |
-| POST | `/api/versions/{id}/checklist/ticks/` | `{item_id, state: bool}` | O (P2 §2.11) | US-093 |
+| POST | `/api/versions/{id}/checklist-items/` | `{item_id, state: bool}` | O (P2 §2.11) | US-093 |
 
 ## Profiles, references
 | Method | Path | Purpose | Basis | Story |
