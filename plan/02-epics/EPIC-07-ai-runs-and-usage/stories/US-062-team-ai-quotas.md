@@ -36,11 +36,11 @@ Payments; per-user quotas.
 | TC-062-03 | integration | assistant answer at full quota | allowed |
 
 ## Agent hints
-- Don't start until OQ-05 is answered in decisions-log.md; implement only the chosen row.
+- Implement the stub/unconstrained quota check function per `D-27` while recording usage in the ledger.
 - Verify: `cd backend && uv run pytest usage ai -q`.
 
 ## Dependencies
-US-061; decision OQ-05.
+US-061; decision D-27.
 
 ## Context pack
 - this story; backend/usage/services.py; backend/ai/services.py

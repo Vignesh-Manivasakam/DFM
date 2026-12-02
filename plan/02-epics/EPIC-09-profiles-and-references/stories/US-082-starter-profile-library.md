@@ -21,7 +21,7 @@ As a new team, I want ready-made starter profiles for common processes, so that 
 | (c) Reuse verbatim | not recommended | same work |
 
 ## Requirements known regardless of option
-- `GET /api/review-profiles/library/?file_kind=` → static list `[{"library_key","name","file_kind","instructions"}]` [ASSUMED path; not in api-catalogue yet — add it there when the decision is made].
+- `GET /api/review-profiles/library/?file_kind=` → static list `[{"library_key","name","file_kind","instructions"}]` (see `api-catalogue.md`).
 - `POST /api/review-profiles/library/<library_key>/copy/` → creates a team profile with `is_starter=true`, `library_key` set.
 - UI: "Browse starter profiles" dialog with cards and "Add to team".
 
@@ -38,11 +38,11 @@ Updating already-copied profiles when starters change.
 | TC-082-02 | unit | every starter ≤5000 chars and has file_kind | passes |
 
 ## Agent hints
-- Don't start until OQ-10 is decided and the two endpoints are added to `api-catalogue.md`.
-- Never paste vendor profile texts into the repo unless the decisions log says so.
+- Approved under `D-32`; endpoints are in `api-catalogue.md`.
+- Write adapted internal starter profile criteria in clean original prose (never paste raw vendor dumps).
 
 ## Dependencies
-US-080; decision OQ-10.
+US-080; decision D-32.
 
 ## Context pack
 - this story; plan/04-open-questions/open-questions.md (OQ-10)

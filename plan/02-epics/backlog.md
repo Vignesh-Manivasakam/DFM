@@ -35,7 +35,7 @@ Build order is the order of the table. Epics after EPIC-03 can proceed in parall
 | US-036 | Upload a new version | 04 | both | R | S | 030 |
 | US-037 | DXF upload with background conversion to PDF | 04 | A | R | M | 030, 007 |
 | US-038 | Authenticated file download endpoints | 04 | both | R | S | 030 |
-| US-039 | ZIP bulk upload | 04 | both | BD (G4) | M | 030 |
+| US-039 | ZIP bulk upload | 04 | both | DN (OQ-19) | M | 030 |
 | US-040 | 2D viewer: render PDF pages, page navigation, zoom | 05 2D viewer | A | R | M | 038, 032 |
 | US-041 | Viewer header and version switcher | 05 | both | R | S | 040, 036 |
 | US-042 | Percent-coordinate overlay for pins and clouds | 05 | A | R | S | 040, 050 |
@@ -74,7 +74,7 @@ Build order is the order of the table. Epics after EPIC-03 can proceed in parall
 | US-091 | Review requests to teammates | 10 | both | BD (G11) | M | 090 |
 | US-092 | Checklist templates and settings page | 10 | both | R | M | 021, 013 |
 | US-093 | Checklist on a version with ticks | 10 | both | R | M | 092, 040 |
-| US-094 | Email notification on new review | 10 | both | BD (G13) | S | 090 |
+| US-094 | Email notification on new review | 10 | both | DN (OQ-20) | S | 090 |
 | US-100 | STEP upload and conversion job skeleton | 11 3D ingestion | B | R | S | 030, 007 |
 | US-101 | STEP to GLB with face map and model info | 11 | B | R | M | 100 |
 | US-102 | Geometry summary for AI review | 11 | B | R | M | 101 |
@@ -89,7 +89,7 @@ Build order is the order of the table. Epics after EPIC-03 can proceed in parall
 | US-121 | Link sharing and guest view | 13 | both | OUT-OF-SCOPE (D-30) | M | 120 |
 | US-122 | Packages (model + drawings) | 13 | both | BD (G11) | M | 032, 100 |
 | US-123 | Binders (multi-sheet sets) | 13 | A | BD (G4, G11) | M | 032 |
-| US-124 | Revision compare | 13 | both | BD (G3) | M | 041 |
+| US-124 | Revision compare | 13 | both | DN (OQ-21) | M | 041 |
 | US-130 | Operator admin | 14 Operations | both | R | S | 060, 021 |
 | US-131 | Backup and restore | 14 | both | R | S | 003 |
 | US-132 | Production-like deployment | 14 | both | R (D-25) | M | 007, 004 |
@@ -106,7 +106,7 @@ Build order is the order of the table. Epics after EPIC-03 can proceed in parall
 | US-162 | Drawing editor UI | 16 | B | R (D-31) | M | 161 |
 | US-163 | Drawing document exports | 16 | B | R (D-31) | M | 161 |
 
-**Totals:** 96 stories in 16 epics. READY 82 · BLOCKED-BY-DATA 13 · OUT-OF-SCOPE 1 · DECISION-NEEDED 0.
+**Totals:** 96 stories in 16 epics. DONE 7 · READY 75 · BLOCKED-BY-DATA 10 · DECISION-NEEDED 3 · OUT-OF-SCOPE 1.
 
 ## 2. Parallel tracks
 

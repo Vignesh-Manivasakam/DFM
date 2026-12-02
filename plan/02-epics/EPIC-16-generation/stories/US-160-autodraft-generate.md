@@ -18,7 +18,7 @@ As a designer, I want to generate a first dimensioned drawing from my STEP part,
 Out of v1, or build after spike US-145 shows feasibility. If approved, split into: datum picking UI; generation job + document schema; assumptions panel with regenerate; save as draft.
 
 ## Provisional requirements
-- Endpoint names must be added to `api-catalogue.md` before building (vendor paths `/api/step-generation/*` are known).
+- Provisional endpoints are listed in `api-catalogue.md` under `## Provisional (Gated by US-145 / D-31)`.
 - Our own document schema, modelled on the observed element types; no vendor prompts.
 
 ## Acceptance criteria
@@ -33,10 +33,10 @@ Editor (US-162).
 | TC-160-01 | integration | generate on fixture plate (fake provider) | defined after decision |
 
 ## Agent hints
-- DECISION-NEEDED: stop and report.
+- Approved to try in v1 per `D-31`, gated on spike `US-145` passing feasibility.
 
 ## Dependencies
-US-145; OQ-09; capture G8.
+US-145; decision D-31; capture G8.
 
 ## Context pack
 - this story; EPIC-16 epic.md

@@ -29,10 +29,10 @@ Autodraft generation (US-160); exports (US-163).
 | TC-162-01 | component | render observed sample document | 43 elements drawn (after decision) |
 
 ## Agent hints
-- DECISION-NEEDED: stop and report.
+- Approved to try in v1 per `D-31`, gated on spike `US-145` passing feasibility.
 
 ## Dependencies
-US-161; OQ-09; capture G9.
+US-161, US-145; decision D-31; capture G9.
 
 ## Context pack
 - this story; EPIC-16 epic.md

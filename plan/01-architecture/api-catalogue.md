@@ -96,12 +96,16 @@ Conventions (DR-17): JSON, trailing slash, session cookie + `X-CSRFToken` header
 | POST | `/api/review-profiles/wizard/commit/` | `{name, instructions, file_kind}` → profile | O (P3 §2.2) | US-083 |
 | GET/POST | `/api/reference-documents/` | list / upload PDF (≤50 MB) | O path (EV settings network), limit O (screen text) | US-084 |
 | DELETE | `/api/reference-documents/{id}/` | delete | A | US-084 |
+| GET | `/api/review-profiles/library/?file_kind=` | starter profile library list | A (D-32) | US-082 |
+| POST | `/api/review-profiles/library/{library_key}/copy/` | copy starter profile to team | A (D-32) | US-082 |
 
-## Pending decision (add rows above when the decision is made)
-| Method | Path | Story |
-|---|---|---|
-| GET | `/api/review-profiles/library/?file_kind=` | US-082 (OQ-10) |
-| POST | `/api/review-profiles/library/{library_key}/copy/` | US-082 (OQ-10) |
+## Provisional (Gated by US-145 / D-31)
+| Method | Path | Purpose | Basis | Story |
+|---|---|---|---|---|
+| POST | `/api/step-generation/*` | generate Autodraft drawing from STEP | O path prefix (P2 §2.6) | US-160 |
+| POST | `/api/drawing-documents/{id}/sync/` | versioned change sync | O (P3 §2.7) | US-161 |
+| GET | `/api/drawing-documents/{id}/state/?since=` | versioned state & presence poll | O (P3 §2.7) | US-161 |
+| GET | `/api/drawing-documents/{id}/export-dxf/` *(also `export-svg/`, `export-pdf/`)* | export generated document | O paths (P2 §2.5) | US-163 |
 
 ## Not in v1 (paths observed, no story builds them)
-Public `/api/v1/*` with API keys; `/api/api-keys/`; `/api/subscription/*` (Stripe); `/api/binders/*`, `/api/packages/*` (BD stories only); `/api/mating-checks/*`; `/api/step-generation/*`, `/api/drawing-documents/*`, `/api/autodraft-profiles/` (EPIC-16, DN); `/api/upload-requests/`; `/api/analytics/pageview/`; internal eval endpoints.
+Public `/api/v1/*` with API keys; `/api/api-keys/`; `/api/subscription/*` (Stripe); `/api/binders/*`, `/api/packages/*` (BD stories only); `/api/mating-checks/*`; `/api/autodraft-profiles/`; `/api/upload-requests/`; `/api/analytics/pageview/`; internal eval endpoints.

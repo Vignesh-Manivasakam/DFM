@@ -126,7 +126,7 @@ Result: `—` = not run yet. Set to `pass YYYY-MM-DD` when the story is DONE.
 | US-011 | READY | TC-011-01..08 | — |
 | US-012 | READY | TC-012-01..05 | — |
 | US-013 | READY | TC-013-01..06 | — |
-| US-014 | DECISION-NEEDED | TC-014-01..04 | — |
+| US-014 | READY | TC-014-01..04 | — |
 | US-020 | READY | TC-020-01..06 | — |
 | US-021 | READY | TC-021-01..06 | — |
 | US-022 | READY | TC-022-01..07 | — |
@@ -141,7 +141,7 @@ Result: `—` = not run yet. Set to `pass YYYY-MM-DD` when the story is DONE.
 | US-036 | READY | TC-036-01..06 | — |
 | US-037 | READY | TC-037-01..06 | — |
 | US-038 | READY | TC-038-01..07 | — |
-| US-039 | BLOCKED-BY-DATA | TC-039-01 | — |
+| US-039 | DECISION-NEEDED | TC-039-01 | — |
 | US-040 | READY | TC-040-01..06 | — |
 | US-041 | READY | TC-041-01..04 | — |
 | US-042 | READY | TC-042-01..06 | — |
@@ -158,7 +158,7 @@ Result: `—` = not run yet. Set to `pass YYYY-MM-DD` when the story is DONE.
 | US-059 | READY | TC-059-01..07 | — |
 | US-060 | READY | TC-060-01..10 | — |
 | US-061 | READY | TC-061-01..06 | — |
-| US-062 | DECISION-NEEDED | TC-062-01..03 | — |
+| US-062 | READY | TC-062-01..03 | — |
 | US-063 | READY | TC-063-01..04 | — |
 | US-070 | READY | TC-070-01..06 | — |
 | US-071 | READY | TC-071-01..06 | — |
@@ -171,7 +171,7 @@ Result: `—` = not run yet. Set to `pass YYYY-MM-DD` when the story is DONE.
 | US-078 | READY | TC-078-01..05 | — |
 | US-080 | READY | TC-080-01..08 | — |
 | US-081 | READY | TC-081-01..06 | — |
-| US-082 | DECISION-NEEDED | TC-082-01..02 | — |
+| US-082 | READY | TC-082-01..02 | — |
 | US-083 | READY | TC-083-01..06 | — |
 | US-084 | READY | TC-084-01..06 | — |
 | US-085 | BLOCKED-BY-DATA | TC-085-01 | — |
@@ -180,7 +180,7 @@ Result: `—` = not run yet. Set to `pass YYYY-MM-DD` when the story is DONE.
 | US-091 | BLOCKED-BY-DATA | TC-091-01 | — |
 | US-092 | READY | TC-092-01..06 | — |
 | US-093 | READY | TC-093-01..07 | — |
-| US-094 | BLOCKED-BY-DATA | TC-094-01 | — |
+| US-094 | DECISION-NEEDED | TC-094-01 | — |
 | US-100 | READY | TC-100-01..05 | — |
 | US-101 | READY | TC-101-01..07 | — |
 | US-102 | READY | TC-102-01..04 | — |
@@ -192,10 +192,10 @@ Result: `—` = not run yet. Set to `pass YYYY-MM-DD` when the story is DONE.
 | US-113 | READY | TC-113-01..06 | — |
 | US-114 | BLOCKED-BY-DATA | TC-114-01 | — |
 | US-120 | BLOCKED-BY-DATA | TC-120-01..02 | — |
-| US-121 | DECISION-NEEDED | TC-121-01 | — |
+| US-121 | OUT-OF-SCOPE | TC-121-01 | — |
 | US-122 | BLOCKED-BY-DATA | TC-122-01 | — |
 | US-123 | BLOCKED-BY-DATA | TC-123-01..02 | — |
-| US-124 | BLOCKED-BY-DATA | TC-124-01 | — |
+| US-124 | DECISION-NEEDED | TC-124-01 | — |
 | US-130 | READY | TC-130-01..04 | — |
 | US-131 | READY | TC-131-01..03 | — |
 | US-132 | READY | TC-132-01..04 | — |
@@ -206,8 +206,8 @@ Result: `—` = not run yet. Set to `pass YYYY-MM-DD` when the story is DONE.
 | US-142 | READY | TC-142-01..02 | — |
 | US-143 | READY | TC-143-01..02 | — |
 | US-144 | READY | TC-144-01..02 | — |
-| US-145 | DECISION-NEEDED | TC-145-01..02 | — |
-| US-160 | DECISION-NEEDED | TC-160-01 | — |
-| US-161 | DECISION-NEEDED | TC-161-01 | — |
-| US-162 | DECISION-NEEDED | TC-162-01 | — |
-| US-163 | DECISION-NEEDED | TC-163-01 | — |
+| US-145 | READY | TC-145-01..02 | — |
+| US-160 | READY | TC-160-01 | — |
+| US-161 | READY | TC-161-01 | — |
+| US-162 | READY | TC-162-01 | — |
+| US-163 | READY | TC-163-01 | — |
