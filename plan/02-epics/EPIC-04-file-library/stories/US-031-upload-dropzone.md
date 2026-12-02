@@ -4,7 +4,7 @@ Suggested model tier: small-ok — one component plus a mutation hook, rules ful
 Size: S
 
 ## Story
-As a team member, I want to drop or pick a drawing file in the library, so that I can upload it without leaving the page.
+As a team member, I want to drop or pick a file in the library, so that I can upload it without leaving the page.
 
 ## Evidence
 | Requirement | Source | Basis | Confidence |

@@ -56,7 +56,7 @@ Workers (Celery, DR-04)
 ## 4. Key data flows
 
 **4.1 Upload a drawing (A)**
-SPA dropzone → `POST /api/files/` (multipart: `name`, `file`, optional `folder_id`, `drive_id`) → validate type and size → create `ReviewFile` + `Version(version_number=1)` → for PDF: count pages synchronously (fast) and set `pdf_status=null`; for DXF: `pdf_status=pending`, enqueue `convert_dxf` → `201` with the drawing payload (shape OBSERVED P3 §2.1, EV drawing detail).
+SPA dropzone → `POST /api/files/` (multipart: `name`, `file`, optional `folder_id`, `drive_id`) → validate type and size → create `ReviewFile` + `Version(version_number=1)` → for PDF: count pages synchronously (fast) and set `pdf_status=null`; for DXF: `pdf_status=pending`, enqueue `convert_dxf` → `201` with the file payload (shape OBSERVED P3 §2.1, EV drawing detail).
 
 **4.2 Run a 2D AI review (A)**
 `POST /api/versions/{id}/ai-review/` `{review_profile_id?, custom_instructions?}` → quota check → create `AIReviewRun(status=pending)` + usage event → enqueue `run_drawing_review` → `201` (OBSERVED P3 §2.3). Worker: rasterise pages → build prompt (profile instructions + references) → provider call → validate JSON → create `Comment(source="ai")` per finding + `ReviewDecision(is_ai=True)` → `status=completed`. Client polls `GET /api/ai-review/{id}/status/` every 2 s until completed or failed, then refetches comments and reviews.

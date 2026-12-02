@@ -30,7 +30,7 @@ If a run fails, write a second `usage` event with negative credits (`-credits_ch
 Observed shape; events newest first, 50 per page (`events` + `next` page number) [ASSUMED paging]. `credits_summary`: `credits_used` = period sum; `credits_included` and `credits_remaining` = null when no quota (US-062); `overage_used` = 0. Allowed: admin, member, billing_admin (read). Team-scoped.
 
 ## Acceptance criteria
-1. Starting a deep review writes one usage event with `credits: 10` and the drawing's name and version.
+1. Starting a deep review writes one usage event with `credits: 10` and the file's name and version.
 2. A failed run writes a refund event with `-10`.
 3. The first event in a new month is preceded by a reset event.
 4. `credits_summary.credits_used` equals the sum of the current period.

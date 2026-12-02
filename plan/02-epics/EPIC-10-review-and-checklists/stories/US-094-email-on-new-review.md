@@ -24,7 +24,7 @@ Triggers (AI review done? human decision? reply?), recipients (owner, uploader, 
 5. Note sender name, subject line pattern, and where the email's links go (don't click unsubscribe links).
 
 ## Provisional requirements (do not build until captured)
-- On a new ReviewDecision (human or AI), email the drawing's creator if `email_on_new_review` is true, via Django's email backend configured from env (`EMAIL_HOST`, ...); console backend in dev.
+- On a new ReviewDecision (human or AI), email the file's creator if `email_on_new_review` is true, via Django's email backend configured from env (`EMAIL_HOST`, ...); console backend in dev.
 
 ## Acceptance criteria
 To be written after capture.

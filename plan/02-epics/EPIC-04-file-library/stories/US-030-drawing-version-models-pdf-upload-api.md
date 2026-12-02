@@ -12,7 +12,7 @@ As a team member, I want to upload a PDF drawing into a drive, so that it is sto
 | `POST /api/files/` multipart `name`, `file` → 201 with drawing + versions | P3 §2.1 | OBSERVED | High |
 | ReviewFile fields `id, name, kind, share_token, link_sharing_enabled, created_by, created_at, updated_at, folder_id, folder_name, location.drive` | EV `authenticated_drawing_detail.json` | OBSERVED | High |
 | Version fields `id, version_number, file, dxf_file, step_file, glb_file, glb_status, glb_error, pdf_status, pdf_error, uploaded_by, uploaded_at, page_count, comment_count, open_comment_count, has_successful_ai_review` | EV drawing detail | OBSERVED | High |
-| `latest_version` on the drawing payload | EV drawing detail | OBSERVED | High |
+| `latest_version` on the file payload | EV drawing detail | OBSERVED | High |
 | Optional `drive_id`, `folder_id` on upload | P2 §2.2 | OBSERVED (bundle) | Medium |
 | PDF max 20 MB | P1 §2.3; OQ-15 | OBSERVED (bundle) | Medium |
 | `file` is a URL to an authenticated endpoint, not a signed S3 URL | DR-07 | ASSUMED | — |
@@ -30,7 +30,7 @@ Reference capture & internal schema (captured vendor JSON omitted):
 - Size > `MAX_UPLOAD_MB_PDF` (default 20) → `413` `{"detail": "File is larger than 20 MB."}`.
 - Wrong type → `400` `{"detail": "Unsupported file type. Upload a PDF."}`.
 - Unreadable PDF (pypdfium2 fails to open) → `400` `{"detail": "The PDF could not be read."}`.
-- Success → `201` with the drawing payload (below). `page_count` is counted synchronously with pypdfium2.
+- Success → `201` with the file payload (below). `page_count` is counted synchronously with pypdfium2.
 
 `GET /api/files/{id}/` → `200` with the same payload.
 
@@ -54,7 +54,7 @@ VERSION: `id, version_number, file, dxf_file, step_file, glb_file, glb_status, g
 ### Permissions
 - Authenticated, role with `can_work_on_files` (admin, member). `billing_admin` → 403 [OBSERVED team page: billing admin cannot work on files].
 - `drive_id` must be the requester's team drive or their own personal drive; otherwise 404.
-- `GET` on a drawing in a drive the user can't see → 404. ReviewFiles with `deleted_at` set → 404 on this endpoint.
+- `GET` on a file in a drive the user can't see → 404. ReviewFiles with `deleted_at` set → 404 on this endpoint.
 
 ## Acceptance criteria
 1. Given a member, when they POST a valid 1-page PDF without `name`, then they get 201, `name` equals the filename without extension, `kind` is `drawing`, one version with `version_number` 1 and `page_count` 1.
@@ -62,7 +62,7 @@ VERSION: `id, version_number, file, dxf_file, step_file, glb_file, glb_status, g
 3. Given a `.txt` renamed to `.pdf`, when uploading, then 400 with the unsupported-type message and nothing is stored.
 4. Given a 21 MB PDF and the default limit, when uploading, then 413.
 5. Given a billing admin, when uploading, then 403.
-6. Given a drawing of team X, when a user of team Y GETs it, then 404.
+6. Given a file of team X, when a user of team Y GETs it, then 404.
 
 ## Out of scope
 - DXF, STEP, ZIP uploads; folders (US-033); list endpoint (US-032); file download (US-038); UI (US-031).
@@ -75,7 +75,7 @@ VERSION: `id, version_number, file, dxf_file, step_file, glb_file, glb_status, g
 | TC-030-03 | integration | POST text file named `x.pdf` | 400, detail "Unsupported file type. Upload a PDF." |
 | TC-030-04 | integration | settings `MAX_UPLOAD_MB_PDF=1`, POST 2 MB PDF | 413 |
 | TC-030-05 | integration | POST as billing_admin | 403 |
-| TC-030-06 | integration | GET drawing of another team | 404 |
+| TC-030-06 | integration | GET file of another team | 404 |
 | TC-030-07 | integration | POST with `drive_id` of own personal drive | 201, location.drive.kind `personal` |
 | TC-030-08 | integration | POST with `drive_id` of another user's personal drive | 404 |
 | TC-030-09 | unit | serializer output keys | exactly the keys listed in Payload |

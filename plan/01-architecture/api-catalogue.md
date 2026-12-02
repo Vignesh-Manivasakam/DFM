@@ -33,8 +33,8 @@ Conventions (DR-17): JSON, trailing slash, session cookie + `X-CSRFToken` header
 | Method | Path | Purpose | Basis | Story |
 |---|---|---|---|---|
 | GET | `/api/files/?drive=&folder=&search=&kind=&status=&sort=last_updated&page=1` | file list (paginated) | O path + `sort`, `page` (EV); `search`, `status`, `folder`, `drive` (P2 §2.2); `kind` A | US-032 |
-| POST | `/api/files/` | multipart `name, file, drive_id?, folder_id?` → 201 drawing | O (P3 §2.1) | US-030 |
-| GET | `/api/files/{id}/` | drawing with `versions[]`, `latest_version`, `location` | O (EV drawing detail) | US-030 |
+| POST | `/api/files/` | multipart `name, file, drive_id?, folder_id?` → 201 file | O (P3 §2.1) | US-030 |
+| GET | `/api/files/{id}/` | file with `versions[]`, `latest_version`, `location` | O (EV drawing detail) | US-030 |
 | PATCH | `/api/files/{id}/` | `{name?, folder_id?}` | O rename (P1 §2.9 #4); move A | US-035 |
 | DELETE | `/api/files/{id}/` | move to trash (204) | I (P2 §2.2 trash exists) | US-035 |
 | GET | `/api/files/trash/` | trashed files | O path (P2 §2.2) | US-035 |

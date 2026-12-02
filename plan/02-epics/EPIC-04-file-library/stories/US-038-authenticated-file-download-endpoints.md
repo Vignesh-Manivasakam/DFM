@@ -24,7 +24,7 @@ As a team member, I want to open and download drawing files through the app, so 
 - Use Django `FileResponse` (streams; no full read into memory).
 
 ### Data
-No model changes. Add a helper `files/services.py::get_visible_version(user, version_id)` that raises `Http404` when the version's drawing is in a drive the user can't see or is trashed.
+No model changes. Add a helper `files/services.py::get_visible_version(user, version_id)` that raises `Http404` when the version's file is in a drive the user can't see or is trashed.
 
 ### Permissions
 Any team member who can see the drive (admin, member). Billing admin → 403. Other team → 404. Unauthenticated → 403.
@@ -34,7 +34,7 @@ Any team member who can see the drive (admin, member). Billing admin → 403. Ot
 2. Given a PDF version, when GETting `/original/`, then 200 with `attachment` disposition and the original filename.
 3. Given a DXF version with `pdf_status=pending`, when GETting `/file/`, then 409.
 4. Given a version of another team, when GETting either endpoint, then 404.
-5. The drawing payload's `versions[].file` points to `/api/versions/{id}/file/`.
+5. The file payload's `versions[].file` points to `/api/versions/{id}/file/`.
 
 ## Out of scope
 - Annotated PDF export (US-059); GLB/faces endpoints (US-101); range requests; caching headers beyond Django defaults.
@@ -48,7 +48,7 @@ Any team member who can see the drive (admin, member). Billing admin → 403. Ot
 | TC-038-04 | integration | version with pdf_status=failed | 409 "The PDF could not be created." |
 | TC-038-05 | integration | other team's version | 404 on both |
 | TC-038-06 | integration | billing_admin | 403 |
-| TC-038-07 | integration | trashed drawing's version | 404 |
+| TC-038-07 | integration | trashed file's version | 404 |
 
 ## Agent hints
 1. Write tests in `backend/files/tests/test_download.py`; run, confirm 404s.

@@ -33,7 +33,7 @@ Off-site encryption; point-in-time recovery.
 | ID | Level | Input / steps | Expected |
 |---|---|---|---|
 | TC-131-01 | unit | `backup_counts` command | JSON with the listed keys |
-| TC-131-02 | manual | backup → drop DB volume → restore | counts match manifest; a drawing opens in the viewer |
+| TC-131-02 | manual | backup → drop DB volume → restore | counts match manifest; a file opens in the viewer |
 | TC-131-03 | manual | retention with fake old folders | old folders removed |
 
 ## Agent hints

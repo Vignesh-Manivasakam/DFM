@@ -34,7 +34,7 @@ As a reviewer, I want to open a drawing and read it at any zoom level, so that I
 2. Clicking next scrolls to page 2 and the indicator updates.
 3. Zooming to 200 % doubles the page CSS width; canvas resolution follows `devicePixelRatio` (no blur).
 4. "Fit width" makes the page width equal to the container width minus padding.
-5. A 404 drawing id shows the not-found page.
+5. A 404 file id shows the not-found page.
 6. A model file shows the 3D placeholder instead of trying pdf.js.
 
 ## Out of scope

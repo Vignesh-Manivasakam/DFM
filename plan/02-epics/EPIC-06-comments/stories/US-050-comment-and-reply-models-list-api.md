@@ -4,7 +4,7 @@ Suggested model tier: small-ok — standard Django models, serializer and filter
 Size: M
 
 ## Story
-As a team member, I want to fetch every comment and its replies for a drawing version, so that the viewer and sidebar can show them.
+As a team member, I want to fetch every comment and its replies for a file version, so that the viewer and sidebar can show them.
 
 ## Evidence
 | Requirement | Source | Basis | Confidence |

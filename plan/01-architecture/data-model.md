@@ -96,7 +96,7 @@ Excluded in v1: `slug`, `from_upload_request_*`, `submitted_by`, `binder_*`, `sh
 |---|---|---|
 | id | uuid | O |
 | review_file | FK | O |
-| version_number | int, unique per drawing, starts at 1 | O |
+| version_number | int, unique per file, starts at 1 | O |
 | file | original PDF (or PDF converted from DXF) | O |
 | dxf_file, step_file, glb_file | file, nullable | O (EV) |
 | pdf_status, glb_status | null \| pending \| running \| completed \| failed | O fields (EV); values I from job status enum |
@@ -191,7 +191,7 @@ O: settings page text ("Lists your reviewers tick off on a version. Pick one whe
 | Field | Basis |
 |---|---|
 | id, team, type (`usage` \| `reset`), date | O (P3 §3, EV) |
-| user, drawing name snapshot, version_number | O (`user_name`, `file_name`, `version_number`) |
+| user, file name snapshot, version_number | O (`user_name`, `file_name`, `version_number`) |
 | credits | O |
 | period_usage | O (meaning partly unclear; we store the running total for the period, I) |
 | run (FK AIReviewRun) | A |

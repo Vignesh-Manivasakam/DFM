@@ -134,3 +134,10 @@ Priority: **P0** = answer before the build starts, **P1** = before the affected 
 - **Recommendation (provisional):** (a), plus our own evaluation set (US-140). Comparing AI output needs vendor credits and raises terms-of-service questions.
 - **Stories:** US-140, US-141.
 - **Cost to change later:** none.
+
+### OQ-18 Should the generation editor's SPA route `/drawings/<id>/edit` become `/files/<id>/edit`?
+- **Question:** Since generated drafts are listed in the `/files` library (with `type: "draft"`) and review viewers use `/files/:id`, should the EPIC-16 editor route `/drawings/<id>/edit` become `/files/<id>/edit`?
+- **Options:** (a) rename the SPA route to `/files/<id>/edit` while keeping backend `/api/drawing-documents/` as is; (b) keep both `/drawings/<id>/edit` and `/api/drawing-documents/` separate from `/files`.
+- **Recommendation (suggested):** (a) — yes for the SPA route (`/files/<id>/edit`) so library and viewer/editor URLs match; keep `/api/drawing-documents/` as is.
+- **Stories:** EPIC-16 (`US-162`, `US-161`, `US-163`), `plan/01-architecture/api-catalogue.md`.
+- **Cost to change later:** low (if settled before implementing EPIC-16).

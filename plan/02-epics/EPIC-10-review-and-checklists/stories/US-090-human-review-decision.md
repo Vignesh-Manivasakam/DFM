@@ -48,8 +48,8 @@ Reference capture & internal schema (captured vendor JSON omitted):
 ## Acceptance criteria
 1. Given a version with an AI decision, when I GET `/api/reviews/?version=<id>`, then I get the AI decision with `is_ai: true`.
 2. Given I'm a member, when I POST `{decision:"approve"}`, then I get 201, and the version's `review_status` is `approve` with me as `reviewed_by`.
-3. Given two human decisions, when I fetch the drawing, then `review_status` equals the newer one.
-4. Given an AI decision is created after a human one, when I fetch the drawing, then `review_status` is unchanged.
+3. Given two human decisions, when I fetch the file, then `review_status` equals the newer one.
+4. Given an AI decision is created after a human one, when I fetch the file, then `review_status` is unchanged.
 5. Given I'm a billing admin, when I POST, then I get 403.
 6. Given a version of another team, when I GET or POST, then I get 404.
 7. Given the viewer, when I click "Request changes", enter text and submit, then the decision appears in the list without a page reload.

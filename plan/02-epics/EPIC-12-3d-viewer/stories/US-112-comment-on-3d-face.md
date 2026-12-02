@@ -16,7 +16,7 @@ As an engineer, I want to click a face and write a comment, so that my remark is
 ## Detailed requirements
 ### API (extends `POST /api/comments/`)
 Body for models: `{"version": "<uuid>", "text": "...", "anchor": {"face": "face-6", "part": 0, "node": "plate", "point": [x,y,z], "normal": [nx,ny,nz], "camera": {"position": [...], "target": [...]}}}`.
-Validation when the version's drawing is `kind=model`: `anchor` required; `page`, `x_percent`, `y_percent` must be absent/null (400 otherwise); `face` must exist in the version's `faces.json` (400 "Unknown face."); `point`, `normal`, camera vectors are 3 finite numbers; `normal` re-normalised server-side; `shape` stored as `"pin"`. For `kind=drawing`, `anchor` must be absent (400).
+Validation when the version's file is `kind=model`: `anchor` required; `page`, `x_percent`, `y_percent` must be absent/null (400 otherwise); `face` must exist in the version's `faces.json` (400 "Unknown face."); `point`, `normal`, camera vectors are 3 finite numbers; `normal` re-normalised server-side; `shape` stored as `"pin"`. For `kind=drawing`, `anchor` must be absent (400).
 Response: the standard comment object with `anchor`.
 ### UI
 - Toolbar (shared toolbar row) for models: Select and Comment tools (no cloud).

@@ -37,7 +37,7 @@ Sharing, reviewers panel, comments sidebar content.
 ## Tests
 | ID | Level | Input / steps | Expected |
 |---|---|---|---|
-| TC-041-01 | component | drawing with 2 versions | menu lists V2, V1 |
+| TC-041-01 | component | file with 2 versions | menu lists V2, V1 |
 | TC-041-02 | component | choose V1 | URL `?version=<v1>`, bar shown |
 | TC-041-03 | component | Go to latest | bar hidden, param removed |
 | TC-041-04 | component | kind model | "Download PDF" hidden |

@@ -26,7 +26,7 @@ As an engineer, I want to upload DXF drawings, so that I can review them like PD
 Time limit 120 s (Celery `soft_time_limit`).
 ### API/UI
 - Version payload exposes `pdf_status`, `pdf_error` (OBSERVED names).
-- Viewer (US-040) and list (US-032): while `pdf_status` is `pending|running`, show "Converting DXF…" and poll the drawing detail every 3 s; on `failed` show the error and offer "Download original" (US-038).
+- Viewer (US-040) and list (US-032): while `pdf_status` is `pending|running`, show "Converting DXF…" and poll the file detail every 3 s; on `failed` show the error and offer "Download original" (US-038).
 - AI review on a version with `pdf_status != completed` → 409 `{"detail":"File is still converting."}` (checked in US-060) [ASSUMED; vendor auto-queues instead].
 
 ## Acceptance criteria

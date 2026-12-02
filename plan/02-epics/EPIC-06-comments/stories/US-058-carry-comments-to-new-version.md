@@ -4,7 +4,7 @@ Suggested model tier: frontier-recommended — position mapping between revision
 Size: M
 
 ## Story
-As a reviewer, I want open comments to follow the drawing into its next version, so that unresolved issues are checked again.
+As a reviewer, I want open comments to follow the file into its next version, so that unresolved issues are checked again.
 
 ## Evidence
 | Requirement | Source | Basis | Confidence |

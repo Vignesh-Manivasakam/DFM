@@ -34,7 +34,7 @@ As an engineer, I want to start an AI review and follow its progress, so that I 
 2. Given the provider raises `AIProviderError("x")`, then status is failed with `error: "x"`.
 3. Given a review already pending on the version, a second POST returns 409.
 4. Given a DXF still converting, POST returns 409.
-5. The drawing detail lists the run with `findings_count`.
+5. The file detail lists the run with `findings_count`.
 6. Other team → 404; billing_admin → 403.
 
 ## Out of scope
@@ -52,11 +52,11 @@ Prompt and findings materialisation (US-071, US-072); UI (US-073); usage events 
 | TC-060-07 | integration | profile of another team | 400 |
 | TC-060-08 | integration | other team / billing_admin | 404 / 403 |
 | TC-060-09 | unit | `execute_run` on completed run | no-op |
-| TC-060-10 | integration | drawing detail | `ai_review_runs[0].findings_count` |
+| TC-060-10 | integration | file detail | `ai_review_runs[0].findings_count` |
 
 ## Agent hints
 1. Tests in `ai/tests/test_runs.py` with `JOBS_EAGER`/`CELERY_TASK_ALWAYS_EAGER` and the fake provider.
-2. Model + migration, `services.start_review`, `tasks.execute_run`, `handlers.py`, views + urls; extend the drawing serializer.
+2. Model + migration, `services.start_review`, `tasks.execute_run`, `handlers.py`, views + urls; extend the file serializer.
 - Files: backend/ai/models.py, services.py, tasks.py, handlers.py, views.py (+ urls.py, files/serializers.py small edit).
 - Avoid: calling the provider in the view; storing API errors with secrets; a second status enum.
 - Verify: `cd backend && uv run pytest ai -q`; migration check.

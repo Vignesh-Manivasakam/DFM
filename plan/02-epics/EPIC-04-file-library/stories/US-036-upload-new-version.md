@@ -4,7 +4,7 @@ Suggested model tier: small-ok — reuses the US-030 upload service.
 Size: S
 
 ## Story
-As an engineer, I want to upload a revised file as a new version, so that review history stays with the drawing.
+As an engineer, I want to upload a revised file as a new version, so that review history stays with the file.
 
 ## Evidence
 | Requirement | Source | Basis | Confidence |
@@ -16,12 +16,12 @@ As an engineer, I want to upload a revised file as a new version, so that review
 
 ## Detailed requirements
 ### API
-`POST /api/files/<id>/upload_version/` multipart `file` → 201 drawing detail with the new version first in `versions[]` and as `latest_version`.
+`POST /api/files/<id>/upload_version/` multipart `file` → 201 file detail with the new version first in `versions[]` and as `latest_version`.
 - Same validation as US-030 (type, size limits from settings). File kind must match: PDF/DXF for `kind=drawing`, STEP for `kind=model`, else 400 `{"detail":"New version must be the same file type family."}`.
-- `version_number = max + 1`, computed inside a transaction with `select_for_update` on the drawing to avoid duplicates.
+- `version_number = max + 1`, computed inside a transaction with `select_for_update` on the file to avoid duplicates.
 - DXF/STEP trigger the same conversion jobs as first uploads (US-037, US-100).
 - Comment carry-over is NOT done here (US-058, blocked).
-- Trashed drawing → 404; billing_admin → 403.
+- Trashed file → 404; billing_admin → 403.
 ### UI
 Row menu "Upload new version" and viewer "Version → Upload new version" open a file picker; progress toast; on success the viewer switches to the new version (US-041 adds the switcher).
 
@@ -41,7 +41,7 @@ Carry-over of comments (US-058); compare (US-124).
 | TC-036-02 | integration | STEP to drawing | 400 |
 | TC-036-03 | integration | oversize | 400 |
 | TC-036-04 | integration | sequential double upload | V2, V3 |
-| TC-036-05 | integration | trashed drawing / other team | 404 / 404 |
+| TC-036-05 | integration | trashed file / other team | 404 / 404 |
 | TC-036-06 | integration | DXF version | `pdf_status=pending`, job enqueued |
 
 ## Agent hints

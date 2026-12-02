@@ -15,7 +15,7 @@ As the product owner, I want an automated sweep proving that no endpoint leaks d
 ## Detailed requirements
 `backend/tests/test_permission_sweep.py`, parametrised over **every** route in `config.urls` (collected with `django.urls.get_resolver` so new routes are included automatically):
 1. **Unauthenticated:** every `/api/` route except health, csrf, login → 403 (or 401).
-2. **Cross-team:** two teams with full fixtures (drawing, version, comment, reply, run, profile, reference doc, checklist, folder, drive); for each detail/action route, user of team A on team B's ids → 404; list routes never contain team B ids.
+2. **Cross-team:** two teams with full fixtures (file, version, comment, reply, run, profile, reference doc, checklist, folder, drive); for each detail/action route, user of team A on team B's ids → 404; list routes never contain team B ids.
 3. **Role matrix:** billing_admin → 403 on all file, comment, review, profile, reference and checklist routes; 200 on team GET and usage. Member → 403 on team admin routes.
 4. **Personal drive:** teammate (including admin) → 404 on another user's personal files.
 5. **Mass assignment:** POST/PATCH bodies with `source`, `status`, `created_by`, `ai_*`, `team` fields are ignored or rejected.
