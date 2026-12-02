@@ -15,7 +15,7 @@ As a reviewer, I want to attach a checklist to a version and tick items as I che
 
 ## Detailed requirements
 ### Data
-`VersionChecklist(version OneToOne, checklist FK, attached_by, attached_at)`; `ChecklistTick(version, item, checked bool, user, updated_at)`, unique `(version, item)`.
+`VersionChecklist(version OneToOne, checklist FK, attached_by, attached_at)`; `ChecklistItemState(version, item, checked bool, user, updated_at)`, unique `(version, item)`.
 ### API
 - `GET /api/versions/<id>/checklist/` → `{"checklist": {"id","name","items":[{"id","text","position","checked","checked_by":{"first_name","last_name"}|null,"checked_at"}]}}` or `{"checklist": null}`.
 - `PUT /api/versions/<id>/checklist/ {checklist_id}` → 200 same shape; the checklist's `file_kind` must match the version's kind (drawing → `drawing`, model → `cad`) else 400. Replacing a checklist deletes previous ticks.

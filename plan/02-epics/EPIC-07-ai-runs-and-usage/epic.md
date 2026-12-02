@@ -5,7 +5,7 @@ Product: both
 One framework for every AI job (2D review, 3D review, assistant answer, profile draft): a run record with a status lifecycle, a status endpoint the client polls, cost tracking, and a team usage ledger with a page.
 
 ## Scope
-In: AIReviewRun model and lifecycle; `POST /api/versions/{id}/ai-runs/` and `GET /api/ai-runs/{id}/` with a pluggable handler per run kind (the fake handler for now); usage events and `GET /api/team/usage/`; usage page; quotas once OQ-05 is decided.
+In: AIRun model and lifecycle; `POST /api/versions/{id}/ai-runs/` and `GET /api/ai-runs/{id}/` with a pluggable handler per run kind (the fake handler for now); usage events and `GET /api/team/usage/`; usage page; quotas once OQ-05 is decided.
 Out: the 2D prompt and findings (EPIC-08), 3D review (EPIC-11), payments (scope §5).
 
 ## Stories (build order)

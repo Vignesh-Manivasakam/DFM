@@ -18,7 +18,7 @@ As an engineer, I want the AI to read my drawing pages and return structured fin
 
 Reference & internal schema (captured vendor JSON omitted):
 - Reference report: `LIVE_TRANSACTIONS_ORCHESTRATION_REPORT.md` §2.3 (completed 2D AI review findings payload)
-- Internal output schema (`AIReviewRun.results`, per `data-model.md` `AIReviewRun` and `DRAWING_REVIEW_SCHEMA` below): `{"summary": str, "recommendation": "approve" | "request_changes", "findings": [{"page": int, "issue": str, "x_percent": number, "y_percent": number, "confidence": "High" | "Medium" | "Low", "suggested_fix": str | null, "from_analyzers": [str], "comment_id": uuid | null}]}`.
+- Internal output schema (`AIRun.results`, per `data-model.md` `AIRun` and `DRAWING_REVIEW_SCHEMA` below): `{"summary": str, "recommendation": "approve" | "request_changes", "findings": [{"page": int, "issue": str, "x_percent": number, "y_percent": number, "confidence": "High" | "Medium" | "Low", "suggested_fix": str | null, "from_analyzers": [str], "comment_id": uuid | null}]}`.
 
 ## Detailed requirements
 ### Files

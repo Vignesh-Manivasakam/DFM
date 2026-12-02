@@ -13,10 +13,10 @@ Drive 1─* Folder (tree via parent)
 Drive/Folder 1─* ReviewFile (kind: drawing | model)
 ReviewFile 1─* Version 1─* Comment 1─* Reply
                      │        └─* Reaction (on comment or reply)
-                     ├─* AIReviewRun ──* Comment(source=ai)
+                     ├─* AIRun ──* Comment(source=ai)
                      ├─* ReviewDecision
                      ├─* ReviewRequest   (blocked)
-                     └─0..1 VersionChecklist ─* ChecklistTick
+                     └─0..1 VersionChecklist ─* ChecklistItemState
 Team 1─* ReviewProfile *─* ReferenceDocument
 Team 1─* Checklist 1─* ChecklistItem
 Team 1─* UsageEvent        Team 1─1 Quota (A)
@@ -125,7 +125,7 @@ Excluded in v1: `slug`, `from_upload_request_*`, `submitted_by`, `binder_*`, `sh
 | ai_confidence | `High` \| `Medium` \| `Low`, nullable | O |
 | ai_suggested_fix | str, nullable | O |
 | ai_dismissed | bool | O |
-| ai_review_run | FK AIReviewRun, nullable | O |
+| ai_review_run | FK AIRun, nullable | O |
 | ai_review_profile_name | str snapshot | O |
 | model_label | str, nullable | O (an observed model/version label field; we store our own model label, A) |
 | from_analyzers | JSON list | O (P3 §2.3 finding) |
@@ -142,7 +142,7 @@ Constraints: `x_percent`, `y_percent` within [0,100]; cloud needs width/height >
 ### Reaction
 `id, target (comment or reply), emoji, user (nullable), is_ai (bool)`. API output per target: `reactions: {emoji: count}`, `user_reactions: [emoji]`, `reaction_users: {emoji: [names|"AI"]}`. Basis: O output shape (EV); table design A. Allowed emoji set: A (OQ-11).
 
-### AIReviewRun (`ai`)
+### AIRun (`ai`)
 | Field | Type | Basis |
 |---|---|---|
 | id | uuid | O |
@@ -184,8 +184,8 @@ Constraint: max 100 profiles per team (O `max_profiles: 100`).
 ### ReferenceDocument
 `id, team, name, file (PDF ≤50 MB), uploaded_by, created_at, page_count, index_status`. Basis: O endpoint `/api/reference-documents/` and the 50 MB limit on screen (EV settings tabs); fields A. The "max 200 files" claim (E §1.2) has no raw evidence: treat it as A.
 
-### Checklist, ChecklistItem, VersionChecklist, ChecklistTick
-O: settings page text ("Lists your reviewers tick off on a version. Pick one when you ask for a review.", tabs Drawings / 3D CAD), endpoints `/api/checklists/`, `/api/versions/{id}/checklist/`, `/ticks/` (P2 §2.11, EV). Fields A: `Checklist(id, team, name, file_kind, items)`, `ChecklistItem(id, checklist, text, position)`, `ChecklistTick(version, item, checked, user, at)`.
+### Checklist, ChecklistItem, VersionChecklist, ChecklistItemState
+O: settings page text ("Lists your reviewers tick off on a version. Pick one when you ask for a review.", tabs Drawings / 3D CAD), endpoints `/api/checklists/`, `/api/versions/{id}/checklist/`, `/ticks/` (P2 §2.11, EV). Fields A: `Checklist(id, team, name, file_kind, items)`, `ChecklistItem(id, checklist, text, position)`, `ChecklistItemState(version, item, checked, user, at)`.
 
 ### UsageEvent (`usage`)
 | Field | Basis |
@@ -194,7 +194,7 @@ O: settings page text ("Lists your reviewers tick off on a version. Pick one whe
 | user, file name snapshot, version_number | O (`user_name`, `file_name`, `version_number`) |
 | units | O |
 | period_usage | O (meaning partly unclear; we store the running total for the period, I) |
-| run (FK AIReviewRun) | A |
+| run (FK AIRun) | A |
 
 ### Quota (A, OQ-05)
 `team, period_start, period_end, monthly_limit_units (nullable = unlimited)`. Mirrors O `credits_summary` fields (`credits_included`, `credits_used`, `credits_remaining`, `current_period_start/end`).
