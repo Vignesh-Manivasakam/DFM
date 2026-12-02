@@ -24,7 +24,7 @@ What a light review does differently from deep, where it is offered, and its rea
 5. If light only exists in binders, open a >10-page binder and screenshot where it's offered.
 
 ## Provisional requirements (do not build until captured)
-- Accept `depth="light"`; `AI_CREDITS["drawing_review"]["light"] = 2`; a separate prompt or model setting chosen from the capture. Decide via OQ-16.
+- Accept `depth="light"`; `AI_USAGE_UNITS["drawing_review"]["light"] = 2`; a separate prompt or model setting chosen from the capture. Decide via OQ-16.
 
 ## Acceptance criteria
 To be written after capture and OQ-16.

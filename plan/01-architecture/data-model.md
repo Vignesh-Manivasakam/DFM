@@ -160,7 +160,7 @@ Constraints: `x_percent`, `y_percent` within [0,100]; cloud needs width/height >
 | created_by | FK User | A |
 | error | str | A |
 | tokens_in, tokens_out, duration_ms | int | A (cost tracking) |
-| credits_charged | int | O |
+| usage_units | int | O |
 
 Finding (inside `results.findings[]`): `page, issue, x_percent, y_percent, comment_id, confidence (High|Medium|Low), suggested_fix, from_analyzers[]` (O P3 §2.3). For 3D: `face_ids[]` instead of page/x/y (A, blocked on capture G7).
 `recommendation`: `approve` \| `request_changes` (O P3 §2.3, §2.6); `comment` A as fallback.
@@ -192,12 +192,12 @@ O: settings page text ("Lists your reviewers tick off on a version. Pick one whe
 |---|---|
 | id, team, type (`usage` \| `reset`), date | O (P3 §3, EV) |
 | user, file name snapshot, version_number | O (`user_name`, `file_name`, `version_number`) |
-| credits | O |
+| units | O |
 | period_usage | O (meaning partly unclear; we store the running total for the period, I) |
 | run (FK AIReviewRun) | A |
 
 ### Quota (A, OQ-05)
-`team, period_start, period_end, credits_included (nullable = unlimited)`. Mirrors O `credits_summary` fields (`credits_included`, `credits_used`, `credits_remaining`, `current_period_start/end`).
+`team, period_start, period_end, monthly_limit_units (nullable = unlimited)`. Mirrors O `credits_summary` fields (`credits_included`, `credits_used`, `credits_remaining`, `current_period_start/end`).
 
 ## 3. Out of v1 (entities seen but not modelled)
 Package, Binder, BinderRevision, UploadRequest, DrawingDocument (editor), AutodraftProfile, MatingCheck, ApiKey, Subscription/Stripe objects. See `plan/00-overview/scope-and-goals.md`.

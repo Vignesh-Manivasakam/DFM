@@ -21,8 +21,8 @@ As a new team, I want ready-made starter profiles for common processes, so that 
 | (c) Reuse verbatim | not recommended | same work |
 
 ## Requirements known regardless of option
-- `GET /api/ai-review-profiles/library/?file_kind=` → static list `[{"library_key","name","file_kind","instructions"}]` [ASSUMED path; not in api-catalogue yet — add it there when the decision is made].
-- `POST /api/ai-review-profiles/library/<library_key>/copy/` → creates a team profile with `is_starter=true`, `library_key` set.
+- `GET /api/review-profiles/library/?file_kind=` → static list `[{"library_key","name","file_kind","instructions"}]` [ASSUMED path; not in api-catalogue yet — add it there when the decision is made].
+- `POST /api/review-profiles/library/<library_key>/copy/` → creates a team profile with `is_starter=true`, `library_key` set.
 - UI: "Browse starter profiles" dialog with cards and "Add to team".
 
 ## Acceptance criteria

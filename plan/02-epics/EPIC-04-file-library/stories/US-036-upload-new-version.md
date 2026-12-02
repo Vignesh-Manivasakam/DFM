@@ -16,7 +16,7 @@ As an engineer, I want to upload a revised file as a new version, so that review
 
 ## Detailed requirements
 ### API
-`POST /api/files/<id>/upload_version/` multipart `file` → 201 file detail with the new version first in `versions[]` and as `latest_version`.
+`POST /api/files/<id>/revisions/` multipart `file` → 201 file detail with the new version first in `versions[]` and as `latest_version`.
 - Same validation as US-030 (type, size limits from settings). File kind must match: PDF/DXF for `kind=drawing`, STEP for `kind=model`, else 400 `{"detail":"New version must be the same file type family."}`.
 - `version_number = max + 1`, computed inside a transaction with `select_for_update` on the file to avoid duplicates.
 - DXF/STEP trigger the same conversion jobs as first uploads (US-037, US-100).

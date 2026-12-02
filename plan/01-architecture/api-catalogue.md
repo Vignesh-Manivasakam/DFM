@@ -40,7 +40,7 @@ Conventions (DR-17): JSON, trailing slash, session cookie + `X-CSRFToken` header
 | GET | `/api/files/trash/` | trashed files | O path (P2 §2.2) | US-035 |
 | POST | `/api/files/restore/` | `{ids:[...]}` | O (P2 §2.2) | US-035 |
 | POST | `/api/files/permanent-delete/` | `{ids:[...]}` | O (P2 §2.2) | US-035 |
-| POST | `/api/files/{id}/upload_version/` | multipart `file` → new version | O path (P2 §2.2) | US-036 |
+| POST | `/api/files/{id}/revisions/` | multipart `file` → new version | O path (P2 §2.2) | US-036 |
 | POST | `/api/files/upload-zip/` | multipart zip | O path (P2 §2.2) | US-039 (BD) |
 | GET | `/api/versions/{id}/file/` | viewable PDF (original or converted from DXF) | A (replaces signed S3 URLs, DR-07) | US-038 |
 | GET | `/api/versions/{id}/original/` | original upload (PDF/DXF/STEP) | I (P1 §2.9 #8–9) | US-038 |
@@ -58,7 +58,7 @@ Conventions (DR-17): JSON, trailing slash, session cookie + `X-CSRFToken` header
 | DELETE | `/api/comments/{id}/` | 204 | O (P2 §2.8) | US-056 |
 | POST | `/api/comments/{id}/resolve/` | → `status: resolved` | O (P3 §2.5) | US-055 |
 | POST | `/api/comments/{id}/reopen/` | → `status: open` | O (P2 §2.8) | US-055 |
-| POST | `/api/comments/{id}/dismiss_ai/` | AI only → `status: dismissed`, `ai_dismissed: true` | O (P2 §2.8) | US-074 |
+| POST | `/api/comments/{id}/dismiss/` | AI only → `status: dismissed`, `ai_dismissed: true` | O (P2 §2.8) | US-074 |
 | POST | `/api/comments/{id}/feedback/` | `{feedback: "up"\|"down"\|null}` | O path; body I (stored field `user_feedback`, EV; P2 and P3 disagree on body) | US-074 |
 | POST | `/api/comments/{id}/reply/` | `{text}` → reply (+ `@ai` assistant trigger) | O (P3 §2.4) | US-054, US-076 |
 | PATCH/DELETE | `/api/replies/{id}/` | edit / delete own reply | A | US-056 |
@@ -69,9 +69,9 @@ Conventions (DR-17): JSON, trailing slash, session cookie + `X-CSRFToken` header
 | Method | Path | Purpose | Basis | Story |
 |---|---|---|---|---|
 | POST | `/api/versions/{id}/ai-review/` | `{review_profile_id?, custom_instructions?, depth?}` → 201 run | O (P3 §2.3; P2 §2.3) | US-060, US-073 |
-| GET | `/api/ai-review/{id}/status/` | run with `status`, `results`, credits | O (P3 §2.3) | US-060 |
-| GET | `/api/team/ai-usage/` | `{events[], credits_summary}` | O (P3 §3, EV) | US-061 |
-| GET/PUT | `/api/team/quota/` | `{credits_included}` per period | A | US-062 (DN) |
+| GET | `/api/ai-review/{id}/status/` | run with `status`, `results`, `usage_units` | O (P3 §2.3) | US-060 |
+| GET | `/api/team/ai-usage/` | `{events[], usage_summary}` | O (P3 §3, EV) | US-061 |
+| GET/PUT | `/api/team/quota/` | `{monthly_limit_units}` per period | A | US-062 (DN) |
 
 ## Reviews, checklists
 | Method | Path | Purpose | Basis | Story |
@@ -87,21 +87,21 @@ Conventions (DR-17): JSON, trailing slash, session cookie + `X-CSRFToken` header
 ## Profiles, references
 | Method | Path | Purpose | Basis | Story |
 |---|---|---|---|---|
-| GET | `/api/ai-review-profiles/` | `{review_profiles[], max_length:5000, max_profiles:100, feature_available}` | O (EV) | US-080 |
-| POST | `/api/ai-review-profiles/` | create | I (E §4.2; standard REST) | US-080 |
-| PATCH/DELETE | `/api/ai-review-profiles/{id}/` | update / delete | I | US-080 |
-| POST | `/api/ai-review-profiles/reorder/` | `{ids:[...]}` | A (field `position` O) | US-081 |
-| GET | `/api/review-onboarding/` | wizard options (focus keys); we return only `options` | O (EV `authenticated_review_onboarding.json`) | US-083 |
-| POST | `/api/review-onboarding/draft/` | `{focus[], focus_text, rules, dont_flag, file_kind}` → 202 `{run_id}`; draft arrives in the run's `results` (vendor answers synchronously; we use a job per architecture rule 2) | O path (P3 §2.2); async A | US-083 |
-| POST | `/api/review-onboarding/profile/` | `{name, instructions, file_kind}` → profile | O (P3 §2.2) | US-083 |
+| GET | `/api/review-profiles/` | `{review_profiles[], max_length:5000, max_profiles:100, feature_available}` | O (EV) | US-080 |
+| POST | `/api/review-profiles/` | create | I (E §4.2; standard REST) | US-080 |
+| PATCH/DELETE | `/api/review-profiles/{id}/` | update / delete | I | US-080 |
+| POST | `/api/review-profiles/reorder/` | `{ids:[...]}` | A (field `position` O) | US-081 |
+| GET | `/api/review-profiles/wizard/` | wizard options (focus keys); we return only `options` | O (EV `authenticated_review_onboarding.json`) | US-083 |
+| POST | `/api/review-profiles/wizard/draft/` | `{focus[], focus_text, rules, dont_flag, file_kind}` → 202 `{run_id}`; draft arrives in the run's `results` (vendor answers synchronously; we use a job per architecture rule 2) | O path (P3 §2.2); async A | US-083 |
+| POST | `/api/review-profiles/wizard/commit/` | `{name, instructions, file_kind}` → profile | O (P3 §2.2) | US-083 |
 | GET/POST | `/api/reference-documents/` | list / upload PDF (≤50 MB) | O path (EV settings network), limit O (screen text) | US-084 |
 | DELETE | `/api/reference-documents/{id}/` | delete | A | US-084 |
 
 ## Pending decision (add rows above when the decision is made)
 | Method | Path | Story |
 |---|---|---|
-| GET | `/api/ai-review-profiles/library/?file_kind=` | US-082 (OQ-10) |
-| POST | `/api/ai-review-profiles/library/{library_key}/copy/` | US-082 (OQ-10) |
+| GET | `/api/review-profiles/library/?file_kind=` | US-082 (OQ-10) |
+| POST | `/api/review-profiles/library/{library_key}/copy/` | US-082 (OQ-10) |
 
 ## Not in v1 (paths observed, no story builds them)
 Public `/api/v1/*` with API keys; `/api/api-keys/`; `/api/subscription/*` (Stripe); `/api/binders/*`, `/api/packages/*` (BD stories only); `/api/mating-checks/*`; `/api/step-generation/*`, `/api/drawing-documents/*`, `/api/autodraft-profiles/` (EPIC-16, DN); `/api/upload-requests/`; `/api/analytics/pageview/`; internal eval endpoints.

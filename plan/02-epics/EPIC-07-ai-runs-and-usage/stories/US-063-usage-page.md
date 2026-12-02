@@ -15,7 +15,7 @@ As a team admin or billing admin, I want a page showing AI usage this month and 
 
 ## Detailed requirements
 Route `/settings/usage` (nav "Usage" under ORGANIZATION, US-013).
-- Summary card: "AI credits used this month: <credits_used>"; if a quota exists (US-062), "<used> / <included> used, <remaining> remaining"; "Shared by everyone in your team"; "Resets on <current_period_end date>".
+- Summary card: "AI credits used this month: <used_units>"; if a quota exists (US-062), "<used> / <included> used, <remaining> remaining"; "Shared by everyone in your team"; "Resets on <current_period_end date>".
 - History table: Date (local date + time), User, File ("<file_name> v<version_number>"), Credits (negative values shown as "−10 (refund)"), Period total (`period_usage`). Reset events as a full-width row "Credits reset".
 - "Load more" when a next page exists.
 - States: loading skeleton; empty "No AI usage yet."; error alert with retry.

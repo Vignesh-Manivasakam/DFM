@@ -10,7 +10,7 @@ As an engineer, I want to pick a review profile when I start a review, so that t
 | Requirement | Source | Basis | Confidence |
 |---|---|---|---|
 | Run request `{review_profile_id}` | P3 §2.3 | OBSERVED | High |
-| Last chosen profile remembered in the browser | EV localStorage key `clearhandoff_selected_instruction_set` = profile id | INFERRED | Medium |
+| Last chosen profile remembered in the browser | EV `evidence/authenticated_query_cache_dump.json` / browser state (an observed localStorage selection key) | INFERRED | Medium |
 | "General analysis" default option | EV settings text | OBSERVED | High |
 
 ## Detailed requirements

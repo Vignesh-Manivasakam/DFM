@@ -50,7 +50,7 @@ Drawing-level chat outside threads; streaming answers; public "ask" API.
 | TC-076-03 | integration | quota exhausted | reply created, no run, remaining 0 |
 | TC-076-04 | integration | provider error | apology reply, 👀 removed |
 | TC-076-05 | unit | crop box at x=95, y=5 | clamped within page |
-| TC-076-06 | integration | usage event | credits 0 |
+| TC-076-06 | integration | usage event | units 0 |
 | TC-076-07 | component | thread with pending 👀 | polling active; stops after AI reply |
 
 ## Agent hints

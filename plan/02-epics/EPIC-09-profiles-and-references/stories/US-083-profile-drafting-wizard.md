@@ -21,17 +21,17 @@ Reference & internal schema (captured vendor JSON omitted):
 
 ## Detailed requirements
 ### API (app `profiles`)
-- `GET /api/review-onboarding/` → `{"options":{"focus":[...4 observed items...]}}` (we drop `eligible`, `outcome`, `prefill_focus_text` — onboarding-gating not needed) [ASSUMED simplification].
-- `POST /api/review-onboarding/draft/` body `{focus: [keys], focus_text (≤500), rules (≤2000), dont_flag (≤2000), file_kind}` → runs synchronously? No: AI calls run as jobs. Create `AIReviewRun(kind="profile_draft", file_version=None)` — make `file_version` nullable for this kind — enqueue, return 202 `{"run_id"}`; client polls `GET /api/ai-review/<id>/status/`; `results` = `{"name","instructions","asked_about","source":"llm","drafted_by_ai_model"}`.
+- `GET /api/review-profiles/wizard/` → `{"options":{"focus":[...4 observed items...]}}` (we drop `eligible`, `outcome`, `prefill_focus_text` — onboarding-gating not needed) [ASSUMED simplification].
+- `POST /api/review-profiles/wizard/draft/` body `{focus: [keys], focus_text (≤500), rules (≤2000), dont_flag (≤2000), file_kind}` → runs synchronously? No: AI calls run as jobs. Create `AIReviewRun(kind="profile_draft", file_version=None)` — make `file_version` nullable for this kind — enqueue, return 202 `{"run_id"}`; client polls `GET /api/ai-review/<id>/status/`; `results` = `{"name","instructions","asked_about","source":"llm","drafted_by_ai_model"}`.
 - If neither focus nor any text is given → 400.
 - Handler `profile_draft`: prompt files `ai/prompts/profile_draft_system.md` / `_user.md` (our text): write concise review instructions starting with "Focus:" then bullet-like lines; include "Rules:" and "Do not flag:" sections only when given; ≤1500 characters; `complete_json` with schema `{name (≤60), instructions (≤5000)}`. `asked_about` = labels of chosen focus + focus_text joined by ", ".
-- `POST /api/review-onboarding/profile/ {name, instructions, file_kind}` → same validation as US-080 create → 201.
+- `POST /api/review-profiles/wizard/commit/ {name, instructions, file_kind}` → same validation as US-080 create → 201.
 - Feature provider: `AI_FEATURE_PROFILE_DRAFT_PROVIDER` (default = `LLM_PROVIDER`). No usage credits (0) but a usage event is recorded [ASSUMED].
 ### UI
 "Draft with AI" in US-081 opens a 3-step modal: (1) checkboxes for the four focus options + "Anything else?" text; (2) "Rules we always apply" and "Things not to flag" textareas; (3) spinner "Drafting…" then an editable preview (name + instructions with counter) and "Save profile". Back/Cancel at each step.
 
 ## Acceptance criteria
-1. `GET /api/review-onboarding/` returns the four observed focus options.
+1. `GET /api/review-profiles/wizard/` returns the four observed focus options.
 2. With the fake provider, drafting returns a run that completes with `instructions` starting "Focus:".
 3. An empty request returns 400.
 4. Saving the preview creates a profile of the current tab's `file_kind`.
