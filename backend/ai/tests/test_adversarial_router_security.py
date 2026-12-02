@@ -15,6 +15,7 @@ import httpx
 import pytest
 import respx
 from django.core.exceptions import ImproperlyConfigured
+from django.test import override_settings
 from httpx import Response
 
 from ai.providers import (
@@ -39,13 +40,63 @@ def test_get_provider_default_routing_all_features(settings):
     for feature in [
         "drawing_review",
         "model_review",
-        "pen_answer",
+        "assistant_reply",
         "profile_draft",
         "reference_embed",
     ]:
         provider = get_provider(feature)
         assert isinstance(provider, FakeProvider)
         assert isinstance(provider, AIProvider)
+
+
+def test_get_provider_global_frontier_routing_all_features():
+    """
+    When LLM_PROVIDER="frontier" with no per-feature overrides, get_provider returns
+    FrontierProvider for all recognized features.
+    """
+    with override_settings(
+        LLM_PROVIDER="frontier",
+        AI_FEATURE_DRAWING_REVIEW_PROVIDER=None,
+        AI_FEATURE_MODEL_REVIEW_PROVIDER=None,
+        AI_FEATURE_ASSISTANT_REPLY_PROVIDER=None,
+        AI_FEATURE_PROFILE_DRAFT_PROVIDER=None,
+        AI_FEATURE_REFERENCE_EMBED_PROVIDER=None,
+    ):
+        for feature in [
+            "drawing_review",
+            "model_review",
+            "assistant_reply",
+            "profile_draft",
+            "reference_embed",
+        ]:
+            provider = get_provider(feature)
+            assert isinstance(provider, FrontierProvider)
+            assert isinstance(provider, AIProvider)
+
+
+def test_get_provider_global_local_routing_all_features():
+    """
+    When LLM_PROVIDER="local" with no per-feature overrides, get_provider returns
+    LocalProvider for all recognized features.
+    """
+    with override_settings(
+        LLM_PROVIDER="local",
+        AI_FEATURE_DRAWING_REVIEW_PROVIDER=None,
+        AI_FEATURE_MODEL_REVIEW_PROVIDER=None,
+        AI_FEATURE_ASSISTANT_REPLY_PROVIDER=None,
+        AI_FEATURE_PROFILE_DRAFT_PROVIDER=None,
+        AI_FEATURE_REFERENCE_EMBED_PROVIDER=None,
+    ):
+        for feature in [
+            "drawing_review",
+            "model_review",
+            "assistant_reply",
+            "profile_draft",
+            "reference_embed",
+        ]:
+            provider = get_provider(feature)
+            assert isinstance(provider, LocalProvider)
+            assert isinstance(provider, AIProvider)
 
 
 def test_get_provider_feature_override_precedence(settings):
@@ -61,7 +112,7 @@ def test_get_provider_feature_override_precedence(settings):
     assert isinstance(get_provider("profile_draft"), LocalProvider)
 
     # Non-overridden features fall back to global fake
-    assert isinstance(get_provider("pen_answer"), FakeProvider)
+    assert isinstance(get_provider("assistant_reply"), FakeProvider)
     assert isinstance(get_provider("model_review"), FakeProvider)
     assert isinstance(get_provider("reference_embed"), FakeProvider)
 
@@ -80,8 +131,8 @@ def test_get_provider_case_insensitivity_and_whitespace(settings):
     assert isinstance(get_provider("dRaWiNg_ReViEw"), FrontierProvider)
 
     # Fallback feature with mixed case
-    assert isinstance(get_provider("PEN_ANSWER"), FakeProvider)
-    assert isinstance(get_provider("pen_Answer"), FakeProvider)
+    assert isinstance(get_provider("ASSISTANT_REPLY"), FakeProvider)
+    assert isinstance(get_provider("assistant_Reply"), FakeProvider)
 
 
 @pytest.mark.parametrize(
@@ -127,18 +178,18 @@ def test_get_provider_invalid_feature_override_raises_improperly_configured(
         get_provider("drawing_review")
 
 
-def test_get_provider_env_var_fallback(settings, monkeypatch):
+def test_get_provider_settings_override_precedence():
     """
-    If settings attributes are None/unset, router falls back to os.environ.
+    When per-feature and global settings are configured via override_settings,
+    per-feature overrides win and un-overridden features fall back to global LLM_PROVIDER.
     """
-    monkeypatch.setattr(settings, "AI_FEATURE_DRAWING_REVIEW_PROVIDER", None)
-    monkeypatch.setattr(settings, "LLM_PROVIDER", None)
-
-    monkeypatch.setenv("AI_FEATURE_DRAWING_REVIEW_PROVIDER", "frontier")
-    monkeypatch.setenv("LLM_PROVIDER", "local")
-
-    assert isinstance(get_provider("drawing_review"), FrontierProvider)
-    assert isinstance(get_provider("pen_answer"), LocalProvider)
+    with override_settings(
+        AI_FEATURE_DRAWING_REVIEW_PROVIDER="frontier",
+        AI_FEATURE_ASSISTANT_REPLY_PROVIDER=None,
+        LLM_PROVIDER="local",
+    ):
+        assert isinstance(get_provider("drawing_review"), FrontierProvider)
+        assert isinstance(get_provider("assistant_reply"), LocalProvider)
 
 
 # ==============================================================================
@@ -171,11 +222,11 @@ def test_prompt_logging_enabled_never_leaks_api_key(settings, caplog):
     )
 
     with caplog.at_level(logging.DEBUG):
-        provider = get_provider("pen_answer")
+        provider = get_provider("assistant_reply")
         res_text = provider.complete_text(
             system="System guidance",
             prompt="User question",
-            feature="pen_answer",
+            feature="assistant_reply",
         )
 
     assert res_text.text == "Text reply"
@@ -199,7 +250,7 @@ def test_prompt_logging_enabled_never_leaks_api_key(settings, caplog):
             system="System guidance",
             prompt="User question json",
             schema=schema,
-            feature="pen_answer",
+            feature="assistant_reply",
         )
 
     assert res_json.data == {"status": "ok"}
@@ -489,7 +540,7 @@ def test_embeddings_exception_safety(settings):
     secret_key = "sk-embed-secret-key-never-leak"
     settings.LLM_FRONTIER_BASE_URL = "https://api.openai.com/v1"
     settings.LLM_FRONTIER_API_KEY = secret_key
-    settings.LLM_FRONTIER_MODEL = "text-embedding-3-small"
+    settings.LLM_FRONTIER_EMBED_MODEL = "text-embedding-3-small"
     settings.LLM_FRONTIER_API_STYLE = "openai"
 
     # Status error
@@ -763,11 +814,11 @@ def test_usage_block_missing_tokens_defaults_safely(settings):
         },
     )
 
-    provider = get_provider("pen_answer")
+    provider = get_provider("assistant_reply")
     result = provider.complete_text(
         system="",
         prompt="Explain tolerance stackup",
-        feature="pen_answer",
+        feature="assistant_reply",
     )
 
     assert result.tokens_in == 0

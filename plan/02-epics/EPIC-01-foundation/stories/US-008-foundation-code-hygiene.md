@@ -1,5 +1,5 @@
 # US-008 Foundation code hygiene and D-29/D-35 settings alignment
-Epic: EPIC-01 Foundation / Product: both / Status: READY
+Epic: EPIC-01 Foundation / Product: both / Status: DONE (2026-12-02: renamed assistant_reply, wired LLM_FRONTIER_EMBED_MODEL, removed os.environ fallback and frontend hooks shim)
 Suggested model tier: small-ok — mechanical renames, settings alignment, and test updates.
 Size: S
 
@@ -20,7 +20,7 @@ As a maintainer, I want residual placeholder naming removed from the backend AI 
 - Delete unused shim `frontend/src/hooks/useHealth.ts` (and the empty `frontend/src/hooks/` directory).
 
 ## Acceptance criteria
-1. Zero occurrences of `pen_answer` or `PEN_ANSWER` remain under `backend/` or `frontend/`, and backend AI routing/fixture naming matches the plan (`assistant_reply`, `model_label`, `AI_FEATURE_ASSISTANT_REPLY_PROVIDER`).
+1. Zero occurrences of `pen_answer` or `PEN_ANSWER` remain under `backend/` or `frontend/`, and backend AI routing/fixture naming matches the plan (`assistant_reply`, `AI_FEATURE_ASSISTANT_REPLY_PROVIDER`; `model_label` is deferred to the stories that create the `AIRun` and `Comment` models, `US-060`/`US-072`).
 2. `FrontierProvider.embed()` reads and sends `settings.LLM_FRONTIER_EMBED_MODEL` (default `"text-embedding-3-large"`).
 3. `get_provider()` honors Django `settings` only (`override_settings` controls routing even when `os.environ` differs, with zero `os.environ` access in `ai/providers/__init__.py`).
 4. `frontend/src/hooks/useHealth.ts` (and empty `frontend/src/hooks/`) is removed; `cd backend && uv run pytest -q`, `ruff check`, and `cd frontend && npm run test && npm run lint && npm run typecheck` pass.

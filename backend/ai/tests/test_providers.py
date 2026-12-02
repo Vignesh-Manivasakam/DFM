@@ -384,18 +384,18 @@ def test_tc_006_09_fake_embed_determinism():
 def test_fake_complete_text_all_fixtures(settings):
     """
     Verify complete_text behavior for all built-in fixtures:
-    pen_answer returns 'Fake pen answer.', profile_draft returns 'Fake profile draft.',
+    assistant_reply returns 'Fake assistant reply.', profile_draft returns 'Fake profile draft.',
     data is None, duration_ms == 0, model == 'fake'.
     """
     settings.LLM_PROVIDER = "fake"
 
-    pen_result = get_provider("pen_answer").complete_text(
-        system="sys", prompt="What is GD&T?", feature="pen_answer"
+    reply_result = get_provider("assistant_reply").complete_text(
+        system="sys", prompt="What is GD&T?", feature="assistant_reply"
     )
-    assert pen_result.text == "Fake pen answer."
-    assert pen_result.data is None
-    assert pen_result.model == "fake"
-    assert pen_result.duration_ms == 0
+    assert reply_result.text == "Fake assistant reply."
+    assert reply_result.data is None
+    assert reply_result.model == "fake"
+    assert reply_result.duration_ms == 0
 
     draft_result = get_provider("profile_draft").complete_text(
         system="sys", prompt="Draft DFM profile", feature="profile_draft"
@@ -521,12 +521,12 @@ def test_frontier_prompt_logging_never_leaks_api_key_or_raw_images(settings, cap
     )
 
     with caplog.at_level(logging.DEBUG):
-        provider = get_provider("pen_answer")
+        provider = get_provider("assistant_reply")
         provider.complete_text(
             system="Prompt logging test",
             prompt="Hello AI",
             images=[fake_png],
-            feature="pen_answer",
+            feature="assistant_reply",
         )
 
     log_output = caplog.text

@@ -240,8 +240,12 @@ class FrontierProvider:
             getattr(settings, "LLM_FRONTIER_BASE_URL", None) or "https://api.openai.com/v1"
         )
         base_url = str(raw_base_url).rstrip("/")
-        raw_model = getattr(settings, "LLM_FRONTIER_MODEL", None) or "text-embedding-3-small"
-        model = str(raw_model).strip()
+        raw_model = getattr(settings, "LLM_FRONTIER_EMBED_MODEL", None)
+        model = (
+            str(raw_model).strip()
+            if raw_model and str(raw_model).strip()
+            else "text-embedding-3-large"
+        )
         return post_openai_embeddings(
             base_url=base_url,
             api_key=api_key,
